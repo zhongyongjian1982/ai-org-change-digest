@@ -72,10 +72,10 @@ footer a:hover { color: #999; }
 <a class="back-link" href="https://www.tedzhong.com/">← tedzhong.com</a>
 <header>
   <h1>AI TRANSFORMATION</h1>
-  <p>21 entries · 过去 7 天 · <a href="archive/">归档</a></p>
+  <p>19 entries · 过去 7 天 · <a href="archive/">归档</a></p>
 </header>
 <div class="controls">
-  <div class="tabs"><button class="tab active" data-cat="all">全部<span class="badge">21</span></button><button class="tab" data-cat="ai-lab">AI 实验室<span class="badge">6</span></button><button class="tab" data-cat="analyst">分析师<span class="badge">4</span></button><button class="tab" data-cat="business">商业<span class="badge">9</span></button><button class="tab" data-cat="community">开发者社区<span class="badge">2</span></button></div>
+  <div class="tabs"><button class="tab active" data-cat="all">全部<span class="badge">19</span></button><button class="tab" data-cat="ai-lab">AI 实验室<span class="badge">5</span></button><button class="tab" data-cat="analyst">分析师<span class="badge">5</span></button><button class="tab" data-cat="business">商业<span class="badge">8</span></button><button class="tab" data-cat="community">开发者社区<span class="badge">1</span></button></div>
   <div class="filter-bar">
     <span>评分</span>
     <div class="score-filter">
@@ -90,6 +90,23 @@ footer a:hover { color: #999; }
   </div>
 </div>
 <div class="list">
+<section class="day"><div class="day-head">2026-11-30<span class="count">· 1 条</span></div>
+    <article class="entry" data-source="Lenny&#x27;s Newsletter" data-category="analyst" data-score="8">
+      <div class="entry-meta">
+        <span class="entry-score">8/10</span>
+        <span class="sep">·</span>
+        <span>Lenny&#x27;s Newsletter</span>
+        <span class="sep">·</span>
+        <span>分析师</span>
+        <span class="sep">·</span>
+        <span>2026-11-29</span>
+      </div>
+      <a class="entry-title" href="https://www.lennysnewsletter.com/p/coding-is-solvednow-what-do-we-do" target="_blank" rel="noopener">Coding is solved—now what do we do? | Simon Willison</a>
+      <p class="entry-summary">资深工程师 Simon Willison 指出，过去一年编程工作的变化超过其27年职业生涯的任何时期。AI 已&quot;解决&quot;了代码编写，改变了工程师角色定义——从纯技术转向需要营销联合创始人的能力组合。工程师面临&quot;深蓝&quot;式的存在焦虑，但 AI 在游戏开发、提示注入防护等领域已展现突破性进展。这反映的核心问题是：当代码生成被 AI 自动化后，工程师的价值与职业路径如何重塑。</p>
+      <ul class="entry-bullets"><li>编程作为传统技能边界已消融，工程师需转向营销、产品定位等综合能力</li><li>&quot;深蓝焦虑&quot;：数学家和工程师面临职业存在感危机与转型压力</li><li>AI 在游戏开发、问题诊断等领域实现一行提示词可用的可靠方案</li><li>工程文化与人员结构面临重定义：从代码质量守门人转向创意与商业价值判断</li></ul>
+      <div class="entry-chips"><span class="entry-chip speaker">Simon Willison</span><span class="entry-chip speaker">Fei-Fei Li</span><span class="entry-chip speaker">Tim Urban</span><span class="entry-chip">工程师职业重塑</span><span class="entry-chip">人员能力转型</span><span class="entry-chip">组织结构适配</span><span class="entry-chip">人才定位策略</span></div>
+    </article>
+    </section>
 <section class="day"><div class="day-head">2026-11-28<span class="count">· 1 条</span></div>
     <article class="entry" data-source="Anthropic Engineering" data-category="ai-lab" data-score="7">
       <div class="entry-meta">
@@ -384,58 +401,9 @@ footer a:hover { color: #999; }
       <div class="entry-chips"><span class="entry-chip speaker">Google</span><span class="entry-chip">Agent 治理</span><span class="entry-chip">风险防控</span><span class="entry-chip">企业合规</span><span class="entry-chip">智能自动化</span></div>
     </article>
     </section>
-<section class="day"><div class="day-head">2026-11-21<span class="count">· 3 条</span></div>
-    <article class="entry" data-source="Google AI Developer Community" data-category="community" data-score="7">
-      <div class="entry-meta">
-        <span class="entry-score">7/10</span>
-        <span class="sep">·</span>
-        <span>Google AI Developer Community</span>
-        <span class="sep">·</span>
-        <span>开发者社区</span>
-        <span class="sep">·</span>
-        <span>2026-11-21</span>
-      </div>
-      <a class="entry-title" href="https://discuss.ai.google.dev/t/feature-request-explicit-prefix-breakpoint-caching-server-side-deferred-tool-loading-for-multi-turn-agents-with-100-tools/203230" target="_blank" rel="noopener">Feature Request: Explicit prefix breakpoint caching + server-side deferred tool loading (for multi-turn agents with 100+ tools)</a>
-      <p class="entry-summary">Google AI 社区用户分享其生产环保境中运行大规模多轮 Agent 的技术挑战。该团队管理 330+ 工具、日均 400+ 调用的员工助手，对比 Gemini 4 Hydrogen 与 Claude Sonnet 5.5 后发现，尽管 Gemini 基础价格更低，但因缺乏显式前缀缓存断点和服务端延迟工具加载，实际成本高 2.4 倍。详细指出了 API 缓存机制差距：Gemini 隐式缓存命中率仅 35-48% vs Anthropic 99%，动态添加工具会导致缓存失效。这反映了大型 Agent 生产部署的核心成本与架构差异。</p>
-      <ul class="entry-bullets"><li>生产 Agent 管理 330+ 工具，Gemini 实际成本是 Claude 2.4 倍，主因缺乏精细缓存控制</li><li>Gemini 隐式缓存命中率 35-48% 远低于 Anthropic 99%；显式缓存冻结系统/工具负载不灵活</li><li>服务端延迟工具加载：Anthropic 支持按需加载稀用工具无额外往返，Gemini 动态工具添加破坏缓存</li><li>用户呼吁两项功能：内联短期缓存断点（5m/1h TTL）和无缓存失效的服务端工具搜索</li></ul>
-      <div class="entry-chips"><span class="entry-chip">Agent 成本优化</span><span class="entry-chip">API 缓存策略</span><span class="entry-chip">大规模工具调用</span><span class="entry-chip">多轮对话架构</span></div>
-    </article>
-    
-    <article class="entry" data-source="McKinsey Insights" data-category="business" data-score="7">
-      <div class="entry-meta">
-        <span class="entry-score">7/10</span>
-        <span class="sep">·</span>
-        <span>McKinsey Insights</span>
-        <span class="sep">·</span>
-        <span>商业</span>
-        <span class="sep">·</span>
-        <span>2026-11-20</span>
-      </div>
-      <a class="entry-title" href="https://www.mckinsey.com/institute-for-economic-mobility/our-insights/advancing-us-economic-mobility-in-the-age-of-ai" target="_blank" rel="noopener">Advancing US economic mobility in the age of AI</a>
-      <p class="entry-summary">麦肯锡分析AI对美国经济流动性的双重影响。AI既可能加剧贫富差距，也可能成为缩小差距的工具，关键取决于当下的领导决策。文章强调AI时代企业和政策制定者需要主动选择包容性发展路径——包括人才再培训、公平获取AI能力、以及设计不同收入群体都能受益的商业模式，否则AI带来的生产力收益可能集中在高技能劳动力和资本密集型企业，加剧结构性不平等。</p>
-      <ul class="entry-bullets"><li>AI对经济分化有双向影响：加剧不平等或促进流动性，取决于组织和政策选择</li><li>需要系统性人才培训和能力再造，确保中低端劳动力能适应AI时代的工作转变</li><li>企业应设计包容性商业模式，让不同收入层级都能获得AI带来的生产力收益</li><li>领导者需要在AI收益分配中承担社会责任，而非让市场自发扩大鸿沟</li></ul>
-      <div class="entry-chips"><span class="entry-chip speaker">McKinsey</span><span class="entry-chip">经济不平等</span><span class="entry-chip">人才培训</span><span class="entry-chip">组织决策</span><span class="entry-chip">包容性增长</span></div>
-    </article>
-    
-    <article class="entry" data-source="OpenAI" data-category="ai-lab" data-score="7">
-      <div class="entry-meta">
-        <span class="entry-score">7/10</span>
-        <span class="sep">·</span>
-        <span>OpenAI</span>
-        <span class="sep">·</span>
-        <span>AI 实验室</span>
-        <span class="sep">·</span>
-        <span>2026-11-18</span>
-      </div>
-      <a class="entry-title" href="https://openai.com/index/the-silent-consensus" target="_blank" rel="noopener">The Silent Consensus</a>
-      <p class="entry-summary">OpenAI 战略未来主管 Dean Ball 探讨更强大的 AI 如何重塑社会结构与制度。文章触及 AI 能力提升对权力分配、机构控制的潜在影响，以及人们如何确保对关键机构的掌控权。虽然未提供具体组织案例，但从战略高度分析了 AI 时代的制度设计与权力平衡问题，对理解 AI 如何影响组织治理有参考价值。</p>
-      <ul class="entry-bullets"><li>更强大的 AI 将改变现有权力结构与机构决策方式</li><li>人们需要主动设计制度框架，确保对关键机构的控制权</li><li>AI 时代组织设计应避免权力集中与失控风险</li><li>制度创新与文化适应是 AI 时代的核心挑战</li></ul>
-      <div class="entry-chips"><span class="entry-chip speaker">Dean Ball (OpenAI Head of Strategic Futures)</span><span class="entry-chip">制度设计</span><span class="entry-chip">权力分配</span><span class="entry-chip">AI 治理</span><span class="entry-chip">组织控制</span></div>
-    </article>
-    </section>
 </div>
 <footer>
-  由 Claude Haiku 4.5 每日构建 · 2026-11-29 04:41 CST
+  由 Claude Haiku 4.5 每日构建 · 2026-11-30 04:41 CST
 </footer>
 <script>
 function applyFilters() {

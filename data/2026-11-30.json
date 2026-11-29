@@ -1,0 +1,29 @@
+[
+  {
+    "url": "https://www.lennysnewsletter.com/p/coding-is-solvednow-what-do-we-do",
+    "title": "Coding is solved—now what do we do? | Simon Willison",
+    "source": "Lenny's Newsletter",
+    "category": "analyst",
+    "published": "2026-11-29",
+    "fetched_at": "2026-11-30T04:41:08+08:00",
+    "score": 8,
+    "summary_zh": "资深工程师 Simon Willison 指出，过去一年编程工作的变化超过其27年职业生涯的任何时期。AI 已\"解决\"了代码编写，改变了工程师角色定义——从纯技术转向需要营销联合创始人的能力组合。工程师面临\"深蓝\"式的存在焦虑，但 AI 在游戏开发、提示注入防护等领域已展现突破性进展。这反映的核心问题是：当代码生成被 AI 自动化后，工程师的价值与职业路径如何重塑。",
+    "key_points": [
+      "编程作为传统技能边界已消融，工程师需转向营销、产品定位等综合能力",
+      "\"深蓝焦虑\"：数学家和工程师面临职业存在感危机与转型压力",
+      "AI 在游戏开发、问题诊断等领域实现一行提示词可用的可靠方案",
+      "工程文化与人员结构面临重定义：从代码质量守门人转向创意与商业价值判断"
+    ],
+    "tags": [
+      "工程师职业重塑",
+      "人员能力转型",
+      "组织结构适配",
+      "人才定位策略"
+    ],
+    "speakers": [
+      "Simon Willison",
+      "Fei-Fei Li",
+      "Tim Urban"
+    ]
+  }
+]

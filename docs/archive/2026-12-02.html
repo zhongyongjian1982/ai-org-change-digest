@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+<title>2026-12-02 — AI TRANSFORMATION</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #0a0a0a; color: #999; font-family: system-ui, -apple-system, sans-serif; line-height: 1.6; min-height: 100vh; }
+a { color: inherit; text-decoration: none; }
+a:hover { color: #ccc; }
+.back-link { position: fixed; top: 18px; left: 20px; font-family: 'VT323', monospace; font-size: 1.15rem; color: #666; z-index: 100; letter-spacing: 0.02em; transition: color 0.15s; }
+.back-link:hover { color: #aaa; }
+header { padding: 60px 20px 32px; text-align: center; }
+header h1 { font-family: 'VT323', monospace; font-size: clamp(2rem, 6vw, 4rem); color: #999; letter-spacing: 0.12em; line-height: 1.1; margin-bottom: 12px; word-spacing: 0.1em; }
+header p { font-size: 0.88rem; color: #666; letter-spacing: 0.08em; }
+header p a { color: #888; transition: color 0.15s; }
+header p a:hover { color: #ccc; }
+.controls { background: #0a0a0a; border-bottom: 1px solid #1c1c1c; position: sticky; top: 0; z-index: 50; }
+.tabs { display: flex; overflow-x: auto; scrollbar-width: none; padding: 0 16px; max-width: 760px; margin: 0 auto; }
+.tabs::-webkit-scrollbar { display: none; }
+.tab { flex-shrink: 0; background: none; border: none; border-bottom: 2px solid transparent; padding: 14px 12px; font-size: 0.88rem; color: #777; cursor: pointer; font-family: system-ui, sans-serif; display: flex; align-items: center; gap: 5px; white-space: nowrap; transition: color 0.15s, border-color 0.15s; letter-spacing: 0.02em; }
+.tab.active { color: #ddd; border-bottom-color: #777; }
+.tab:hover { color: #bbb; }
+.badge { font-size: 0.74rem; color: #555; }
+.tab.active .badge { color: #999; }
+.filter-bar { display: flex; align-items: center; gap: 10px; padding: 10px 16px; border-top: 1px solid #161616; max-width: 760px; margin: 0 auto; font-size: 0.82rem; color: #666; flex-wrap: wrap; }
+.filter-bar > span { letter-spacing: 0.04em; }
+.filter-bar .sep { color: #2a2a2a; }
+.score-filter { display: flex; gap: 6px; flex-wrap: wrap; }
+.sf-btn { background: none; border: 1px solid #2a2a2a; border-radius: 3px; padding: 3px 11px; font-size: 0.8rem; color: #888; cursor: pointer; font-family: inherit; transition: color 0.15s, border-color 0.15s; letter-spacing: 0.04em; }
+.sf-btn.active, .sf-btn:hover { color: #ddd; border-color: #777; }
+.source-select { background: #0a0a0a; border: 1px solid #2a2a2a; border-radius: 3px; padding: 3px 9px; font-size: 0.8rem; color: #aaa; font-family: inherit; cursor: pointer; outline: none; }
+.source-select:hover { color: #ddd; border-color: #777; }
+.source-select option { background: #0a0a0a; color: #ccc; }
+.list { max-width: 760px; margin: 0 auto; padding: 8px 20px 80px; }
+.day { padding-top: 32px; }
+.day-head { font-size: 0.8rem; color: #555; letter-spacing: 0.12em; padding: 0 0 10px; border-bottom: 1px solid #1c1c1c; margin-bottom: 4px; text-transform: uppercase; }
+.day-head .count { color: #444; margin-left: 6px; }
+.entry { padding: 22px 0; border-bottom: 1px solid #161616; }
+.entry.hidden { display: none; }
+.entry-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 0.8rem; color: #666; margin-bottom: 8px; letter-spacing: 0.03em; }
+.entry-meta .sep { color: #2a2a2a; }
+.entry-score { color: #999; font-variant-numeric: tabular-nums; letter-spacing: 0.05em; font-weight: 500; }
+.entry-score.s-low { color: #666; }
+.entry-title { display: block; font-size: 1.1rem; color: #ccc; transition: color 0.15s; line-height: 1.5; margin-bottom: 10px; font-weight: 500; }
+.entry-title:hover { color: #fff; }
+.entry-summary { font-size: 0.95rem; color: #aaa; line-height: 1.75; margin-bottom: 10px; }
+.entry-bullets { list-style: none; padding: 0; margin: 8px 0 12px; }
+.entry-bullets li { font-size: 0.9rem; color: #888; line-height: 1.75; padding-left: 16px; position: relative; margin-bottom: 2px; }
+.entry-bullets li::before { content: '·'; position: absolute; left: 4px; color: #666; font-weight: bold; }
+.entry-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.entry-chip { font-size: 0.78rem; color: #777; border: 1px solid #2a2a2a; padding: 2px 9px; border-radius: 2px; letter-spacing: 0.03em; }
+.entry-chip.speaker { color: #aaa; border-color: #3a3a3a; }
+.empty-state { text-align: center; padding: 60px 20px; color: #555; font-size: 0.9rem; }
+@media (max-width: 480px) {
+  .list { padding: 8px 14px 60px; }
+  .entry-title { font-size: 1rem; }
+  .entry-summary { font-size: 0.92rem; }
+  .entry-bullets li { font-size: 0.88rem; }
+  .filter-bar { font-size: 0.74rem; gap: 8px; }
+}
+footer { text-align: center; padding: 30px 20px; color: #555; font-size: 0.78rem; letter-spacing: 0.06em; }
+footer a { color: #666; transition: color 0.15s; }
+footer a:hover { color: #999; }
+</style>
+</head>
+<body>
+<a class="back-link" href="https://www.tedzhong.com/">← tedzhong.com</a>
+<header>
+  <h1>2026-12-02</h1>
+  <p>5 条 · <a href="../index.html">← 返回最新</a> · <a href="./">归档</a></p>
+</header>
+<div class="controls">
+  <div class="tabs"><button class="tab active" data-cat="all">全部<span class="badge">5</span></button><button class="tab" data-cat="analyst">分析师<span class="badge">2</span></button><button class="tab" data-cat="business">商业<span class="badge">3</span></button></div>
+  <div class="filter-bar">
+    <span>评分</span>
+    <div class="score-filter">
+      <button class="sf-btn active" data-score="6">≥6</button>
+      <button class="sf-btn" data-score="7">≥7</button>
+      <button class="sf-btn" data-score="8">≥8</button>
+      <button class="sf-btn" data-score="9">≥9</button>
+    </div>
+    <span class="sep">·</span>
+    <span>来源</span>
+    <select class="source-select" id="f-source"><option value="*">全部</option><option value="Lenny&#x27;s Newsletter">Lenny&#x27;s Newsletter</option><option value="McKinsey Insights">McKinsey Insights</option><option value="One Useful Thing (Ethan Mollick)">One Useful Thing (Ethan Mollick)</option></select>
+  </div>
+</div>
+<div class="list">
+<section class="day"><div class="day-head">2026-12-02<span class="count">· 5 条</span></div>
+    <article class="entry" data-source="One Useful Thing (Ethan Mollick)" data-category="analyst" data-score="9">
+      <div class="entry-meta">
+        <span class="entry-score">9/10</span>
+        <span class="sep">·</span>
+        <span>One Useful Thing (Ethan Mollick)</span>
+        <span class="sep">·</span>
+        <span>分析师</span>
+        <span class="sep">·</span>
+        <span>2026-12-01</span>
+      </div>
+      <a class="entry-title" href="https://www.oneusefulthing.org/p/the-organizational-ai-gap" target="_blank" rel="noopener">The Organizational AI Gap</a>
+      <p class="entry-summary">Ethan Mollick 揭示企业 AI 应用的核心悖论：少数小团队因 AI 生产力跃升 10-100 倍，却引发组织内部冲突与权力争夺，而非公司级增长。问题根源在于 AI 仍为&quot;单人模式&quot;技术——当 10000 人各自拥有强大 AI 时，只是 10000 个孤立账户，不产生组织优势。作者提出&quot;多人 AI&quot;框架（2×2 矩阵），分析 AI 作为队友、共享技能、黑暗/暮光工厂、组织操作系统四种模式，探讨如何将个人 AI 能力转化为可协调的组织能力。</p>
+      <ul class="entry-bullets"><li>AI 高手小组效率暴增，却引发跨部门冲突和组织混乱，未形成公司级生产力提升</li><li>&quot;单人 AI&quot;是核心问题：10000 个独立 AI 账户无法产生组织协同效应</li><li>&quot;多人 AI&quot;需双维度设计：AI 角色定位（参与者 vs 基础设施）×组织影响（持续 vs 颠覆性）</li><li>AI 队友模式缺乏明确组织角色定义，导致指挥混乱和低效协作</li><li>AI 能力曲线加速上升（Riemann 猜想突破），但组织适配滞后成为制约瓶颈</li></ul>
+      <div class="entry-chips"><span class="entry-chip speaker">Ethan Mollick</span><span class="entry-chip speaker">Lilach Mollick</span><span class="entry-chip speaker">Anthropic</span><span class="entry-chip">组织重构</span><span class="entry-chip">生产力悖论</span><span class="entry-chip">多人 AI 协作</span><span class="entry-chip">人员管理</span></div>
+    </article>
+    
+    <article class="entry" data-source="McKinsey Insights" data-category="business" data-score="8">
+      <div class="entry-meta">
+        <span class="entry-score">8/10</span>
+        <span class="sep">·</span>
+        <span>McKinsey Insights</span>
+        <span class="sep">·</span>
+        <span>商业</span>
+        <span class="sep">·</span>
+        <span>2026-12-01</span>
+      </div>
+      <a class="entry-title" href="https://www.mckinsey.com/capabilities/operations/our-insights/agentic-supply-chain-a-new-operating-model-for-a-volatile-world" target="_blank" rel="noopener">Agentic supply chain: A new operating model for a volatile world</a>
+      <p class="entry-summary">麦肯锡提出供应链「Agent 运营模式」，强调韧性不等于冗余。建议领导者保持核心运营精益，通过结构化调整瞄准关键风险，并部署 AI Agent 在短缺发生前主动应对。这是对传统供应链管理范式的改造——从被动应急向主动预测转变，要求组织重新定义决策权、监控体系和人机协作流程。</p>
+      <ul class="entry-bullets"><li>韧性建设需差异化，核心流程精益化，风险点靶向强化，避免全面冗余浪费</li><li>AI Agent 升级供应链运营模式，从被动应急到主动预测干预，改变反应时间</li><li>要求重塑组织决策结构和人机协作方式，从监控到自主行动的权限转移</li></ul>
+      <div class="entry-chips"><span class="entry-chip speaker">McKinsey</span><span class="entry-chip">供应链重构</span><span class="entry-chip">Agent 落地</span><span class="entry-chip">运营模式</span><span class="entry-chip">韧性管理</span></div>
+    </article>
+    
+    <article class="entry" data-source="Lenny&#x27;s Newsletter" data-category="analyst" data-score="7">
+      <div class="entry-meta">
+        <span class="entry-score">7/10</span>
+        <span class="sep">·</span>
+        <span>Lenny&#x27;s Newsletter</span>
+        <span class="sep">·</span>
+        <span>分析师</span>
+        <span class="sep">·</span>
+        <span>2026-12-01</span>
+      </div>
+      <a class="entry-title" href="https://www.lennysnewsletter.com/p/be-brief-be-brilliant-be-gone" target="_blank" rel="noopener">Be brief. Be brilliant. Be gone.</a>
+      <p class="entry-summary">前 Meta/Instagram CPO Yue Zhao 分享高管沟通框架「简洁、出色、离开」。核心观点：高管时间稀缺、决策导向，员工需改变沟通方式——从自身视角的编年叙述转向高管关切的结果导向。文章给出三类场景（请求决策、即时回答、定期更新）的具体应用方法，配合 AI 提示词优化执行沟通。该框架被视为加快晋升、提升职业轨迹的关键软技能。</p>
+      <ul class="entry-bullets"><li>高管决策模式决定沟通策略：去掉背景叙述，直接说明对高管的价值</li><li>框架适用于三类场景：请求决策、临时答问、定期汇报，均需简明扼要</li><li>AI 辅助优化高管沟通效率，帮助员工快速迭代表达逻辑</li><li>职业晋升的隐性瓶颈常在软技能，有方法可训练改善</li></ul>
+      <div class="entry-chips"><span class="entry-chip speaker">Yue Zhao（前 Instagram/Meta CPO 兼 CTO，现任执行教练）</span><span class="entry-chip">领导力与沟通</span><span class="entry-chip">职业发展</span><span class="entry-chip">高管决策</span><span class="entry-chip">AI 辅助工作</span></div>
+    </article>
+    
+    <article class="entry" data-source="McKinsey Insights" data-category="business" data-score="7">
+      <div class="entry-meta">
+        <span class="entry-score">7/10</span>
+        <span class="sep">·</span>
+        <span>McKinsey Insights</span>
+        <span class="sep">·</span>
+        <span>商业</span>
+        <span class="sep">·</span>
+        <span>2026-11-30</span>
+      </div>
+      <a class="entry-title" href="https://www.mckinsey.com/industries/industrials/our-insights/how-cash-optimization-can-make-ai-pay-for-itself" target="_blank" rel="noopener">How cash optimization can make AI pay for itself</a>
+      <p class="entry-summary">麦肯锡指出，制造业企业无需在保护资产负债表与AI投资间取舍。通过现金优化策略，AI技术本身可释放资金用于自我融资，从而支持下一轮AI和自动化投资。核心思路是利用AI提升运营效率（如供应链、库存管理）降低成本，用节省的现金反哺更多AI项目，形成正循环，解决企业对AI投资ROI的担忧。</p>
+      <ul class="entry-bullets"><li>AI 可通过优化运营释放现金流，实现自我融资而非纯成本支出</li><li>制造业可用 AI 改进供应链、库存、流程效率，直接降低成本</li><li>现金优化与 AI 投资形成正循环，支持持续的自动化升级</li><li>解决企业预算困境：用 AI 收益为下一轮投资融资</li></ul>
+      <div class="entry-chips"><span class="entry-chip speaker">McKinsey</span><span class="entry-chip">生产力</span><span class="entry-chip">运营效率</span><span class="entry-chip">投资回报</span><span class="entry-chip">AI 融资模式</span></div>
+    </article>
+    
+    <article class="entry" data-source="McKinsey Insights" data-category="business" data-score="7">
+      <div class="entry-meta">
+        <span class="entry-score">7/10</span>
+        <span class="sep">·</span>
+        <span>McKinsey Insights</span>
+        <span class="sep">·</span>
+        <span>商业</span>
+        <span class="sep">·</span>
+        <span>2026-11-25</span>
+      </div>
+      <a class="entry-title" href="https://www.mckinsey.com/capabilities/quantumblack/our-insights/fixing-the-ai-bottleneck-get-more-value-from-the-compute-you-already-have" target="_blank" rel="noopener">Fixing the AI bottleneck: Get more value from the compute you already have</a>
+      <p class="entry-summary">麦肯锡研究表明，通过优化算力分配方式，企业可释放680亿美元的额外经济价值。文章指出，当前企业面临AI算力瓶颈，不是因为缺少芯片，而是对既有算力的配置和使用效率不足。智能调度、动态负载均衡、跨团队资源共享等优化措施能显著提升ROI，这要求企业重新思考IT治理、成本中心模式、以及AI投资决策的组织流程。</p>
+      <ul class="entry-bullets"><li>680亿美元价值来自现有算力的更优分配，而非扩增新芯片投入</li><li>算力瓶颈源于组织内部配置低效、跨部门孤岛、缺乏动态调度机制</li><li>需要调整IT成本模型和资源治理流程以支撑敏捷的AI项目优先级排序</li><li>智能分配需与组织目标对齐，涉及技术决策权下沉与跨职能协作</li></ul>
+      <div class="entry-chips"><span class="entry-chip speaker">McKinsey</span><span class="entry-chip">成本优化</span><span class="entry-chip">IT治理</span><span class="entry-chip">资源配置</span><span class="entry-chip">组织流程</span></div>
+    </article>
+    </section>
+</div>
+<footer>
+  由 Claude Haiku 4.5 每日构建 · 2026-12-02 04:46 CST
+</footer>
+<script>
+function applyFilters() {
+  const activeTab = document.querySelector('.tab.active');
+  const cat = activeTab ? activeTab.dataset.cat : 'all';
+  const activeScore = document.querySelector('.sf-btn.active');
+  const minScore = activeScore ? parseInt(activeScore.dataset.score, 10) : 6;
+  const srcEl = document.getElementById('f-source');
+  const src = srcEl ? srcEl.value : '*';
+  document.querySelectorAll('.entry').forEach(e => {
+    const ec = e.dataset.category, es = e.dataset.source, esc = parseInt(e.dataset.score, 10);
+    const show = (cat === 'all' || ec === cat) && (src === '*' || es === src) && esc >= minScore;
+    e.classList.toggle('hidden', !show);
+  });
+  document.querySelectorAll('.day').forEach(d => {
+    const any = Array.from(d.querySelectorAll('.entry')).some(e => !e.classList.contains('hidden'));
+    d.style.display = any ? '' : 'none';
+  });
+}
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
+    t.classList.add('active');
+    applyFilters();
+  }));
+  document.querySelectorAll('.sf-btn').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.sf-btn').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    applyFilters();
+  }));
+  const srcEl = document.getElementById('f-source');
+  if (srcEl) srcEl.addEventListener('change', applyFilters);
+});
+</script>
+</body>
+</html>

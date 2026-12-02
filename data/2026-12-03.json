@@ -1,0 +1,76 @@
+[
+  {
+    "url": "https://www.mckinsey.com/capabilities/strategy-and-corporate-finance/our-insights/the-ai-value-gap-adoption-everywhere-value-still-emerging",
+    "title": "The AI value gap: Adoption everywhere, value still emerging",
+    "source": "McKinsey Insights",
+    "category": "business",
+    "published": "2026-12-02",
+    "fetched_at": "2026-12-03T04:42:29+08:00",
+    "score": 9,
+    "summary_zh": "麦肯锡研究指出，尽管 AI 采纳率广泛，但大多数企业的财务收益尚未体现，存在明显的\"价值鸿沟\"。仅部署新技术不足以释放价值，企业需要根本性地重新思考运营模式、组织流程和工作方式，才能将 AI 投资转化为可衡量的可持续价值。这要求高管层面的战略重组和跨部门的协同变革。",
+    "key_points": [
+      "AI 采纳普遍但价值未现：大多数公司在财务报表中尚未看到 AI 投资回报",
+      "技术部署≠价值释放：仅上线新工具无法产生业务成果，需运营模式根本变革",
+      "组织重构必需：需要重新设计流程、决策权、协作方式以配套 AI 能力",
+      "价值锁定路径：需要清晰的 AI 变现战略和可衡量的关键指标"
+    ],
+    "tags": [
+      "价值实现",
+      "组织重构",
+      "AI 战略",
+      "运营变革"
+    ],
+    "speakers": [
+      "McKinsey"
+    ]
+  },
+  {
+    "url": "https://openai.com/index/the-demand-for-frontier-intelligence",
+    "title": "The demand for frontier intelligence",
+    "source": "OpenAI",
+    "category": "ai-lab",
+    "published": "2026-12-03",
+    "fetched_at": "2026-12-03T04:42:38+08:00",
+    "score": 7,
+    "summary_zh": "OpenAI 经济研究团队发布报告，分析前沿推理模型在企业中的应用增长态势。研究揭示不同工作角色和能力需求对这类高端 AI 模型的使用差异，涉及哪些岗位最需要复杂推理、企业如何配置资源。虽未披露具体数据，但触及 AI 对企业人力配置和工作分化的影响。",
+    "key_points": [
+      "前沿推理模型使用在企业中呈增长趋势，不同角色需求差异显著",
+      "复杂推理能力需求重点聚焦于特定工作类型和决策流程",
+      "涉及企业如何评估、采购和分配高端 AI 能力的战略问题"
+    ],
+    "tags": [
+      "生产力差异",
+      "人才能力重塑",
+      "企业AI策略",
+      "工作分化"
+    ],
+    "speakers": [
+      "OpenAI Economic Research"
+    ]
+  },
+  {
+    "url": "https://stratechery.com/2026/aws-reinvent-structural-security-containing-agents/",
+    "title": "AWS re:Invent, Structural Security, Containing Agents",
+    "source": "Stratechery (free posts)",
+    "category": "analyst",
+    "published": "2026-12-02",
+    "fetched_at": "2026-12-03T04:44:34+08:00",
+    "score": 7,
+    "summary_zh": "AWS re:Invent 年度大会展示了如何有效交付 Agent 计算的完整架构与思路。Stratechery 认为亮点不仅在于清晰的 Agent 计算方案，更在于发布的新开源权重模型支持这一路径。这反映了云基础设施提供商正在从模型-应用层面重新思考企业如何部署和控制 AI Agent，涉及安全边界、可控性与生产就绪度。",
+    "key_points": [
+      "AWS 阐述了系统性的 Agent 计算交付框架，而非零散功能",
+      "新开源模型配套发布，降低企业部署 Agent 的成本与风控障碍",
+      "Agent 安全隔离（Containing Agents）成为企业关键诉求",
+      "云厂商从基础设施角度重新定义 AI 在组织中的可控部署方式"
+    ],
+    "tags": [
+      "Agent 落地",
+      "企业架构",
+      "安全治理",
+      "云基础设施"
+    ],
+    "speakers": [
+      "Stratechery（观点分析）"
+    ]
+  }
+]

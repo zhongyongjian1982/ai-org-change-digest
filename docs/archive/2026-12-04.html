@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+<title>2026-12-04 — AI TRANSFORMATION</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #0a0a0a; color: #999; font-family: system-ui, -apple-system, sans-serif; line-height: 1.6; min-height: 100vh; }
+a { color: inherit; text-decoration: none; }
+a:hover { color: #ccc; }
+.back-link { position: fixed; top: 18px; left: 20px; font-family: 'VT323', monospace; font-size: 1.15rem; color: #666; z-index: 100; letter-spacing: 0.02em; transition: color 0.15s; }
+.back-link:hover { color: #aaa; }
+header { padding: 60px 20px 32px; text-align: center; }
+header h1 { font-family: 'VT323', monospace; font-size: clamp(2rem, 6vw, 4rem); color: #999; letter-spacing: 0.12em; line-height: 1.1; margin-bottom: 12px; word-spacing: 0.1em; }
+header p { font-size: 0.88rem; color: #666; letter-spacing: 0.08em; }
+header p a { color: #888; transition: color 0.15s; }
+header p a:hover { color: #ccc; }
+.controls { background: #0a0a0a; border-bottom: 1px solid #1c1c1c; position: sticky; top: 0; z-index: 50; }
+.tabs { display: flex; overflow-x: auto; scrollbar-width: none; padding: 0 16px; max-width: 760px; margin: 0 auto; }
+.tabs::-webkit-scrollbar { display: none; }
+.tab { flex-shrink: 0; background: none; border: none; border-bottom: 2px solid transparent; padding: 14px 12px; font-size: 0.88rem; color: #777; cursor: pointer; font-family: system-ui, sans-serif; display: flex; align-items: center; gap: 5px; white-space: nowrap; transition: color 0.15s, border-color 0.15s; letter-spacing: 0.02em; }
+.tab.active { color: #ddd; border-bottom-color: #777; }
+.tab:hover { color: #bbb; }
+.badge { font-size: 0.74rem; color: #555; }
+.tab.active .badge { color: #999; }
+.filter-bar { display: flex; align-items: center; gap: 10px; padding: 10px 16px; border-top: 1px solid #161616; max-width: 760px; margin: 0 auto; font-size: 0.82rem; color: #666; flex-wrap: wrap; }
+.filter-bar > span { letter-spacing: 0.04em; }
+.filter-bar .sep { color: #2a2a2a; }
+.score-filter { display: flex; gap: 6px; flex-wrap: wrap; }
+.sf-btn { background: none; border: 1px solid #2a2a2a; border-radius: 3px; padding: 3px 11px; font-size: 0.8rem; color: #888; cursor: pointer; font-family: inherit; transition: color 0.15s, border-color 0.15s; letter-spacing: 0.04em; }
+.sf-btn.active, .sf-btn:hover { color: #ddd; border-color: #777; }
+.source-select { background: #0a0a0a; border: 1px solid #2a2a2a; border-radius: 3px; padding: 3px 9px; font-size: 0.8rem; color: #aaa; font-family: inherit; cursor: pointer; outline: none; }
+.source-select:hover { color: #ddd; border-color: #777; }
+.source-select option { background: #0a0a0a; color: #ccc; }
+.list { max-width: 760px; margin: 0 auto; padding: 8px 20px 80px; }
+.day { padding-top: 32px; }
+.day-head { font-size: 0.8rem; color: #555; letter-spacing: 0.12em; padding: 0 0 10px; border-bottom: 1px solid #1c1c1c; margin-bottom: 4px; text-transform: uppercase; }
+.day-head .count { color: #444; margin-left: 6px; }
+.entry { padding: 22px 0; border-bottom: 1px solid #161616; }
+.entry.hidden { display: none; }
+.entry-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 0.8rem; color: #666; margin-bottom: 8px; letter-spacing: 0.03em; }
+.entry-meta .sep { color: #2a2a2a; }
+.entry-score { color: #999; font-variant-numeric: tabular-nums; letter-spacing: 0.05em; font-weight: 500; }
+.entry-score.s-low { color: #666; }
+.entry-title { display: block; font-size: 1.1rem; color: #ccc; transition: color 0.15s; line-height: 1.5; margin-bottom: 10px; font-weight: 500; }
+.entry-title:hover { color: #fff; }
+.entry-summary { font-size: 0.95rem; color: #aaa; line-height: 1.75; margin-bottom: 10px; }
+.entry-bullets { list-style: none; padding: 0; margin: 8px 0 12px; }
+.entry-bullets li { font-size: 0.9rem; color: #888; line-height: 1.75; padding-left: 16px; position: relative; margin-bottom: 2px; }
+.entry-bullets li::before { content: '·'; position: absolute; left: 4px; color: #666; font-weight: bold; }
+.entry-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.entry-chip { font-size: 0.78rem; color: #777; border: 1px solid #2a2a2a; padding: 2px 9px; border-radius: 2px; letter-spacing: 0.03em; }
+.entry-chip.speaker { color: #aaa; border-color: #3a3a3a; }
+.empty-state { text-align: center; padding: 60px 20px; color: #555; font-size: 0.9rem; }
+@media (max-width: 480px) {
+  .list { padding: 8px 14px 60px; }
+  .entry-title { font-size: 1rem; }
+  .entry-summary { font-size: 0.92rem; }
+  .entry-bullets li { font-size: 0.88rem; }
+  .filter-bar { font-size: 0.74rem; gap: 8px; }
+}
+footer { text-align: center; padding: 30px 20px; color: #555; font-size: 0.78rem; letter-spacing: 0.06em; }
+footer a { color: #666; transition: color 0.15s; }
+footer a:hover { color: #999; }
+</style>
+</head>
+<body>
+<a class="back-link" href="https://www.tedzhong.com/">← tedzhong.com</a>
+<header>
+  <h1>2026-12-04</h1>
+  <p>5 条 · <a href="../index.html">← 返回最新</a> · <a href="./">归档</a></p>
+</header>
+<div class="controls">
+  <div class="tabs"><button class="tab active" data-cat="all">全部<span class="badge">5</span></button><button class="tab" data-cat="ai-lab">AI 实验室<span class="badge">4</span></button><button class="tab" data-cat="analyst">分析师<span class="badge">1</span></button></div>
+  <div class="filter-bar">
+    <span>评分</span>
+    <div class="score-filter">
+      <button class="sf-btn active" data-score="6">≥6</button>
+      <button class="sf-btn" data-score="7">≥7</button>
+      <button class="sf-btn" data-score="8">≥8</button>
+      <button class="sf-btn" data-score="9">≥9</button>
+    </div>
+    <span class="sep">·</span>
+    <span>来源</span>
+    <select class="source-select" id="f-source"><option value="*">全部</option><option value="OpenAI">OpenAI</option><option value="Stratechery (free posts)">Stratechery (free posts)</option></select>
+  </div>
+</div>
+<div class="list">
+<section class="day"><div class="day-head">2026-12-04<span class="count">· 5 条</span></div>
+    <article class="entry" data-source="Stratechery (free posts)" data-category="analyst" data-score="8">
+      <div class="entry-meta">
+        <span class="entry-score">8/10</span>
+        <span class="sep">·</span>
+        <span>Stratechery (free posts)</span>
+        <span class="sep">·</span>
+        <span>分析师</span>
+        <span class="sep">·</span>
+        <span>2026-12-03</span>
+      </div>
+      <a class="entry-title" href="https://stratechery.com/2026/an-interview-with-aws-ceo-matt-garman-about-awss-past-and-future/" target="_blank" rel="noopener">An Interview With AWS CEO Matt Garman About AWS’s Past and Future</a>
+      <p class="entry-summary">AWS CEO Matt Garman在Stratechery采访中分享了AWS的发展历程与未来方向。重点讨论了AWS如何通过Nitro芯片、Graviton和Trainium等自研芯片巩固供应链地位；介绍了DuckDB和Project Greenlight两大re:Invent 2026重磅公告，尤其强调AI如何赋能生产力工具。Garman强调AWS在芯片自主性和AI应用层面的战略优势，以及建立客户信任的长期承诺。对话涵盖组织内创新孵化、产品思维演变等管理启示。</p>
+      <ul class="entry-bullets"><li>AWS通过自研芯片（Nitro/Graviton/Trainium）实现供应链掌控与成本优化</li><li>AI成为生产力套件的关键驱动力，DuckDB和Greenlight代表新一代企业工具</li><li>大型组织内孵化新业务需要独立运营模式与长期战略耐心</li><li>产品思维从初创转向大企业运营需要理解客户信任与规模化权衡</li></ul>
+      <div class="entry-chips"><span class="entry-chip speaker">Matt Garman（AWS CEO）</span><span class="entry-chip speaker">Sam Altman（OpenAI CEO，前次采访）</span><span class="entry-chip">战略规划</span><span class="entry-chip">AI生产力工具</span><span class="entry-chip">芯片自主</span><span class="entry-chip">组织创新</span></div>
+    </article>
+    
+    <article class="entry" data-source="OpenAI" data-category="ai-lab" data-score="7">
+      <div class="entry-meta">
+        <span class="entry-score">7/10</span>
+        <span class="sep">·</span>
+        <span>OpenAI</span>
+        <span class="sep">·</span>
+        <span>AI 实验室</span>
+        <span class="sep">·</span>
+        <span>2026-12-03</span>
+      </div>
+      <a class="entry-title" href="https://openai.com/business/customer-stories/pillsbury" target="_blank" rel="noopener">Pillsbury is rethinking access to its collective legal knowledge</a>
+      <p class="entry-summary">Pillsbury律师事务所首席AI官Oz Benamram介绍该所如何利用生成式AI重塑律师对集体法律知识的获取方式。通过AI系统，律师可快速检索与当前案件相关的历史工作成果，提升研究效率。关键是保持人类律师的核心判断权——AI扮演知识助手而非决策者的角色，体现了AI在知识密集型专业服务中的恰当定位，有助于组织内知识管理和人员能力增强。</p>
+      <ul class="entry-bullets"><li>生成式AI用于重组企业知识库，让律师快速调用历史案例与工作成果，提升检索效率</li><li>强调保持律师核心判断权，AI作辅助工具而非替代品，涉及专业服务人员角色重定义</li><li>知识密集型组织（律所）的AI应用典型——平衡自动化与专业自主权</li></ul>
+      <div class="entry-chips"><span class="entry-chip speaker">Oz Benamram (Pillsbury首席AI官)</span><span class="entry-chip speaker">Pillsbury律师事务所</span><span class="entry-chip">知识管理</span><span class="entry-chip">专业服务AI落地</span><span class="entry-chip">人机协作</span><span class="entry-chip">组织效能</span></div>
+    </article>
+    
+    <article class="entry" data-source="OpenAI" data-category="ai-lab" data-score="7">
+      <div class="entry-meta">
+        <span class="entry-score">7/10</span>
+        <span class="sep">·</span>
+        <span>OpenAI</span>
+        <span class="sep">·</span>
+        <span>AI 实验室</span>
+        <span class="sep">·</span>
+        <span>2026-12-02</span>
+      </div>
+      <a class="entry-title" href="https://openai.com/business/customer-stories/godaddy" target="_blank" rel="noopener">How GoDaddy brings OpenAI Daybreak into everyday security work</a>
+      <p class="entry-summary">GoDaddy 采用 OpenAI Daybreak（代码审查与漏洞分析工具）加速安全工作流。通过 AI 自动化代码审查和漏洞分类，强化红队测试，将安全检测前移至产品开发阶段。这反映了 AI 如何重塑安全团队的工作方式——从被动响应转向主动嵌入，改变安全工程师的日常职责结构和协作模式，提升团队效率与风险前置能力。</p>
+      <ul class="entry-bullets"><li>AI 自动化代码审查与漏洞分类，释放安全工程师时间用于高价值判断</li><li>红队测试工作流重塑，AI 参与威胁建模与场景设计</li><li>安全左移实践：将 AI 检测集成到产品开发环节，改变交付节奏</li></ul>
+      <div class="entry-chips"><span class="entry-chip speaker">GoDaddy</span><span class="entry-chip speaker">OpenAI</span><span class="entry-chip">工作流重构</span><span class="entry-chip">生产力提升</span><span class="entry-chip">AI 落地案例</span><span class="entry-chip">人员能力再定义</span></div>
+    </article>
+    
+    <article class="entry" data-source="OpenAI" data-category="ai-lab" data-score="6">
+      <div class="entry-meta">
+        <span class="entry-score s-low">6/10</span>
+        <span class="sep">·</span>
+        <span>OpenAI</span>
+        <span class="sep">·</span>
+        <span>AI 实验室</span>
+        <span class="sep">·</span>
+        <span>2026-12-03</span>
+      </div>
+      <a class="entry-title" href="https://openai.com/business/customer-stories/intuit" target="_blank" rel="noopener">Intuit and OpenAI build NightFalcon to secure complex workflows</a>
+      <p class="entry-summary">Intuit 与 OpenAI 合作开发 NightFalcon，这是一个融合 Intuit 业务场景与 OpenAI 网络安全能力的自动化工具，用于自动化调查和指导修复流程。该案例展示了 AI 在企业安全运维工作流中的落地应用，通过 AI 能力增强复杂工作流的自动化程度，但核心关注点是安全运维效率而非广义的组织结构或人才管理变革。</p>
+      <ul class="entry-bullets"><li>AI 与行业专有知识结合，自动化传统依赖人工的安全调查与修复流程</li><li>Agent 型工具在具体业务工作流（安全运维）中的实际落地应用</li><li>通过 AI 提升企业关键运维环节的响应速度和准确度</li></ul>
+      <div class="entry-chips"><span class="entry-chip speaker">Intuit</span><span class="entry-chip speaker">OpenAI</span><span class="entry-chip">AI 落地应用</span><span class="entry-chip">工作流自动化</span><span class="entry-chip">生产力提升</span><span class="entry-chip">企业安全</span></div>
+    </article>
+    
+    <article class="entry" data-source="OpenAI" data-category="ai-lab" data-score="6">
+      <div class="entry-meta">
+        <span class="entry-score s-low">6/10</span>
+        <span class="sep">·</span>
+        <span>OpenAI</span>
+        <span class="sep">·</span>
+        <span>AI 实验室</span>
+        <span class="sep">·</span>
+        <span>2026-12-02</span>
+      </div>
+      <a class="entry-title" href="https://openai.com/index/expanding-our-salesforce-partnership" target="_blank" rel="noopener">OpenAI and Salesforce expand partnership to bring Salesforce workflows to ChatGPT and dots</a>
+      <p class="entry-summary">OpenAI 与 Salesforce 扩大合作，将销售、市场营销和收入运营工作流集成到 ChatGPT 和 Dots 中。这一举措使企业员工能在 AI 助手中直接执行 Salesforce 核心业务流程，改进工作效率和数据流通。体现了生成式 AI 对业务工作方式的重塑：从查询数据到直接在对话界面完成交易、客户管理等操作，降低了系统切换成本。</p>
+      <ul class="entry-bullets"><li>销售、市场、收入运营工作流内嵌 ChatGPT，员工可直接在 AI 助手中执行核心业务</li><li>减少系统切换，提升工作效率，改变员工与企业 CRM 的交互方式</li><li>Agent 能力向企业应用层深化，从信息查询拓展至流程自动化</li></ul>
+      <div class="entry-chips"><span class="entry-chip speaker">OpenAI</span><span class="entry-chip speaker">Salesforce</span><span class="entry-chip">Agent 落地</span><span class="entry-chip">企业工作流</span><span class="entry-chip">生产力提升</span><span class="entry-chip">CRM 集成</span></div>
+    </article>
+    </section>
+</div>
+<footer>
+  由 Claude Haiku 4.5 每日构建 · 2026-12-04 04:46 CST
+</footer>
+<script>
+function applyFilters() {
+  const activeTab = document.querySelector('.tab.active');
+  const cat = activeTab ? activeTab.dataset.cat : 'all';
+  const activeScore = document.querySelector('.sf-btn.active');
+  const minScore = activeScore ? parseInt(activeScore.dataset.score, 10) : 6;
+  const srcEl = document.getElementById('f-source');
+  const src = srcEl ? srcEl.value : '*';
+  document.querySelectorAll('.entry').forEach(e => {
+    const ec = e.dataset.category, es = e.dataset.source, esc = parseInt(e.dataset.score, 10);
+    const show = (cat === 'all' || ec === cat) && (src === '*' || es === src) && esc >= minScore;
+    e.classList.toggle('hidden', !show);
+  });
+  document.querySelectorAll('.day').forEach(d => {
+    const any = Array.from(d.querySelectorAll('.entry')).some(e => !e.classList.contains('hidden'));
+    d.style.display = any ? '' : 'none';
+  });
+}
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
+    t.classList.add('active');
+    applyFilters();
+  }));
+  document.querySelectorAll('.sf-btn').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.sf-btn').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    applyFilters();
+  }));
+  const srcEl = document.getElementById('f-source');
+  if (srcEl) srcEl.addEventListener('change', applyFilters);
+});
+</script>
+</body>
+</html>

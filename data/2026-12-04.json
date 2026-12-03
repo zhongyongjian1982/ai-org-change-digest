@@ -1,0 +1,128 @@
+[
+  {
+    "url": "https://stratechery.com/2026/an-interview-with-aws-ceo-matt-garman-about-awss-past-and-future/",
+    "title": "An Interview With AWS CEO Matt Garman About AWS’s Past and Future",
+    "source": "Stratechery (free posts)",
+    "category": "analyst",
+    "published": "2026-12-03",
+    "fetched_at": "2026-12-04T04:46:08+08:00",
+    "score": 8,
+    "summary_zh": "AWS CEO Matt Garman在Stratechery采访中分享了AWS的发展历程与未来方向。重点讨论了AWS如何通过Nitro芯片、Graviton和Trainium等自研芯片巩固供应链地位；介绍了DuckDB和Project Greenlight两大re:Invent 2026重磅公告，尤其强调AI如何赋能生产力工具。Garman强调AWS在芯片自主性和AI应用层面的战略优势，以及建立客户信任的长期承诺。对话涵盖组织内创新孵化、产品思维演变等管理启示。",
+    "key_points": [
+      "AWS通过自研芯片（Nitro/Graviton/Trainium）实现供应链掌控与成本优化",
+      "AI成为生产力套件的关键驱动力，DuckDB和Greenlight代表新一代企业工具",
+      "大型组织内孵化新业务需要独立运营模式与长期战略耐心",
+      "产品思维从初创转向大企业运营需要理解客户信任与规模化权衡"
+    ],
+    "tags": [
+      "战略规划",
+      "AI生产力工具",
+      "芯片自主",
+      "组织创新"
+    ],
+    "speakers": [
+      "Matt Garman（AWS CEO）",
+      "Sam Altman（OpenAI CEO，前次采访）"
+    ]
+  },
+  {
+    "url": "https://openai.com/business/customer-stories/pillsbury",
+    "title": "Pillsbury is rethinking access to its collective legal knowledge",
+    "source": "OpenAI",
+    "category": "ai-lab",
+    "published": "2026-12-03",
+    "fetched_at": "2026-12-04T04:44:05+08:00",
+    "score": 7,
+    "summary_zh": "Pillsbury律师事务所首席AI官Oz Benamram介绍该所如何利用生成式AI重塑律师对集体法律知识的获取方式。通过AI系统，律师可快速检索与当前案件相关的历史工作成果，提升研究效率。关键是保持人类律师的核心判断权——AI扮演知识助手而非决策者的角色，体现了AI在知识密集型专业服务中的恰当定位，有助于组织内知识管理和人员能力增强。",
+    "key_points": [
+      "生成式AI用于重组企业知识库，让律师快速调用历史案例与工作成果，提升检索效率",
+      "强调保持律师核心判断权，AI作辅助工具而非替代品，涉及专业服务人员角色重定义",
+      "知识密集型组织（律所）的AI应用典型——平衡自动化与专业自主权"
+    ],
+    "tags": [
+      "知识管理",
+      "专业服务AI落地",
+      "人机协作",
+      "组织效能"
+    ],
+    "speakers": [
+      "Oz Benamram (Pillsbury首席AI官)",
+      "Pillsbury律师事务所"
+    ]
+  },
+  {
+    "url": "https://openai.com/business/customer-stories/godaddy",
+    "title": "How GoDaddy brings OpenAI Daybreak into everyday security work",
+    "source": "OpenAI",
+    "category": "ai-lab",
+    "published": "2026-12-02",
+    "fetched_at": "2026-12-04T04:44:17+08:00",
+    "score": 7,
+    "summary_zh": "GoDaddy 采用 OpenAI Daybreak（代码审查与漏洞分析工具）加速安全工作流。通过 AI 自动化代码审查和漏洞分类，强化红队测试，将安全检测前移至产品开发阶段。这反映了 AI 如何重塑安全团队的工作方式——从被动响应转向主动嵌入，改变安全工程师的日常职责结构和协作模式，提升团队效率与风险前置能力。",
+    "key_points": [
+      "AI 自动化代码审查与漏洞分类，释放安全工程师时间用于高价值判断",
+      "红队测试工作流重塑，AI 参与威胁建模与场景设计",
+      "安全左移实践：将 AI 检测集成到产品开发环节，改变交付节奏"
+    ],
+    "tags": [
+      "工作流重构",
+      "生产力提升",
+      "AI 落地案例",
+      "人员能力再定义"
+    ],
+    "speakers": [
+      "GoDaddy",
+      "OpenAI"
+    ]
+  },
+  {
+    "url": "https://openai.com/business/customer-stories/intuit",
+    "title": "Intuit and OpenAI build NightFalcon to secure complex workflows",
+    "source": "OpenAI",
+    "category": "ai-lab",
+    "published": "2026-12-03",
+    "fetched_at": "2026-12-04T04:44:00+08:00",
+    "score": 6,
+    "summary_zh": "Intuit 与 OpenAI 合作开发 NightFalcon，这是一个融合 Intuit 业务场景与 OpenAI 网络安全能力的自动化工具，用于自动化调查和指导修复流程。该案例展示了 AI 在企业安全运维工作流中的落地应用，通过 AI 能力增强复杂工作流的自动化程度，但核心关注点是安全运维效率而非广义的组织结构或人才管理变革。",
+    "key_points": [
+      "AI 与行业专有知识结合，自动化传统依赖人工的安全调查与修复流程",
+      "Agent 型工具在具体业务工作流（安全运维）中的实际落地应用",
+      "通过 AI 提升企业关键运维环节的响应速度和准确度"
+    ],
+    "tags": [
+      "AI 落地应用",
+      "工作流自动化",
+      "生产力提升",
+      "企业安全"
+    ],
+    "speakers": [
+      "Intuit",
+      "OpenAI"
+    ]
+  },
+  {
+    "url": "https://openai.com/index/expanding-our-salesforce-partnership",
+    "title": "OpenAI and Salesforce expand partnership to bring Salesforce workflows to ChatGPT and dots",
+    "source": "OpenAI",
+    "category": "ai-lab",
+    "published": "2026-12-02",
+    "fetched_at": "2026-12-04T04:44:09+08:00",
+    "score": 6,
+    "summary_zh": "OpenAI 与 Salesforce 扩大合作，将销售、市场营销和收入运营工作流集成到 ChatGPT 和 Dots 中。这一举措使企业员工能在 AI 助手中直接执行 Salesforce 核心业务流程，改进工作效率和数据流通。体现了生成式 AI 对业务工作方式的重塑：从查询数据到直接在对话界面完成交易、客户管理等操作，降低了系统切换成本。",
+    "key_points": [
+      "销售、市场、收入运营工作流内嵌 ChatGPT，员工可直接在 AI 助手中执行核心业务",
+      "减少系统切换，提升工作效率，改变员工与企业 CRM 的交互方式",
+      "Agent 能力向企业应用层深化，从信息查询拓展至流程自动化"
+    ],
+    "tags": [
+      "Agent 落地",
+      "企业工作流",
+      "生产力提升",
+      "CRM 集成"
+    ],
+    "speakers": [
+      "OpenAI",
+      "Salesforce"
+    ]
+  }
+]

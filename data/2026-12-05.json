@@ -1,0 +1,129 @@
+[
+  {
+    "url": "https://www.mckinsey.com/featured-insights/mckinsey-on-books/author-talks-why-broken-hierarchies-are-so-hard-to-fix",
+    "title": "Author Talks: Why broken hierarchies are so hard to fix",
+    "source": "McKinsey Insights",
+    "category": "business",
+    "published": "2026-12-04",
+    "fetched_at": "2026-12-05T04:39:51+08:00",
+    "score": 7,
+    "summary_zh": "麦肯锡刊登斯坦福教授 Nir Halevy 研究，探讨组织层级制的双面性：健康的层级能助力组织发展，而破损的层级则导致员工权力竞争与认可冲突。文章暗示 AI 时代组织需要重新审视权力结构与激励机制，以适应更扁平、协作的工作模式。这对企业人力资源战略、团队建设与文化重塑具有实践指导意义。",
+    "key_points": [
+      "健康层级与破损层级的本质差异在于权力分配的清晰度与公正性",
+      "破损层级激发竞争而非协作，损害员工参与度与创新动力",
+      "AI 驱动的扁平化组织需要重新定义领导力与认可机制",
+      "组织需要主动诊断并修复层级设计缺陷，而非被动适应"
+    ],
+    "tags": [
+      "组织结构",
+      "领导力",
+      "企业文化",
+      "人员激励"
+    ],
+    "speakers": [
+      "Nir Halevy (斯坦福教授)",
+      "McKinsey"
+    ]
+  },
+  {
+    "url": "https://www.mckinsey.com/industries/public-sector/our-insights/not-too-big-or-too-small-the-goldilocks-level-for-rewiring-government",
+    "title": "Not too big or too small: The Goldilocks level for rewiring government",
+    "source": "McKinsey Insights",
+    "category": "business",
+    "published": "2026-12-03",
+    "fetched_at": "2026-12-05T04:39:55+08:00",
+    "score": 7,
+    "summary_zh": "麦肯锡研究表明，政府数字化转型的关键在于选择合适的变革单元——端到端的业务域，而非零散的用例或整个机构。这一\"金发女孩\"层级（恰到好处的规模）能平衡推进速度与管理复杂性，对标企业组织结构优化启示：中等粒度的跨职能团队比孤岛式项目或大一统重组更易成功落地变革。",
+    "key_points": [
+      "端到端业务域是最优变革单元，比单个用例规模大、比整机构小",
+      "适当的粒度能平衡执行速度与治理成本，避免两极失败",
+      "对应企业数字化与 AI 转型中的团队重组和流程再造策略"
+    ],
+    "tags": [
+      "组织重构",
+      "数字化转型",
+      "治理模式",
+      "变革管理"
+    ],
+    "speakers": [
+      "McKinsey"
+    ]
+  },
+  {
+    "url": "https://www.mckinsey.com/industries/financial-services/our-insights/insurances-moonshot-automated-end-to-end-claims-processing",
+    "title": "Insurance’s moonshot: Automated, end-to-end claims processing",
+    "source": "McKinsey Insights",
+    "category": "business",
+    "published": "2026-12-03",
+    "fetched_at": "2026-12-05T04:40:00+08:00",
+    "score": 7,
+    "summary_zh": "McKinsey 刊登 Assured CEO Justin Lewis-Weber 的观点，探讨 AI 如何推动保险理赔流程的全面自动化。文章聚焦端到端理赔处理的效率革新，涉及 AI 对保险运营模式的重塑——从手工密集型向自动化转变，这将影响理赔部门的人员配置、工作流设计和成本结构。虽然具体案例细节被截断，但题意清晰指向 AI 对行业运营和组织效率的深层变革。",
+    "key_points": [
+      "AI 推动保险理赔从低效到高效的转变，可能重新定义行业成本结构",
+      "端到端自动化涉及流程重组，对理赔部门人力需求和技能需求的直接影响",
+      "CEO 视角论述 AI 作为战略工具突破长期难题的可能性"
+    ],
+    "tags": [
+      "流程自动化",
+      "运营效率",
+      "人力重构",
+      "AI 落地"
+    ],
+    "speakers": [
+      "Justin Lewis-Weber（Assured CEO）"
+    ]
+  },
+  {
+    "url": "https://developers.googleblog.com/catch-token-misuse-with-agent-anomaly-detection/",
+    "title": "Catch token misuse with Agent Anomaly Detection",
+    "source": "Google Developers Blog",
+    "category": "ai-lab",
+    "published": "2026-12-05",
+    "fetched_at": "2026-12-05T04:40:34+08:00",
+    "score": 6,
+    "summary_zh": "Google 推出 Agent 异常检测中的 Token 滥用检测器，旨在识别 AI Agent 的失控成本而不误伤合法高频用户。核心创新是两阶段分析管道：先用统计学检测异常峰值，再用 LLM 判断意图合理性，从而区分滥用与正常高负荷使用。在模拟文档审查场景测试中，召回率从 29% 提升到 76%，精准度达 98%。这反映了企业部署 Agent 时面临的成本控制与用户体验平衡问题。",
+    "key_points": [
+      "两阶段检测管道：统计异常检测 + LLM 意图判断，降低误报率",
+      "识别三类典型滥用模式：Token 峰值、递归元总结、无限循环",
+      "78% 召回率提升表明企业在大规模 Agent 部署中的成本治理能力",
+      "零误报设计保护合法高频用户，解决 Token 控制的精细化需求"
+    ],
+    "tags": [
+      "Agent 成本管理",
+      "异常检测",
+      "生产力与治理",
+      "企业部署实践"
+    ],
+    "speakers": [
+      "Google"
+    ]
+  },
+  {
+    "url": "https://stratechery.com/2026/agent-questions/",
+    "title": "2026.49: Agent Questions",
+    "source": "Stratechery (free posts)",
+    "category": "analyst",
+    "published": "2026-12-05",
+    "fetched_at": "2026-12-05T04:42:03+08:00",
+    "score": 6,
+    "summary_zh": "Stratechery 周刊汇总本周内容：重点讨论 Agent 商务的定义与度量问题，认为当前理解过于狭隘；分析亚马逊 AWS 在 Agent 基础设施的全栈布局，包括新发布的 Ergo 模型，推断若计算资源趋于商品化，AWS 有能力复制过去 20 年云计算的商业模式；延伸论述科技如何让稀缺能力变得丰富，历史上从青铜到铁器的权力转移类比，AI 也在进行类似的权力再分配。",
+    "key_points": [
+      "Agent 商务定义模糊，现有指标无法准确评估其真实规模和价值",
+      "AWS 建立 Agent 时代的完整堆栈战略，计算商品化后仍保持竞争优势",
+      "AI 正重演历史规律：稀缺能力普及导致权力从中心化机构向分散化转移"
+    ],
+    "tags": [
+      "Agent 应用",
+      "商业模式演变",
+      "基础设施竞争",
+      "权力再分配"
+    ],
+    "speakers": [
+      "Ben (Stratechery author)",
+      "Andrew Sharp",
+      "Matt Garman (AWS CEO)",
+      "Bill",
+      "Jensen Huang"
+    ]
+  }
+]

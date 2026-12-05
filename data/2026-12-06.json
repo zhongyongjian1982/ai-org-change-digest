@@ -1,0 +1,74 @@
+[
+  {
+    "url": "https://www.mckinsey.com/capabilities/strategy-and-corporate-finance/our-insights/bridging-the-ai-value-gap",
+    "title": "Bridging the AI value gap",
+    "source": "McKinsey Insights",
+    "category": "business",
+    "published": "2026-12-04",
+    "fetched_at": "2026-12-06T04:39:41+08:00",
+    "score": 9,
+    "summary_zh": "麦肯锡指出，AI 价值获取的核心瓶颈不在技术而在组织。企业领导者需要摒弃零散的试点项目，进行经营模式的全面重构。这要求从上至下重新审视决策流程、跨部门协作、人员培养和激励机制，确保 AI 能力与业务战略深度融合，而非沦为孤立的技术投资。文章强调组织设计和管理变革是释放 AI 商业价值的关键。",
+    "key_points": [
+      "AI 的价值瓶颈是组织而非技术，要求突破分散试点模式",
+      "企业需全面重构运营模式，整合决策、流程、人员和激励",
+      "AI 建设失败多源于组织孤岛和战略脱节，而非产品能力不足",
+      "高管应将 AI 变革视为组织重塑机遇，而非纯技术投资"
+    ],
+    "tags": [
+      "组织重构",
+      "AI 价值释放",
+      "运营模式创新",
+      "跨部门协作"
+    ],
+    "speakers": [
+      "McKinsey"
+    ]
+  },
+  {
+    "url": "https://discuss.ai.google.dev/t/designing-secure-and-governed-ai-agents-how-much-autonomy-is-too-much/209819",
+    "title": "Designing Secure and Governed AI Agents: How Much Autonomy Is Too Much?",
+    "source": "Google AI Developer Community",
+    "category": "community",
+    "published": "2026-12-05",
+    "fetched_at": "2026-12-06T04:40:58+08:00",
+    "score": 7,
+    "summary_zh": "文章探讨 AI Agent 的安全治理架构，强调自主性与人类控制的平衡。作者提出六大关键挑战：Agent 身份认证与权限管理、工具级权限限制、人工审核流程、提示词注入防护、执行可审计性和错误恢复。核心建议是采用最小权限原则、显式工具授权、审批工作流和完整执行日志。这些设计原则直接影响企业 Agent 部署的可信度与治理成熟度，关乎组织如何安全释放 AI 自主能力。",
+    "key_points": [
+      "Agent 权限架构需分层：身份认证、工具授权、人工审核三层防线",
+      "最小权限原则与显式授权是生产级 Agent 的基础，降低误操作和安全风险",
+      "执行日志、错误恢复、提示词防护构成可审计与可控的 Agent 工作流",
+      "人工审核决策点的划分（低风险自动化 vs 高风险人工批准）是落地的关键"
+    ],
+    "tags": [
+      "Agent 治理",
+      "安全架构",
+      "权限管理",
+      "可信 AI"
+    ],
+    "speakers": []
+  },
+  {
+    "url": "https://openai.com/business/customer-stories/sierra-internal-ai-codex",
+    "title": "Sierra completes 3 months of work in 2 days with Codex",
+    "source": "OpenAI",
+    "category": "ai-lab",
+    "published": "2026-12-04",
+    "fetched_at": "2026-12-06T04:39:49+08:00",
+    "score": 6,
+    "summary_zh": "Sierra 公司利用 OpenAI 的 Codex 构建内部 AI 平台，使员工能够快速获取答案、准备会议、交付代码等。该平台实现了 3 个月工作量在 2 天内完成的效率提升。这反映了生成式 AI 在企业内部工具开发中的价值，但具体如何改变组织流程、人员配置、能力要求的细节有限。",
+    "key_points": [
+      "内部 AI 平台加速开发周期：原需 3 月的工作，借 Codex 缩至 2 天",
+      "覆盖多场景应用：信息查询、会议准备、代码交付等日常工作赋能",
+      "技术赋能但管理影响有限：案例侧重效率指标，缺少组织变革深度分析"
+    ],
+    "tags": [
+      "生产力提升",
+      "AI 工具平台落地",
+      "内部应用案例"
+    ],
+    "speakers": [
+      "Sierra（企业案例方）",
+      "OpenAI（技术方）"
+    ]
+  }
+]

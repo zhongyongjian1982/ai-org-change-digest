@@ -1,0 +1,55 @@
+[
+  {
+    "url": "https://www.lennysnewsletter.com/p/inside-techs-fastest-growing-role",
+    "title": "Inside tech’s fastest-growing role: Why everyone is hiring forward deployed engineers | Jack Gaul (Founding Deployed SWE @ Serval)",
+    "source": "Lenny's Newsletter",
+    "category": "analyst",
+    "published": "2026-12-06",
+    "fetched_at": "2026-12-07T04:41:20+08:00",
+    "score": 8,
+    "summary_zh": "Forward Deployed Engineer（FDE）是科技行业增长最快的岗位，过去一年招聘增长400%。Serval联合创始人Jack Gaul分享了FDE的核心职责：充当工程师与客户之间的桥梁，直接参与客户部署、问题诊断和产品优化。Serval作为AI原生的ServiceNow竞品，从未雇过产品经理，完全依赖FDE团队理解客户需求并反馈产品方向。这反映出AI时代组织结构的深刻变化：传统PM角色被工程师主导的客户接触模式替代，企业更依赖深度技术人员的市场洞察力。",
+    "key_points": [
+      "FDE是AI时代新兴关键角色，直接参与客户部署和问题解决，成为产品反馈的核心渠道",
+      "Serval完全没有PM团队，依靠FDE和工程师主导的流程理解市场，代表组织结构创新",
+      "FDE需具备：深度技术能力、客户理解、决策权——这重塑了工程师职业发展路径",
+      "传统PM正转向部署角色，获得更多一线客户接触机会和真实问题反馈"
+    ],
+    "tags": [
+      "组织重构",
+      "人才策略",
+      "AI时代角色演变",
+      "客户导向工程文化"
+    ],
+    "speakers": [
+      "Jack Gaul",
+      "Serval"
+    ]
+  },
+  {
+    "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
+    "title": "Measuring model capabilities for pacing the frontier",
+    "source": "Anthropic News",
+    "category": "ai-lab",
+    "published": "2026-12-04",
+    "fetched_at": "2026-12-07T04:39:49+08:00",
+    "score": 7,
+    "summary_zh": "Anthropic首席科学官Jared Kaplan回应OpenAI关于AI能力衡量的建议，主张采用预训练损失（loss）作为前沿AI发展的「步调指标」。文章指出loss虽能预测模型能力，但存在三大局限：无法反映强化学习阶段的能力跃升、易被操纵、可能激励实验室转向更危险的RL扩展。Kaplan主张建立包含多维指标的完整监管框架，而非单一指标，以在保持AI研发活力与安全的平衡中推进行业自律与透明度。",
+    "key_points": [
+      "Loss无法捕捉RL阶段的能力增长，大模型在强化学习中获得显著能力提升但loss无变化",
+      "单一指标易被操纵，实验室可在不削弱模型的前提下伪造更差的loss数据",
+      "仅限制预训练会激励实验室转向RL扩展，可能增加风险；需多维度、多指标的完整步调框架",
+      "算法进步主导了近年能力增长，计算量不再是最优衡量指标；Anthropic多数模型用1e26 FLOPs以下训练"
+    ],
+    "tags": [
+      "AI安全治理",
+      "能力衡量",
+      "行业自律",
+      "模型扩展"
+    ],
+    "speakers": [
+      "Jared Kaplan (Anthropic首席科学官)",
+      "Jakub Pachocki (OpenAI首席科学官)",
+      "Sam McCandlish"
+    ]
+  }
+]

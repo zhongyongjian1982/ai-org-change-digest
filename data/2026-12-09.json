@@ -1,0 +1,82 @@
+[
+  {
+    "url": "https://www.mckinsey.com/industries/engineering-construction-and-building-materials/our-insights/where-physical-and-digital-ai-meet-a-talk-with-trimble-ceo-rob-painter",
+    "title": "Where physical and digital AI meet: A talk with Trimble CEO Rob Painter",
+    "source": "McKinsey Insights",
+    "category": "business",
+    "published": "2026-12-08",
+    "fetched_at": "2026-12-09T04:39:44+08:00",
+    "score": 8,
+    "summary_zh": "Trimble CEO Rob Painter探讨AI如何重塑建筑设计与施工方式。从GPS先驱到建筑科技领导者的演变中，AI与物理世界的结合将改变工程项目的规划、协调与执行效率。涉及跨职能团队协作、决策流程优化，以及对建筑行业人员技能需求的转变。",
+    "key_points": [
+      "AI与物理世界融合，将重塑建筑行业的设计、规划与施工流程",
+      "CEO视角探讨组织如何整合数字化能力，重新定义工作方式",
+      "涉及跨部门协作优化与人员技能结构调整",
+      "从GPS硬件到AI-赋能的决策系统，反映企业战略转型路径"
+    ],
+    "tags": [
+      "组织转型",
+      "AI应用场景",
+      "行业数字化",
+      "领导力视点"
+    ],
+    "speakers": [
+      "Rob Painter（Trimble CEO）",
+      "McKinsey"
+    ]
+  },
+  {
+    "url": "https://www.mckinsey.com/industries/financial-services/our-insights/where-trailblazer-meets-tradition-figen-ulgen-at-daiichi-life-group",
+    "title": "Where trailblazer meets tradition: Figen Ulgen at Daiichi Life Group",
+    "source": "McKinsey Insights",
+    "category": "business",
+    "published": "2026-12-07",
+    "fetched_at": "2026-12-09T04:39:57+08:00",
+    "score": 8,
+    "summary_zh": "大一生命集团首席数据与AI官员Figen Ulgen探讨了日本传统企业在AI时代的转型困境。她强调用「管理责任」平衡创新速度，在维护终身雇佣制的前提下推进AI，而非简单裁员。其核心观点是到2030年成功意味着AI应该隐形化——融入流程、赋能员工而非替代，这反映了东方企业对员工关系和长期稳定性的不同理解。涉及组织文化、人才保留、AI伦理等深层管理问题。",
+    "key_points": [
+      "用「管理责任」而非单纯效率驱动AI应用，保护终身雇佣文化",
+      "AI成功定义为隐形化——赋能而非替代员工，提升体验而非裁员",
+      "传统日本企业需在创新速度与员工稳定间找到平衡点",
+      "强调长期人才战略，重塑而非流失核心队伍的能力"
+    ],
+    "tags": [
+      "组织文化",
+      "人才保留战略",
+      "AI伦理与治理",
+      "AI隐形化应用"
+    ],
+    "speakers": [
+      "Figen Ulgen（大一生命集团首席数据与AI官员）",
+      "Daiichi Life Group"
+    ]
+  },
+  {
+    "url": "https://www.lennysnewsletter.com/p/the-management-training-you-never",
+    "title": "The management training you never got",
+    "source": "Lenny's Newsletter",
+    "category": "analyst",
+    "published": "2026-12-08",
+    "fetched_at": "2026-12-09T04:42:09+08:00",
+    "score": 7,
+    "summary_zh": "Lenny 基于两次员工调查发现，有效管理者是影响员工幸福度的最大杠杆，但仅三分之一员工认为自己的管理者高效。问题根源不在于管理者能力差，而是缺乏系统培训。文章由 Raw Signal Group 创始人 Johnathan 和 Melissa Nightingale 撰写，他们基于十多年经验总结了管理者的核心职责、诊断工具与发展路径，为那些被「临时拔擢」而无人指导的管理者补齐缺失的培训。",
+    "key_points": [
+      "有效管理者直接影响员工留任、幸福度和职业倦怠，但多数管理者从未接受过正式管理培训",
+      "问题不在招聘，而在组织缺乏管理者发展体系与系统化指导机制",
+      "\"Management Prism\" 诊断工具可帮助管理者自我评估，明确职责与改进方向",
+      "从 IC 升任管理者通常是突然的角色转变，需要明确的能力框架和心理建设"
+    ],
+    "tags": [
+      "管理者发展",
+      "组织文化",
+      "人才策略",
+      "领导力培训"
+    ],
+    "speakers": [
+      "Lenny",
+      "Johnathan Nightingale",
+      "Melissa Nightingale",
+      "Raw Signal Group"
+    ]
+  }
+]

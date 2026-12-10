@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+<title>2026-12-11 — AI TRANSFORMATION</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #0a0a0a; color: #999; font-family: system-ui, -apple-system, sans-serif; line-height: 1.6; min-height: 100vh; }
+a { color: inherit; text-decoration: none; }
+a:hover { color: #ccc; }
+.back-link { position: fixed; top: 18px; left: 20px; font-family: 'VT323', monospace; font-size: 1.15rem; color: #666; z-index: 100; letter-spacing: 0.02em; transition: color 0.15s; }
+.back-link:hover { color: #aaa; }
+header { padding: 60px 20px 32px; text-align: center; }
+header h1 { font-family: 'VT323', monospace; font-size: clamp(2rem, 6vw, 4rem); color: #999; letter-spacing: 0.12em; line-height: 1.1; margin-bottom: 12px; word-spacing: 0.1em; }
+header p { font-size: 0.88rem; color: #666; letter-spacing: 0.08em; }
+header p a { color: #888; transition: color 0.15s; }
+header p a:hover { color: #ccc; }
+.controls { background: #0a0a0a; border-bottom: 1px solid #1c1c1c; position: sticky; top: 0; z-index: 50; }
+.tabs { display: flex; overflow-x: auto; scrollbar-width: none; padding: 0 16px; max-width: 760px; margin: 0 auto; }
+.tabs::-webkit-scrollbar { display: none; }
+.tab { flex-shrink: 0; background: none; border: none; border-bottom: 2px solid transparent; padding: 14px 12px; font-size: 0.88rem; color: #777; cursor: pointer; font-family: system-ui, sans-serif; display: flex; align-items: center; gap: 5px; white-space: nowrap; transition: color 0.15s, border-color 0.15s; letter-spacing: 0.02em; }
+.tab.active { color: #ddd; border-bottom-color: #777; }
+.tab:hover { color: #bbb; }
+.badge { font-size: 0.74rem; color: #555; }
+.tab.active .badge { color: #999; }
+.filter-bar { display: flex; align-items: center; gap: 10px; padding: 10px 16px; border-top: 1px solid #161616; max-width: 760px; margin: 0 auto; font-size: 0.82rem; color: #666; flex-wrap: wrap; }
+.filter-bar > span { letter-spacing: 0.04em; }
+.filter-bar .sep { color: #2a2a2a; }
+.score-filter { display: flex; gap: 6px; flex-wrap: wrap; }
+.sf-btn { background: none; border: 1px solid #2a2a2a; border-radius: 3px; padding: 3px 11px; font-size: 0.8rem; color: #888; cursor: pointer; font-family: inherit; transition: color 0.15s, border-color 0.15s; letter-spacing: 0.04em; }
+.sf-btn.active, .sf-btn:hover { color: #ddd; border-color: #777; }
+.source-select { background: #0a0a0a; border: 1px solid #2a2a2a; border-radius: 3px; padding: 3px 9px; font-size: 0.8rem; color: #aaa; font-family: inherit; cursor: pointer; outline: none; }
+.source-select:hover { color: #ddd; border-color: #777; }
+.source-select option { background: #0a0a0a; color: #ccc; }
+.list { max-width: 760px; margin: 0 auto; padding: 8px 20px 80px; }
+.day { padding-top: 32px; }
+.day-head { font-size: 0.8rem; color: #555; letter-spacing: 0.12em; padding: 0 0 10px; border-bottom: 1px solid #1c1c1c; margin-bottom: 4px; text-transform: uppercase; }
+.day-head .count { color: #444; margin-left: 6px; }
+.entry { padding: 22px 0; border-bottom: 1px solid #161616; }
+.entry.hidden { display: none; }
+.entry-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 0.8rem; color: #666; margin-bottom: 8px; letter-spacing: 0.03em; }
+.entry-meta .sep { color: #2a2a2a; }
+.entry-score { color: #999; font-variant-numeric: tabular-nums; letter-spacing: 0.05em; font-weight: 500; }
+.entry-score.s-low { color: #666; }
+.entry-title { display: block; font-size: 1.1rem; color: #ccc; transition: color 0.15s; line-height: 1.5; margin-bottom: 10px; font-weight: 500; }
+.entry-title:hover { color: #fff; }
+.entry-summary { font-size: 0.95rem; color: #aaa; line-height: 1.75; margin-bottom: 10px; }
+.entry-bullets { list-style: none; padding: 0; margin: 8px 0 12px; }
+.entry-bullets li { font-size: 0.9rem; color: #888; line-height: 1.75; padding-left: 16px; position: relative; margin-bottom: 2px; }
+.entry-bullets li::before { content: '·'; position: absolute; left: 4px; color: #666; font-weight: bold; }
+.entry-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.entry-chip { font-size: 0.78rem; color: #777; border: 1px solid #2a2a2a; padding: 2px 9px; border-radius: 2px; letter-spacing: 0.03em; }
+.entry-chip.speaker { color: #aaa; border-color: #3a3a3a; }
+.empty-state { text-align: center; padding: 60px 20px; color: #555; font-size: 0.9rem; }
+@media (max-width: 480px) {
+  .list { padding: 8px 14px 60px; }
+  .entry-title { font-size: 1rem; }
+  .entry-summary { font-size: 0.92rem; }
+  .entry-bullets li { font-size: 0.88rem; }
+  .filter-bar { font-size: 0.74rem; gap: 8px; }
+}
+footer { text-align: center; padding: 30px 20px; color: #555; font-size: 0.78rem; letter-spacing: 0.06em; }
+footer a { color: #666; transition: color 0.15s; }
+footer a:hover { color: #999; }
+</style>
+</head>
+<body>
+<a class="back-link" href="https://www.tedzhong.com/">← tedzhong.com</a>
+<header>
+  <h1>2026-12-11</h1>
+  <p>6 条 · <a href="../index.html">← 返回最新</a> · <a href="./">归档</a></p>
+</header>
+<div class="controls">
+  <div class="tabs"><button class="tab active" data-cat="all">全部<span class="badge">6</span></button><button class="tab" data-cat="ai-lab">AI 实验室<span class="badge">1</span></button><button class="tab" data-cat="business">商业<span class="badge">5</span></button></div>
+  <div class="filter-bar">
+    <span>评分</span>
+    <div class="score-filter">
+      <button class="sf-btn active" data-score="6">≥6</button>
+      <button class="sf-btn" data-score="7">≥7</button>
+      <button class="sf-btn" data-score="8">≥8</button>
+      <button class="sf-btn" data-score="9">≥9</button>
+    </div>
+    <span class="sep">·</span>
+    <span>来源</span>
+    <select class="source-select" id="f-source"><option value="*">全部</option><option value="Google Developers Blog">Google Developers Blog</option><option value="McKinsey Insights">McKinsey Insights</option></select>
+  </div>
+</div>
+<div class="list">
+<section class="day"><div class="day-head">2026-12-11<span class="count">· 6 条</span></div>
+    <article class="entry" data-source="McKinsey Insights" data-category="business" data-score="8">
+      <div class="entry-meta">
+        <span class="entry-score">8/10</span>
+        <span class="sep">·</span>
+        <span>McKinsey Insights</span>
+        <span class="sep">·</span>
+        <span>商业</span>
+        <span class="sep">·</span>
+        <span>2026-12-10</span>
+      </div>
+      <a class="entry-title" href="https://www.mckinsey.com/mgi/our-research/business-value-and-disruption-from-ai" target="_blank" rel="noopener">Business value and disruption from AI</a>
+      <p class="entry-summary">麦肯锡指出，到2035年AI可能创造高达12万亿美元的经济价值，但这种价值创造伴随着竞争格局的剧烈重塑——现有价值分配将被打破，谁能掌握AI优势谁就能获得新的竞争壁垒。企业应尽早识别AI增强的核心竞争优势，抓住窗口期布局，否则将面临被颠覆的风险。这反映了AI时代的&quot;赢家通吃&quot;逻辑对组织战略和市场地位的深层影响。</p>
+      <ul class="entry-bullets"><li>AI价值创造与价值转移并存，12万亿美元规模中蕴含权力重塑</li><li>竞争优势需要提前识别与锚定，错失时机将导致相对衰退</li><li>企业战略重点：从防守转向进攻，主动拥抱AI驱动的业务变革</li></ul>
+      <div class="entry-chips"><span class="entry-chip speaker">McKinsey</span><span class="entry-chip">战略定位</span><span class="entry-chip">竞争力重构</span><span class="entry-chip">AI价值分配</span><span class="entry-chip">组织转型窗口期</span></div>
+    </article>
+    
+    <article class="entry" data-source="McKinsey Insights" data-category="business" data-score="8">
+      <div class="entry-meta">
+        <span class="entry-score">8/10</span>
+        <span class="sep">·</span>
+        <span>McKinsey Insights</span>
+        <span class="sep">·</span>
+        <span>商业</span>
+        <span class="sep">·</span>
+        <span>2026-12-10</span>
+      </div>
+      <a class="entry-title" href="https://www.mckinsey.com/capabilities/growth-marketing-and-sales/our-insights/the-future-of-marketing-unlocking-enterprise-growth-with-ai" target="_blank" rel="noopener">The future of marketing: Unlocking enterprise growth with AI</a>
+      <p class="entry-summary">麦肯锡认为，CMO 若要通过 Agent AI 驱动营销增长，需超越工具应用层面，进行组织层面的根本性重设计。CEO 普遍期待营销部门带来可量化增长，而 Agent AI 的真正价值在于重塑营销工作流、决策流程和团队能力结构。这意味着不仅是技术上线，更涉及岗位职责重分配、流程自动化和人才能力升级——组织变革是前提条件。</p>
+      <ul class="entry-bullets"><li>Agent AI 不只是营销工具，而是组织重塑的杠杆，需配套组织结构调整</li><li>CMO 需从工具思维转向流程重设，重新定义营销团队的角色和能力边界</li><li>CEO 对营销 ROI 要求提高，倒逼营销部门必须通过组织创新而非简单工具替代来实现增长</li><li>成功的 AI 落地取决于组织准备程度，而非 AI 技术本身</li></ul>
+      <div class="entry-chips"><span class="entry-chip speaker">McKinsey</span><span class="entry-chip">组织重构</span><span class="entry-chip">营销转型</span><span class="entry-chip">Agent 落地</span><span class="entry-chip">人才能力升级</span></div>
+    </article>
+    
+    <article class="entry" data-source="McKinsey Insights" data-category="business" data-score="8">
+      <div class="entry-meta">
+        <span class="entry-score">8/10</span>
+        <span class="sep">·</span>
+        <span>McKinsey Insights</span>
+        <span class="sep">·</span>
+        <span>商业</span>
+        <span class="sep">·</span>
+        <span>2026-12-10</span>
+      </div>
+      <a class="entry-title" href="https://www.mckinsey.com/capabilities/quantumblack/our-insights/why-openais-chief-economist-is-bullish-on-humans" target="_blank" rel="noopener">Why OpenAI’s chief economist is bullish on humans</a>
+      <p class="entry-summary">OpenAI首席经济学家Ronnie Chatterji阐述AI项目成败的关键因素，强调人的判断力在将AI投资转化为增长的决定性作用。文章暗示成功的AI落地不在技术本身，而在于组织如何整合人与AI、如何设计决策流程。这对企业领导者理解AI投资ROI、人员角色重定位具有参考价值。</p>
+      <ul class="entry-bullets"><li>AI项目成败取决于人的决策能力和判断力的正确应用，而非单纯的技术优势</li><li>企业需要重新定义人与AI的协作模式，将AI视为增强人类能力的工具</li><li>AI投资转化为实际增长需要组织结构和工作流程的适配调整</li><li>对人的判断、领导力和战略思维的需求在AI时代反而提高，而非被替代</li></ul>
+      <div class="entry-chips"><span class="entry-chip speaker">Ronnie Chatterji (OpenAI首席经济学家)</span><span class="entry-chip speaker">McKinsey</span><span class="entry-chip">人机协作</span><span class="entry-chip">AI投资回报</span><span class="entry-chip">组织能力</span><span class="entry-chip">领导力</span></div>
+    </article>
+    
+    <article class="entry" data-source="Google Developers Blog" data-category="ai-lab" data-score="7">
+      <div class="entry-meta">
+        <span class="entry-score">7/10</span>
+        <span class="sep">·</span>
+        <span>Google Developers Blog</span>
+        <span class="sep">·</span>
+        <span>AI 实验室</span>
+        <span class="sep">·</span>
+        <span>2026-12-11</span>
+      </div>
+      <a class="entry-title" href="https://developers.googleblog.com/run-ai-agents-on-kubernetes-with-ax/" target="_blank" rel="noopener">Declare AI agent workloads once and run them from your laptop to Kubernetes with AX</a>
+      <p class="entry-summary">Google 推出 AX 框架，让 AI Agent 工作负载声明一次即可跨本地开发环境与 Kubernetes 生产环境运行。通过统一的 Workspace、Gateway、Task 三层清单规范，解决 Agent 在不同运行时的沙箱、文件系统、网络、密钥配置差异问题。这是 Agent 工程化落地的关键基础设施创新——消除开发到部署的配置重复与环境漂移，使 Agent 像容器化应用一样具备可移植性，降低企业实施 Agent 工作流的运维成本。</p>
+      <ul class="entry-bullets"><li>统一声明式配置：一份 AX 清单支持本地开发、GKE 生产无缝切换</li><li>解决环保差异：标准化沙箱、文件、网络、密钥管理跨环境一致性</li><li>Agent 工程化基础：将 Agent 视为可部署工作单元而非即时请求</li><li>降低运维成本：消除重复配置，简化企业 Agent 生产化路径</li></ul>
+      <div class="entry-chips"><span class="entry-chip speaker">Google Developers</span><span class="entry-chip">Agent 基础设施</span><span class="entry-chip">运维标准化</span><span class="entry-chip">跨环境部署</span><span class="entry-chip">生产化落地</span></div>
+    </article>
+    
+    <article class="entry" data-source="McKinsey Insights" data-category="business" data-score="7">
+      <div class="entry-meta">
+        <span class="entry-score">7/10</span>
+        <span class="sep">·</span>
+        <span>McKinsey Insights</span>
+        <span class="sep">·</span>
+        <span>商业</span>
+        <span class="sep">·</span>
+        <span>2026-12-09</span>
+      </div>
+      <a class="entry-title" href="https://www.mckinsey.com/capabilities/tech-and-ai/how-we-help-clients/putting-ai-to-work-when-disaster-strikes" target="_blank" rel="noopener">Putting AI to work when disaster strikes</a>
+      <p class="entry-summary">麦肯锡与联合国全球脉搏倡议合作创立DISHA联盟，整合人道主义组织、科技公司、数据提供商和资金方，利用AI和数据分析为灾难应急响应赋能。通过AI技术帮助灾难应对者快速定位受灾人口、评估基础设施损害、精准分配救援资源。这体现了AI在极端情景下如何重塑组织间协作、应急决策流程和资源配置效率。</p>
+      <ul class="entry-bullets"><li>跨部门联盟协作：人道组织、科技公司、数据方通过共享平台统一行动，改变灾难应急的组织方式</li><li>AI赋能决策：实时数据和AI分析替代手工调查，加快救援指挥中心的态势感知和优先级判断</li><li>资源分配优化：从凭经验到数据驱动，提升救援资源向最需要地区的精准投放效率</li><li>新型能力需求：灾难应急团队需掌握数据解读和AI工具使用，对人员培训和角色重塑有新要求</li></ul>
+      <div class="entry-chips"><span class="entry-chip speaker">McKinsey</span><span class="entry-chip speaker">UN Global Pulse</span><span class="entry-chip speaker">DISHA联盟</span><span class="entry-chip">跨组织协作</span><span class="entry-chip">应急管理数字化</span><span class="entry-chip">AI决策赋能</span><span class="entry-chip">人才能力重构</span></div>
+    </article>
+    
+    <article class="entry" data-source="McKinsey Insights" data-category="business" data-score="7">
+      <div class="entry-meta">
+        <span class="entry-score">7/10</span>
+        <span class="sep">·</span>
+        <span>McKinsey Insights</span>
+        <span class="sep">·</span>
+        <span>商业</span>
+        <span class="sep">·</span>
+        <span>2026-12-07</span>
+      </div>
+      <a class="entry-title" href="https://www.mckinsey.com/featured-insights/year-in-review/year-in-insights" target="_blank" rel="noopener">2026: Overall top ten insights</a>
+      <p class="entry-summary">麦肯锡总结2026年最受关注的十大洞察，聚焦AI在企业中创造真实价值的方式及领导层的适应策略。文章暗示AI价值创造需要有意识的组织变革与领导力调整，而非技术自动落地。作为全球顶级咨询机构的年度总结，反映企业界对AI组织影响的关键认知，但具体观点和案例数据因摘段不完整而无法深入评估。</p>
+      <ul class="entry-bullets"><li>AI价值创造与领导力适应紧密相关，单纯技术投入不足</li><li>2026年企业实践表明AI落地需要有意的组织策略调整</li><li>麦肯锡年度热读排行反映高管关注AI对企业的战略影响</li></ul>
+      <div class="entry-chips"><span class="entry-chip speaker">McKinsey</span><span class="entry-chip">领导力转变</span><span class="entry-chip">AI价值创造</span><span class="entry-chip">组织适应</span><span class="entry-chip">战略实践</span></div>
+    </article>
+    </section>
+</div>
+<footer>
+  由 Claude Haiku 4.5 每日构建 · 2026-12-11 04:43 CST
+</footer>
+<script>
+function applyFilters() {
+  const activeTab = document.querySelector('.tab.active');
+  const cat = activeTab ? activeTab.dataset.cat : 'all';
+  const activeScore = document.querySelector('.sf-btn.active');
+  const minScore = activeScore ? parseInt(activeScore.dataset.score, 10) : 6;
+  const srcEl = document.getElementById('f-source');
+  const src = srcEl ? srcEl.value : '*';
+  document.querySelectorAll('.entry').forEach(e => {
+    const ec = e.dataset.category, es = e.dataset.source, esc = parseInt(e.dataset.score, 10);
+    const show = (cat === 'all' || ec === cat) && (src === '*' || es === src) && esc >= minScore;
+    e.classList.toggle('hidden', !show);
+  });
+  document.querySelectorAll('.day').forEach(d => {
+    const any = Array.from(d.querySelectorAll('.entry')).some(e => !e.classList.contains('hidden'));
+    d.style.display = any ? '' : 'none';
+  });
+}
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
+    t.classList.add('active');
+    applyFilters();
+  }));
+  document.querySelectorAll('.sf-btn').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.sf-btn').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    applyFilters();
+  }));
+  const srcEl = document.getElementById('f-source');
+  if (srcEl) srcEl.addEventListener('change', applyFilters);
+});
+</script>
+</body>
+</html>

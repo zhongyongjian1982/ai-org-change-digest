@@ -1,0 +1,102 @@
+[
+  {
+    "url": "https://www.mckinsey.com/industries/healthcare/our-insights/scaling-agentic-ai-across-the-healthcare-revenue-cycle",
+    "title": "Scaling agentic AI across the healthcare revenue cycle",
+    "source": "McKinsey Insights",
+    "category": "business",
+    "published": "2026-12-11",
+    "fetched_at": "2026-12-12T04:39:52+08:00",
+    "score": 8,
+    "summary_zh": "麦肯锡研究表明，大多数医疗系统已采用 AI 处理收入周期，但鲜有实质性成果。成功关键在于跨职能协作与构建 Agent 系统，用于流程编排、智能决策与质量控制。这反映了生成式 AI 从技术应用向组织协同与工作流程重塑的转变，特别是在复杂、跨部门的业务场景中。",
+    "key_points": [
+      "AI 在医疗收入周期中普遍应用，但多数未产生实际商业价值",
+      "成功依赖跨职能协作，而非单纯技术部署",
+      "Agent 系统作为核心，承担流程自动化、决策智能与质量把控职能",
+      "反映组织需要重构流程与部门协作方式以释放 AI 潜能"
+    ],
+    "tags": [
+      "Agent 应用",
+      "跨职能协作",
+      "流程自动化",
+      "组织变革"
+    ],
+    "speakers": [
+      "McKinsey"
+    ]
+  },
+  {
+    "url": "https://www.mckinsey.com/capabilities/people-and-organization/our-insights/the-more-ai-can-do-the-more-purpose-matters",
+    "title": "The more AI can do, the more purpose matters",
+    "source": "McKinsey Insights",
+    "category": "business",
+    "published": "2026-12-11",
+    "fetched_at": "2026-12-12T04:39:56+08:00",
+    "score": 8,
+    "summary_zh": "McKinsey 指出，随着 AI 能力扩展，企业面临更多选择，但人的价值判断变得关键。当人类工作从执行转向判断决策，明确的组织目标和员工价值观对齐至关重要。这意味着领导者需要重新定义员工角色——从任务执行者转变为战略决策者，同时建立清晰的企业目标体系来指导员工在 AI 赋能下如何做选择。",
+    "key_points": [
+      "AI 扩展了组织可能性空间，但人的判断力决定了真正该追求哪些方向",
+      "人类工作重心转向判断与决策，而非例行执行",
+      "员工价值观与组织目标对齐成为新的管理核心",
+      "领导力需从流程管理转向战略引导与目的驱动"
+    ],
+    "tags": [
+      "领导力重塑",
+      "组织文化",
+      "人才赋能",
+      "AI 时代工作方式"
+    ],
+    "speakers": [
+      "McKinsey"
+    ]
+  },
+  {
+    "url": "https://www.mckinsey.com/capabilities/growth-marketing-and-sales/our-insights/how-ai-labs-at-salesforce-is-putting-ai-to-work-across-the-enterprise",
+    "title": "How AI Labs at Salesforce is putting AI to work across the enterprise",
+    "source": "McKinsey Insights",
+    "category": "business",
+    "published": "2026-12-11",
+    "fetched_at": "2026-12-12T04:40:03+08:00",
+    "score": 8,
+    "summary_zh": "Salesforce AI Labs 首席收入官 Kaylin Voss 揭示该部门如何像内部风投一样运作，通过 AI 帮助销售团队将更多时间用于客户互动。这反映了头部 SaaS 企业如何重组内部结构以加速 AI 应用，通过自动化低价值任务释放人力资源，改变销售工作流和人员配置模式。体现了 AI 对企业运营效率和员工时间分配的直接影响。",
+    "key_points": [
+      "AI Labs 以风投模式运作，快速验证 AI 场景，加速企业内部创新落地",
+      "AI 自动化繁琐任务，让销售人员聚焦高价值客户互动，改变工作节奏",
+      "大型科技企业开始独立组织架构应对 AI 转型，体现人员重组与能力迭代需求"
+    ],
+    "tags": [
+      "AI 组织重构",
+      "销售团队转变",
+      "内部创新机制",
+      "人力资源释放"
+    ],
+    "speakers": [
+      "Kaylin Voss",
+      "Salesforce"
+    ]
+  },
+  {
+    "url": "https://www.mckinsey.com/capabilities/strategy-and-corporate-finance/our-insights/you-cant-outwork-this-job-nitin-nohria-on-the-reality-of-being-ceo",
+    "title": "‘You can’t outwork this job’: Nitin Nohria on the reality of being CEO",
+    "source": "McKinsey Insights",
+    "category": "business",
+    "published": "2026-12-09",
+    "fetched_at": "2026-12-12T04:40:07+08:00",
+    "score": 7,
+    "summary_zh": "哈佛商学院前院长 Nitin Nohria 阐述 CEO 角色的现实与成功法则。核心观点：CEO 工作无法通过加班解决，需要战略性自我管理。他提出「每三年辞职一次」（定期反思与重启）和「第一天写退休演讲」等心智模式，强调领导力不在于工作时长，而在于清晰的优先级、自我认知与有意的决策。这对于 AI 时代 CEO 如何重新定义领导职责、时间分配与组织赋权有启示意义。",
+    "key_points": [
+      "CEO 成功不靠工时，需战略性自我管理与清晰优先级",
+      "「每三年辞职一次」促进定期反思，避免路径依赖与惯性决策",
+      "第一天写退休演讲，强化终局思维与长期价值观对齐",
+      "AI 时代领导力转向：授权而非事必躬亲，释放战略思维空间"
+    ],
+    "tags": [
+      "领导力",
+      "CEO 管理哲学",
+      "自我管理",
+      "组织赋权"
+    ],
+    "speakers": [
+      "Nitin Nohria"
+    ]
+  }
+]

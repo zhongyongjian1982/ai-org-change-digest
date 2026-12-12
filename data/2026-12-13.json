@@ -1,0 +1,56 @@
+[
+  {
+    "url": "https://www.anthropic.com/news/risk-report-updates",
+    "title": "Updating the alignment and AI R&D risk assessments from our August Risk Report",
+    "source": "Anthropic News",
+    "category": "ai-lab",
+    "published": "2026-12-10",
+    "fetched_at": "2026-12-13T04:40:07+08:00",
+    "score": 7,
+    "summary_zh": "Anthropic 更新了 8 月发布的 AI 风险评估报告。核心变化：(1)误对齐导致灾难性风险从「极低」上调至「低」，因为新模型能力大幅提升使评估难度增加；(2)自动化 AI R&D 风险从「低」调至「不确定」，主要原因是安全防护不足以应对高级威胁。为缓解风险，Anthropic 采取两项关键举措：延迟下一代前沿模型预训练至 1 月（加强权重安全和对齐质量），实验 14 天缓冲期在能力研究前使用新模型。这反映出 AI 组织在快速扩展与安全平衡中的真实困境与决策权衡。",
+    "key_points": [
+      "模型能力跃升使风险评估难度增加，误对齐风险等级上调，反映组织内部信心边界变化",
+      "自动化 AI R&D 风险转向「不确定」，安全防护成为核心瓶颈，涉及整个行业的技术控制能力",
+      "主动延迟前沿模型开发周期与采用缓冲期，体现 AI 组织在扩展速度与安全之间的显式决策",
+      "投入更多资源于安全和对齐评估，说明高能力 AI 系统的治理成本快速上升"
+    ],
+    "tags": [
+      "AI 风险治理",
+      "组织决策与权衡",
+      "能力边界认知",
+      "安全与速度平衡"
+    ],
+    "speakers": [
+      "Anthropic",
+      "Dario Amodei（Anthropic CEO）"
+    ]
+  },
+  {
+    "url": "https://stratechery.com/2026/apple-apps-and-ai/",
+    "title": "2026.50: Apple, Apps, and AI",
+    "source": "Stratechery (free posts)",
+    "category": "analyst",
+    "published": "2026-12-12",
+    "fetched_at": "2026-12-13T04:41:30+08:00",
+    "score": 7,
+    "summary_zh": "Stratechery 周刊综述讨论 AI Agent 对应用生态和组织规模的影响。核心观点：AI Agent 正在改变公司最小可行规模，使单人创业者能通过 Agent 补齐缺失能力（编码、营销、运营等），无需招聘即可扩展到百万美元收入级别。数据显示 2023-2025 年间百万美元收入的独立创业者数量增长超 2 倍，高 AI 采纳行业的无雇员企业增长更快。这意味着 AI 可能正在提升单人公司的可行收入上限，改变传统的团队扩展逻辑。同时涉及 iOS/iPhone 在 Agent 时代的未来定位问题。",
+    "key_points": [
+      "AI Agent 使单人创业者能补齐多项专业技能缺口，无需组建团队即可实现规模化收入",
+      "2025 年百万美元收入独立创业者数量较 2023 年增长超 2 倍，五百万级增长 3 倍",
+      "互联网降低了公司最小规模，AI 可能在提升单人公司的可行收益天花板",
+      "高 AI 采纳行业的无雇员企业增长速度更快，反映人力替代趋势"
+    ],
+    "tags": [
+      "组织规模变革",
+      "独立创业者",
+      "Agent 能力补齐",
+      "人力需求重塑"
+    ],
+    "speakers": [
+      "Ben Thompson",
+      "Mark Gurman",
+      "Andrew Sharp",
+      "Stripe Economics"
+    ]
+  }
+]

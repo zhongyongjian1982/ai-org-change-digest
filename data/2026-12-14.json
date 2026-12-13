@@ -1,0 +1,34 @@
+[
+  {
+    "url": "https://www.lennysnewsletter.com/p/a-grounding-conversation-on-what",
+    "title": "A grounding conversation on what AI is not changing | Jeff Patton",
+    "source": "Lenny's Newsletter",
+    "category": "analyst",
+    "published": "2026-12-13",
+    "fetched_at": "2026-12-14T04:41:53+08:00",
+    "score": 7,
+    "summary_zh": "资深产品管理教练 Jeff Patton 认为 AI 并未改变产品开发的根本原则。他指出大多数团队陷入「第三世界产品文化」，AI 往往只是让团队更快地做蠢事。Patton 强调应关注结果与影响而非输出，批评许多 AI 产品是「舞蹈熊软件」（华而不实）。他主张回归敏捷宣言的本质，重新审视用户故事格式，倡导「慢软件运动」，认为优秀团队的核心竞争力——理解用户、做出正确决策——在 AI 时代反而更重要。",
+    "key_points": [
+      "AI 加速了平庸的做法，不能弥补产品思维缺陷；根本问题是团队文化和决策能力",
+      "区分输出、结果、影响三个层次，AI 时代更需聚焦后两者而非盲目追求产出",
+      "批评「舞蹈熊软件」现象，许多 AI 产品缺乏真实用户价值，只是技术堆砌",
+      "敏捷与 Agile 本质未变，关键是深度理解用户需求、反复验证而非形式化流程",
+      "倡导「慢软件运动」，质量与深思熟虑的决策比盲目迭代更能适应各类环境"
+    ],
+    "tags": [
+      "产品管理",
+      "组织文化",
+      "工作方式",
+      "AI 陷阱"
+    ],
+    "speakers": [
+      "Jeff Patton",
+      "Marty Cagan",
+      "Teresa Torres",
+      "Alan Cooper",
+      "Eric Ries",
+      "Gergely Orosz",
+      "Sherif Mansour"
+    ]
+  }
+]

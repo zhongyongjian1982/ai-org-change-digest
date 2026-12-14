@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+<title>2026-12-15 — AI TRANSFORMATION</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #0a0a0a; color: #999; font-family: system-ui, -apple-system, sans-serif; line-height: 1.6; min-height: 100vh; }
+a { color: inherit; text-decoration: none; }
+a:hover { color: #ccc; }
+.back-link { position: fixed; top: 18px; left: 20px; font-family: 'VT323', monospace; font-size: 1.15rem; color: #666; z-index: 100; letter-spacing: 0.02em; transition: color 0.15s; }
+.back-link:hover { color: #aaa; }
+header { padding: 60px 20px 32px; text-align: center; }
+header h1 { font-family: 'VT323', monospace; font-size: clamp(2rem, 6vw, 4rem); color: #999; letter-spacing: 0.12em; line-height: 1.1; margin-bottom: 12px; word-spacing: 0.1em; }
+header p { font-size: 0.88rem; color: #666; letter-spacing: 0.08em; }
+header p a { color: #888; transition: color 0.15s; }
+header p a:hover { color: #ccc; }
+.controls { background: #0a0a0a; border-bottom: 1px solid #1c1c1c; position: sticky; top: 0; z-index: 50; }
+.tabs { display: flex; overflow-x: auto; scrollbar-width: none; padding: 0 16px; max-width: 760px; margin: 0 auto; }
+.tabs::-webkit-scrollbar { display: none; }
+.tab { flex-shrink: 0; background: none; border: none; border-bottom: 2px solid transparent; padding: 14px 12px; font-size: 0.88rem; color: #777; cursor: pointer; font-family: system-ui, sans-serif; display: flex; align-items: center; gap: 5px; white-space: nowrap; transition: color 0.15s, border-color 0.15s; letter-spacing: 0.02em; }
+.tab.active { color: #ddd; border-bottom-color: #777; }
+.tab:hover { color: #bbb; }
+.badge { font-size: 0.74rem; color: #555; }
+.tab.active .badge { color: #999; }
+.filter-bar { display: flex; align-items: center; gap: 10px; padding: 10px 16px; border-top: 1px solid #161616; max-width: 760px; margin: 0 auto; font-size: 0.82rem; color: #666; flex-wrap: wrap; }
+.filter-bar > span { letter-spacing: 0.04em; }
+.filter-bar .sep { color: #2a2a2a; }
+.score-filter { display: flex; gap: 6px; flex-wrap: wrap; }
+.sf-btn { background: none; border: 1px solid #2a2a2a; border-radius: 3px; padding: 3px 11px; font-size: 0.8rem; color: #888; cursor: pointer; font-family: inherit; transition: color 0.15s, border-color 0.15s; letter-spacing: 0.04em; }
+.sf-btn.active, .sf-btn:hover { color: #ddd; border-color: #777; }
+.source-select { background: #0a0a0a; border: 1px solid #2a2a2a; border-radius: 3px; padding: 3px 9px; font-size: 0.8rem; color: #aaa; font-family: inherit; cursor: pointer; outline: none; }
+.source-select:hover { color: #ddd; border-color: #777; }
+.source-select option { background: #0a0a0a; color: #ccc; }
+.list { max-width: 760px; margin: 0 auto; padding: 8px 20px 80px; }
+.day { padding-top: 32px; }
+.day-head { font-size: 0.8rem; color: #555; letter-spacing: 0.12em; padding: 0 0 10px; border-bottom: 1px solid #1c1c1c; margin-bottom: 4px; text-transform: uppercase; }
+.day-head .count { color: #444; margin-left: 6px; }
+.entry { padding: 22px 0; border-bottom: 1px solid #161616; }
+.entry.hidden { display: none; }
+.entry-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 0.8rem; color: #666; margin-bottom: 8px; letter-spacing: 0.03em; }
+.entry-meta .sep { color: #2a2a2a; }
+.entry-score { color: #999; font-variant-numeric: tabular-nums; letter-spacing: 0.05em; font-weight: 500; }
+.entry-score.s-low { color: #666; }
+.entry-title { display: block; font-size: 1.1rem; color: #ccc; transition: color 0.15s; line-height: 1.5; margin-bottom: 10px; font-weight: 500; }
+.entry-title:hover { color: #fff; }
+.entry-summary { font-size: 0.95rem; color: #aaa; line-height: 1.75; margin-bottom: 10px; }
+.entry-bullets { list-style: none; padding: 0; margin: 8px 0 12px; }
+.entry-bullets li { font-size: 0.9rem; color: #888; line-height: 1.75; padding-left: 16px; position: relative; margin-bottom: 2px; }
+.entry-bullets li::before { content: '·'; position: absolute; left: 4px; color: #666; font-weight: bold; }
+.entry-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.entry-chip { font-size: 0.78rem; color: #777; border: 1px solid #2a2a2a; padding: 2px 9px; border-radius: 2px; letter-spacing: 0.03em; }
+.entry-chip.speaker { color: #aaa; border-color: #3a3a3a; }
+.empty-state { text-align: center; padding: 60px 20px; color: #555; font-size: 0.9rem; }
+@media (max-width: 480px) {
+  .list { padding: 8px 14px 60px; }
+  .entry-title { font-size: 1rem; }
+  .entry-summary { font-size: 0.92rem; }
+  .entry-bullets li { font-size: 0.88rem; }
+  .filter-bar { font-size: 0.74rem; gap: 8px; }
+}
+footer { text-align: center; padding: 30px 20px; color: #555; font-size: 0.78rem; letter-spacing: 0.06em; }
+footer a { color: #666; transition: color 0.15s; }
+footer a:hover { color: #999; }
+</style>
+</head>
+<body>
+<a class="back-link" href="https://www.tedzhong.com/">← tedzhong.com</a>
+<header>
+  <h1>2026-12-15</h1>
+  <p>9 条 · <a href="../index.html">← 返回最新</a> · <a href="./">归档</a></p>
+</header>
+<div class="controls">
+  <div class="tabs"><button class="tab active" data-cat="all">全部<span class="badge">9</span></button><button class="tab" data-cat="ai-lab">AI 实验室<span class="badge">3</span></button><button class="tab" data-cat="analyst">分析师<span class="badge">2</span></button><button class="tab" data-cat="business">商业<span class="badge">3</span></button><button class="tab" data-cat="community">开发者社区<span class="badge">1</span></button></div>
+  <div class="filter-bar">
+    <span>评分</span>
+    <div class="score-filter">
+      <button class="sf-btn active" data-score="6">≥6</button>
+      <button class="sf-btn" data-score="7">≥7</button>
+      <button class="sf-btn" data-score="8">≥8</button>
+      <button class="sf-btn" data-score="9">≥9</button>
+    </div>
+    <span class="sep">·</span>
+    <span>来源</span>
+    <select class="source-select" id="f-source"><option value="*">全部</option><option value="Google Developers Blog">Google Developers Blog</option><option value="Google Gemini Blog">Google Gemini Blog</option><option value="Lenny&#x27;s Newsletter">Lenny&#x27;s Newsletter</option><option value="McKinsey Insights">McKinsey Insights</option><option value="OpenAI Developer Community">OpenAI Developer Community</option><option value="Stratechery (free posts)">Stratechery (free posts)</option></select>
+  </div>
+</div>
+<div class="list">
+<section class="day"><div class="day-head">2026-12-15<span class="count">· 9 条</span></div>
+    <article class="entry" data-source="McKinsey Insights" data-category="business" data-score="8">
+      <div class="entry-meta">
+        <span class="entry-score">8/10</span>
+        <span class="sep">·</span>
+        <span>McKinsey Insights</span>
+        <span class="sep">·</span>
+        <span>商业</span>
+        <span class="sep">·</span>
+        <span>2026-12-14</span>
+      </div>
+      <a class="entry-title" href="https://www.mckinsey.com/capabilities/m-and-a/our-insights/how-visma-is-building-a-software-business-for-the-ai-era" target="_blank" rel="noopener">How Visma is building a software business for the AI era</a>
+      <p class="entry-summary">Visma CEO Merete Hverven分享了在AI时代扩展软件业务的经验。核心洞察包括：通过战略并购快速获得AI能力而非自研；组织需要具备持续变革的文化和人才培养机制；传统软件商业模式正面临重塑压力，需重新定义产品价值链和客户获取方式；AI不仅是技术创新，更是对组织结构、决策流程、员工技能需求的系统性冲击。</p>
+      <ul class="entry-bullets"><li>并购策略优于内部研发，快速集成AI能力并融入产品线是竞争优势</li><li>AI时代需构建学习型组织文化，员工持续培训与角色转变是关键</li><li>软件商业模式迭代：从许可证模式转向订阅与AI增值服务混合模式</li><li>组织灵活性与决策敏捷性是应对AI技术快速迭代的基础保障</li></ul>
+      <div class="entry-chips"><span class="entry-chip speaker">Merete Hverven（Visma CEO）</span><span class="entry-chip speaker">McKinsey</span><span class="entry-chip">组织重构</span><span class="entry-chip">AI并购战略</span><span class="entry-chip">人才发展</span><span class="entry-chip">商业模式创新</span></div>
+    </article>
+    
+    <article class="entry" data-source="McKinsey Insights" data-category="business" data-score="8">
+      <div class="entry-meta">
+        <span class="entry-score">8/10</span>
+        <span class="sep">·</span>
+        <span>McKinsey Insights</span>
+        <span class="sep">·</span>
+        <span>商业</span>
+        <span class="sep">·</span>
+        <span>2026-12-14</span>
+      </div>
+      <a class="entry-title" href="https://www.mckinsey.com/capabilities/operations/our-insights/state-of-customer-care-2027-leaders-pull-ahead-in-race-to-agentic-value" target="_blank" rel="noopener">State of Customer Care 2027: Leaders pull ahead in race to agentic value</a>
+      <p class="entry-summary">麦肯锡第六期客户服务现状调查显示，领先企业正通过Agent AI转变客户服务的经济效益、工作方式和客户体验。调查揭示了头部公司如何利用生成式AI和Agent技术重塑服务流程、提升效率并创造竞争优势。这反映了AI不仅是技术升级，更是组织层面的运营模式创新，涉及流程重组、人员能力重定义和成本结构优化。</p>
+      <ul class="entry-bullets"><li>领先企业通过Agent AI实现客户服务经济效益显著提升，拉大与追随者差距</li><li>AI驱动的新工作方式改变客户服务团队的角色定位与协作模式</li><li>Agent技术不仅提升效率，更改变客户体验和服务质量评估维度</li><li>组织需主动调整流程、人员配置和管理框架以适应Agent时代</li></ul>
+      <div class="entry-chips"><span class="entry-chip speaker">McKinsey</span><span class="entry-chip">Agent落地</span><span class="entry-chip">运营转型</span><span class="entry-chip">人员能力重塑</span><span class="entry-chip">竞争优势</span></div>
+    </article>
+    
+    <article class="entry" data-source="Lenny&#x27;s Newsletter" data-category="analyst" data-score="7">
+      <div class="entry-meta">
+        <span class="entry-score">7/10</span>
+        <span class="sep">·</span>
+        <span>Lenny&#x27;s Newsletter</span>
+        <span class="sep">·</span>
+        <span>分析师</span>
+        <span class="sep">·</span>
+        <span>2026-12-15</span>
+      </div>
+      <a class="entry-title" href="https://www.lennysnewsletter.com/p/how-i-ai-gpt-63-astra-review-how" target="_blank" rel="noopener">🎙️ How I AI: GPT-6.3 Astra review + How Metaview hit 90% AI adoption company-wide</a>
+      <p class="entry-summary">Lenny&#x27;s Newsletter 分享两个AI实践案例。首部分评测GPT-6.3 Astra在代码清理、QA测试、创意设计中的表现，强调持久模式(Persistent Mode)让AI可处理多小时任务，单夜间运行移除11.7万行代码。二部分重点：Metaview在一年内将公司范围AI采纳率从20%提升至90%，由产品主管Nick Mayhew介绍推进策略。两案例展现AI在工程效率与组织级应用的具体成效，涉及Agent能力、工作流设计和采纳路径。</p>
+      <ul class="entry-bullets"><li>Persistent Mode配合Codex实现多小时自主运行，70个subagent一夜移除11.7万行代码、保证8000个测试通过</li><li>GPT-6.3 Astra擅长执行明确规范但缺乏产品决策能力，AI应作执行者而非战略家</li><li>Metaview在12个月内从&lt;20%提升至90%的周活AI采纳率，说明有系统化推进方法论</li><li>AI-驱动QA自动化可自主发现bug、验证部署安全性，减少人工测试负担</li><li>创意工作需通过技能沉淀和词汇积累解决AI默认输出问题</li></ul>
+      <div class="entry-chips"><span class="entry-chip speaker">Claire (Lenny&#x27;s Newsletter主播)</span><span class="entry-chip speaker">Nick Mayhew (Metaview产品主管)</span><span class="entry-chip">Agent工作流</span><span class="entry-chip">AI采纳路径</span><span class="entry-chip">工程效率</span><span class="entry-chip">组织级应用</span></div>
+    </article>
+    
+    <article class="entry" data-source="McKinsey Insights" data-category="business" data-score="7">
+      <div class="entry-meta">
+        <span class="entry-score">7/10</span>
+        <span class="sep">·</span>
+        <span>McKinsey Insights</span>
+        <span class="sep">·</span>
+        <span>商业</span>
+        <span class="sep">·</span>
+        <span>2026-12-14</span>
+      </div>
+      <a class="entry-title" href="https://www.mckinsey.com/capabilities/strategy-and-corporate-finance/our-insights/a-new-way-to-forecast-and-shape-the-future" target="_blank" rel="noopener">A new way to forecast and shape the future</a>
+      <p class="entry-summary">McKinsey 提出将预测与业务决策相关联，并利用 AI 揭示隐藏的假设前提，以改善决策质量。传统预测往往脱离实际商业场景；通过 AI 技术让决策者审视模型背后的假设、风险和不确定性，能更好地应对复杂变化环境。这对领导层战略规划、资源配置、组织适应性有直接影响。</p>
+      <ul class="entry-bullets"><li>预测需与真实业务决策挂钩，避免沦为孤立分析</li><li>AI 可帮助企业明确并检视决策中的隐性假设与盲点</li><li>改进决策质量直接影响组织战略制定和资源优化</li></ul>
+      <div class="entry-chips"><span class="entry-chip speaker">McKinsey</span><span class="entry-chip">战略决策</span><span class="entry-chip">AI 决策支持</span><span class="entry-chip">组织敏捷性</span><span class="entry-chip">假设验证</span></div>
+    </article>
+    
+    <article class="entry" data-source="OpenAI Developer Community" data-category="community" data-score="7">
+      <div class="entry-meta">
+        <span class="entry-score">7/10</span>
+        <span class="sep">·</span>
+        <span>OpenAI Developer Community</span>
+        <span class="sep">·</span>
+        <span>开发者社区</span>
+        <span class="sep">·</span>
+        <span>2026-12-15</span>
+      </div>
+      <a class="entry-title" href="https://community.openai.com/t/meet-skydive-use-your-computer-at-the-speed-of-thought/1431315" target="_blank" rel="noopener">Meet Skydive: Use your computer at the speed of thought</a>
+      <p class="entry-summary">OpenAI 推出 Skydive，一款集成于 ChatGPT macOS 桌面应用的屏幕操作工具，速度是现有计算机使用能力的 10 倍以上。用户可通过语音或文字指令让 AI 实时查看屏幕、点击、输入、跨应用导航，支持实时中断和反馈调整。这直接改变了知识工作者与软件的交互方式，从菜单驱动转向自然语言驱动，降低了学习曲线并提升了跨应用协作效率，代表了 Agent 在个人工作场景的落地演进。</p>
+      <ul class="entry-bullets"><li>AI 操作系统应用 10 倍性能提升，支持跨应用自然语言工作流</li><li>实时反馈与人类中断机制，保持用户对 AI 行为的完整控制权</li><li>语音/文本混合交互，降低知识工作者的操作学习成本</li><li>工作方式转变：从菜单导向→AI 代理导向，改变软件使用入门门槛</li></ul>
+      <div class="entry-chips"><span class="entry-chip speaker">OpenAI</span><span class="entry-chip">Agent 落地</span><span class="entry-chip">人机交互变革</span><span class="entry-chip">生产力工具</span><span class="entry-chip">工作方式创新</span></div>
+    </article>
+    
+    <article class="entry" data-source="Stratechery (free posts)" data-category="analyst" data-score="7">
+      <div class="entry-meta">
+        <span class="entry-score">7/10</span>
+        <span class="sep">·</span>
+        <span>Stratechery (free posts)</span>
+        <span class="sep">·</span>
+        <span>分析师</span>
+        <span class="sep">·</span>
+        <span>2026-12-14</span>
+      </div>
+      <a class="entry-title" href="https://stratechery.com/2026/ai-computers/" target="_blank" rel="noopener">AI Computers</a>
+      <p class="entry-summary">Stratechery 创始人 Ben Thompson 通过自己的 AI 工作台实践，阐述了「AI 计算机」的新范式。与传统单点交易型 AI 不同，真正的价值在于 AI 作为「工作伙伴」在更高抽象层面与人协作。他用树莓派+摄像头+麦克风+脚踏板打造的工作台，让 AI 成为物理工作空间的延伸，消除了手机/PC 间的交互摩擦。这反映了企业未来工作方式的转变：AI 不再是隔离的工具，而是融入实际工作流程的协作伙伴。</p>
+      <ul class="entry-bullets"><li>AI 价值从交易驱动转向协作驱动：agent 应贯穿问题理解→方案设计→执行全流程</li><li>物理-数字界限模糊：工作台本身成为 AI 接口，消除设备切换成本</li><li>交互模式再设计：脚踏板+语音+视觉反馈优于手机 app 的多步操作流程</li><li>Agent 能力边界扩展：同一 agent 应跨越咨询、决策、采购、执行等多个环节</li></ul>
+      <div class="entry-chips"><span class="entry-chip speaker">Ben Thompson (Stratechery)</span><span class="entry-chip">Agent 工作流</span><span class="entry-chip">工作方式变革</span><span class="entry-chip">人机协作</span><span class="entry-chip">交互设计</span></div>
+    </article>
+    
+    <article class="entry" data-source="Google Developers Blog" data-category="ai-lab" data-score="6">
+      <div class="entry-meta">
+        <span class="entry-score s-low">6/10</span>
+        <span class="sep">·</span>
+        <span>Google Developers Blog</span>
+        <span class="sep">·</span>
+        <span>AI 实验室</span>
+        <span class="sep">·</span>
+        <span>2026-12-15</span>
+      </div>
+      <a class="entry-title" href="https://developers.googleblog.com/tuning-evaluation-metrics-to-your-agents-domain/" target="_blank" rel="noopener">Tuning evaluation metrics to your agent&#x27;s domain</a>
+      <p class="entry-summary">Google 介绍如何为 Agent 系统定制评估指标。文章讨论如何通过内置 AutoRaters 进行初步分类，但强调真正优化 Agent 表现需要基于具体业务域的指标调优。核心实践包括：检查失败会话、实现确定性追踪检查、利用 Gemini 评估服务的多步判断器、与人工标签对标、注册指标资源。这反映了 Agent 系统从通用到特定领域的优化路径，涉及工作流质量控制与能力边界。</p>
+      <ul class="entry-bullets"><li>Agent 评估需从零配置的通用 AutoRaters 升级到领域定制的指标体系</li><li>通过确定性追踪检查和多步判断器实现精细化质量控制</li><li>需要与人工标签对标来校准指标，确保评估与实际业务需求一致</li><li>反映 Agent 在生产环境中的迭代优化过程与能力边界识别</li></ul>
+      <div class="entry-chips"><span class="entry-chip speaker">Google</span><span class="entry-chip">Agent 落地</span><span class="entry-chip">质量评估</span><span class="entry-chip">生产优化</span><span class="entry-chip">工作流能力边界</span></div>
+    </article>
+    
+    <article class="entry" data-source="Google Developers Blog" data-category="ai-lab" data-score="6">
+      <div class="entry-meta">
+        <span class="entry-score s-low">6/10</span>
+        <span class="sep">·</span>
+        <span>Google Developers Blog</span>
+        <span class="sep">·</span>
+        <span>AI 实验室</span>
+        <span class="sep">·</span>
+        <span>2026-12-15</span>
+      </div>
+      <a class="entry-title" href="https://developers.googleblog.com/connecting-the-agentic-web-with-ard-and-ai-catalog/" target="_blank" rel="noopener">Discovery with trust: How we are connecting the agentic web with ARD and AI Catalog</a>
+      <p class="entry-summary">Google联合MIT和Cisco研究机构发布Agentic Resource Discovery（ARD）架构，通过可验证治理连接企业AI Catalog、中小企业和独立Agent。该架构旨在构建「可信的Agent网络」，使企业能够安全发现和集成AI资源。这反映了AI Agent生态化趋势，但文章未深入阐述对组织内部结构、人员角色、流程重组的具体影响。</p>
+      <ul class="entry-bullets"><li>ARD架构连接企业AI目录与独立Agent，构建跨组织的资源发现网络</li><li>引入可验证治理机制，解决Agent生态中的信任与合规问题</li><li>面向企业与SMB，推动AI能力的市场化与模块化整合</li></ul>
+      <div class="entry-chips"><span class="entry-chip speaker">Google</span><span class="entry-chip speaker">MIT Media Lab</span><span class="entry-chip speaker">Cisco</span><span class="entry-chip">Agent生态</span><span class="entry-chip">企业架构</span><span class="entry-chip">治理与合规</span><span class="entry-chip">AI市场化</span></div>
+    </article>
+    
+    <article class="entry" data-source="Google Gemini Blog" data-category="ai-lab" data-score="6">
+      <div class="entry-meta">
+        <span class="entry-score s-low">6/10</span>
+        <span class="sep">·</span>
+        <span>Google Gemini Blog</span>
+        <span class="sep">·</span>
+        <span>AI 实验室</span>
+        <span class="sep">·</span>
+        <span>2026-12-15</span>
+      </div>
+      <a class="entry-title" href="https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-live-agent/" target="_blank" rel="noopener">The biggest upgrade to Gemini Live yet</a>
+      <p class="entry-summary">Google 宣布 Gemini Live 重大升级，从被动语音助手向主动个人 Agent 转变。核心创新包括多轮连贯对话持久化、任务管理能力、跨应用协作，以及更自然的语音交互。虽然产品侧重 C 端消费者体验，但「Agent 从反应式向主动式演变」的设计趋势有组织内协作潜力——预示了未来工作场景中 AI 可能如何主动追踪项目、协调团队任务、跨系统工作流。</p>
+      <ul class="entry-bullets"><li>Agent 进化方向：从对话窗口到持久化任务伙伴，主动提醒与协调</li><li>多轮上下文管理能力强化，支持更复杂的协作场景</li><li>跨应用协作潜力，预示 AI 未来在企业流程自动化中的作用</li><li>语音/文本混合交互降低工作流启动门槛</li></ul>
+      <div class="entry-chips"><span class="entry-chip speaker">Google</span><span class="entry-chip">Agent 能力边界</span><span class="entry-chip">人机协作</span><span class="entry-chip">工作流自动化</span><span class="entry-chip">生产力工具</span></div>
+    </article>
+    </section>
+</div>
+<footer>
+  由 Claude Haiku 4.5 每日构建 · 2026-12-15 04:43 CST
+</footer>
+<script>
+function applyFilters() {
+  const activeTab = document.querySelector('.tab.active');
+  const cat = activeTab ? activeTab.dataset.cat : 'all';
+  const activeScore = document.querySelector('.sf-btn.active');
+  const minScore = activeScore ? parseInt(activeScore.dataset.score, 10) : 6;
+  const srcEl = document.getElementById('f-source');
+  const src = srcEl ? srcEl.value : '*';
+  document.querySelectorAll('.entry').forEach(e => {
+    const ec = e.dataset.category, es = e.dataset.source, esc = parseInt(e.dataset.score, 10);
+    const show = (cat === 'all' || ec === cat) && (src === '*' || es === src) && esc >= minScore;
+    e.classList.toggle('hidden', !show);
+  });
+  document.querySelectorAll('.day').forEach(d => {
+    const any = Array.from(d.querySelectorAll('.entry')).some(e => !e.classList.contains('hidden'));
+    d.style.display = any ? '' : 'none';
+  });
+}
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
+    t.classList.add('active');
+    applyFilters();
+  }));
+  document.querySelectorAll('.sf-btn').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.sf-btn').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    applyFilters();
+  }));
+  const srcEl = document.getElementById('f-source');
+  if (srcEl) srcEl.addEventListener('change', applyFilters);
+});
+</script>
+</body>
+</html>

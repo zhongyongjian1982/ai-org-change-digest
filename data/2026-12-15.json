@@ -1,0 +1,230 @@
+[
+  {
+    "url": "https://www.mckinsey.com/capabilities/m-and-a/our-insights/how-visma-is-building-a-software-business-for-the-ai-era",
+    "title": "How Visma is building a software business for the AI era",
+    "source": "McKinsey Insights",
+    "category": "business",
+    "published": "2026-12-14",
+    "fetched_at": "2026-12-15T04:40:58+08:00",
+    "score": 8,
+    "summary_zh": "Visma CEO Merete Hverven分享了在AI时代扩展软件业务的经验。核心洞察包括：通过战略并购快速获得AI能力而非自研；组织需要具备持续变革的文化和人才培养机制；传统软件商业模式正面临重塑压力，需重新定义产品价值链和客户获取方式；AI不仅是技术创新，更是对组织结构、决策流程、员工技能需求的系统性冲击。",
+    "key_points": [
+      "并购策略优于内部研发，快速集成AI能力并融入产品线是竞争优势",
+      "AI时代需构建学习型组织文化，员工持续培训与角色转变是关键",
+      "软件商业模式迭代：从许可证模式转向订阅与AI增值服务混合模式",
+      "组织灵活性与决策敏捷性是应对AI技术快速迭代的基础保障"
+    ],
+    "tags": [
+      "组织重构",
+      "AI并购战略",
+      "人才发展",
+      "商业模式创新"
+    ],
+    "speakers": [
+      "Merete Hverven（Visma CEO）",
+      "McKinsey"
+    ]
+  },
+  {
+    "url": "https://www.mckinsey.com/capabilities/operations/our-insights/state-of-customer-care-2027-leaders-pull-ahead-in-race-to-agentic-value",
+    "title": "State of Customer Care 2027: Leaders pull ahead in race to agentic value",
+    "source": "McKinsey Insights",
+    "category": "business",
+    "published": "2026-12-14",
+    "fetched_at": "2026-12-15T04:41:03+08:00",
+    "score": 8,
+    "summary_zh": "麦肯锡第六期客户服务现状调查显示，领先企业正通过Agent AI转变客户服务的经济效益、工作方式和客户体验。调查揭示了头部公司如何利用生成式AI和Agent技术重塑服务流程、提升效率并创造竞争优势。这反映了AI不仅是技术升级，更是组织层面的运营模式创新，涉及流程重组、人员能力重定义和成本结构优化。",
+    "key_points": [
+      "领先企业通过Agent AI实现客户服务经济效益显著提升，拉大与追随者差距",
+      "AI驱动的新工作方式改变客户服务团队的角色定位与协作模式",
+      "Agent技术不仅提升效率，更改变客户体验和服务质量评估维度",
+      "组织需主动调整流程、人员配置和管理框架以适应Agent时代"
+    ],
+    "tags": [
+      "Agent落地",
+      "运营转型",
+      "人员能力重塑",
+      "竞争优势"
+    ],
+    "speakers": [
+      "McKinsey"
+    ]
+  },
+  {
+    "url": "https://www.lennysnewsletter.com/p/how-i-ai-gpt-63-astra-review-how",
+    "title": "🎙️ How I AI: GPT-6.3 Astra review + How Metaview hit 90% AI adoption company-wide",
+    "source": "Lenny's Newsletter",
+    "category": "analyst",
+    "published": "2026-12-15",
+    "fetched_at": "2026-12-15T04:43:37+08:00",
+    "score": 7,
+    "summary_zh": "Lenny's Newsletter 分享两个AI实践案例。首部分评测GPT-6.3 Astra在代码清理、QA测试、创意设计中的表现，强调持久模式(Persistent Mode)让AI可处理多小时任务，单夜间运行移除11.7万行代码。二部分重点：Metaview在一年内将公司范围AI采纳率从20%提升至90%，由产品主管Nick Mayhew介绍推进策略。两案例展现AI在工程效率与组织级应用的具体成效，涉及Agent能力、工作流设计和采纳路径。",
+    "key_points": [
+      "Persistent Mode配合Codex实现多小时自主运行，70个subagent一夜移除11.7万行代码、保证8000个测试通过",
+      "GPT-6.3 Astra擅长执行明确规范但缺乏产品决策能力，AI应作执行者而非战略家",
+      "Metaview在12个月内从<20%提升至90%的周活AI采纳率，说明有系统化推进方法论",
+      "AI-驱动QA自动化可自主发现bug、验证部署安全性，减少人工测试负担",
+      "创意工作需通过技能沉淀和词汇积累解决AI默认输出问题"
+    ],
+    "tags": [
+      "Agent工作流",
+      "AI采纳路径",
+      "工程效率",
+      "组织级应用"
+    ],
+    "speakers": [
+      "Claire (Lenny's Newsletter主播)",
+      "Nick Mayhew (Metaview产品主管)"
+    ]
+  },
+  {
+    "url": "https://www.mckinsey.com/capabilities/strategy-and-corporate-finance/our-insights/a-new-way-to-forecast-and-shape-the-future",
+    "title": "A new way to forecast and shape the future",
+    "source": "McKinsey Insights",
+    "category": "business",
+    "published": "2026-12-14",
+    "fetched_at": "2026-12-15T04:41:07+08:00",
+    "score": 7,
+    "summary_zh": "McKinsey 提出将预测与业务决策相关联，并利用 AI 揭示隐藏的假设前提，以改善决策质量。传统预测往往脱离实际商业场景；通过 AI 技术让决策者审视模型背后的假设、风险和不确定性，能更好地应对复杂变化环境。这对领导层战略规划、资源配置、组织适应性有直接影响。",
+    "key_points": [
+      "预测需与真实业务决策挂钩，避免沦为孤立分析",
+      "AI 可帮助企业明确并检视决策中的隐性假设与盲点",
+      "改进决策质量直接影响组织战略制定和资源优化"
+    ],
+    "tags": [
+      "战略决策",
+      "AI 决策支持",
+      "组织敏捷性",
+      "假设验证"
+    ],
+    "speakers": [
+      "McKinsey"
+    ]
+  },
+  {
+    "url": "https://community.openai.com/t/meet-skydive-use-your-computer-at-the-speed-of-thought/1431315",
+    "title": "Meet Skydive: Use your computer at the speed of thought",
+    "source": "OpenAI Developer Community",
+    "category": "community",
+    "published": "2026-12-15",
+    "fetched_at": "2026-12-15T04:41:56+08:00",
+    "score": 7,
+    "summary_zh": "OpenAI 推出 Skydive，一款集成于 ChatGPT macOS 桌面应用的屏幕操作工具，速度是现有计算机使用能力的 10 倍以上。用户可通过语音或文字指令让 AI 实时查看屏幕、点击、输入、跨应用导航，支持实时中断和反馈调整。这直接改变了知识工作者与软件的交互方式，从菜单驱动转向自然语言驱动，降低了学习曲线并提升了跨应用协作效率，代表了 Agent 在个人工作场景的落地演进。",
+    "key_points": [
+      "AI 操作系统应用 10 倍性能提升，支持跨应用自然语言工作流",
+      "实时反馈与人类中断机制，保持用户对 AI 行为的完整控制权",
+      "语音/文本混合交互，降低知识工作者的操作学习成本",
+      "工作方式转变：从菜单导向→AI 代理导向，改变软件使用入门门槛"
+    ],
+    "tags": [
+      "Agent 落地",
+      "人机交互变革",
+      "生产力工具",
+      "工作方式创新"
+    ],
+    "speakers": [
+      "OpenAI"
+    ]
+  },
+  {
+    "url": "https://stratechery.com/2026/ai-computers/",
+    "title": "AI Computers",
+    "source": "Stratechery (free posts)",
+    "category": "analyst",
+    "published": "2026-12-14",
+    "fetched_at": "2026-12-15T04:43:30+08:00",
+    "score": 7,
+    "summary_zh": "Stratechery 创始人 Ben Thompson 通过自己的 AI 工作台实践，阐述了「AI 计算机」的新范式。与传统单点交易型 AI 不同，真正的价值在于 AI 作为「工作伙伴」在更高抽象层面与人协作。他用树莓派+摄像头+麦克风+脚踏板打造的工作台，让 AI 成为物理工作空间的延伸，消除了手机/PC 间的交互摩擦。这反映了企业未来工作方式的转变：AI 不再是隔离的工具，而是融入实际工作流程的协作伙伴。",
+    "key_points": [
+      "AI 价值从交易驱动转向协作驱动：agent 应贯穿问题理解→方案设计→执行全流程",
+      "物理-数字界限模糊：工作台本身成为 AI 接口，消除设备切换成本",
+      "交互模式再设计：脚踏板+语音+视觉反馈优于手机 app 的多步操作流程",
+      "Agent 能力边界扩展：同一 agent 应跨越咨询、决策、采购、执行等多个环节"
+    ],
+    "tags": [
+      "Agent 工作流",
+      "工作方式变革",
+      "人机协作",
+      "交互设计"
+    ],
+    "speakers": [
+      "Ben Thompson (Stratechery)"
+    ]
+  },
+  {
+    "url": "https://developers.googleblog.com/tuning-evaluation-metrics-to-your-agents-domain/",
+    "title": "Tuning evaluation metrics to your agent's domain",
+    "source": "Google Developers Blog",
+    "category": "ai-lab",
+    "published": "2026-12-15",
+    "fetched_at": "2026-12-15T04:41:46+08:00",
+    "score": 6,
+    "summary_zh": "Google 介绍如何为 Agent 系统定制评估指标。文章讨论如何通过内置 AutoRaters 进行初步分类，但强调真正优化 Agent 表现需要基于具体业务域的指标调优。核心实践包括：检查失败会话、实现确定性追踪检查、利用 Gemini 评估服务的多步判断器、与人工标签对标、注册指标资源。这反映了 Agent 系统从通用到特定领域的优化路径，涉及工作流质量控制与能力边界。",
+    "key_points": [
+      "Agent 评估需从零配置的通用 AutoRaters 升级到领域定制的指标体系",
+      "通过确定性追踪检查和多步判断器实现精细化质量控制",
+      "需要与人工标签对标来校准指标，确保评估与实际业务需求一致",
+      "反映 Agent 在生产环境中的迭代优化过程与能力边界识别"
+    ],
+    "tags": [
+      "Agent 落地",
+      "质量评估",
+      "生产优化",
+      "工作流能力边界"
+    ],
+    "speakers": [
+      "Google"
+    ]
+  },
+  {
+    "url": "https://developers.googleblog.com/connecting-the-agentic-web-with-ard-and-ai-catalog/",
+    "title": "Discovery with trust: How we are connecting the agentic web with ARD and AI Catalog",
+    "source": "Google Developers Blog",
+    "category": "ai-lab",
+    "published": "2026-12-15",
+    "fetched_at": "2026-12-15T04:41:50+08:00",
+    "score": 6,
+    "summary_zh": "Google联合MIT和Cisco研究机构发布Agentic Resource Discovery（ARD）架构，通过可验证治理连接企业AI Catalog、中小企业和独立Agent。该架构旨在构建「可信的Agent网络」，使企业能够安全发现和集成AI资源。这反映了AI Agent生态化趋势，但文章未深入阐述对组织内部结构、人员角色、流程重组的具体影响。",
+    "key_points": [
+      "ARD架构连接企业AI目录与独立Agent，构建跨组织的资源发现网络",
+      "引入可验证治理机制，解决Agent生态中的信任与合规问题",
+      "面向企业与SMB，推动AI能力的市场化与模块化整合"
+    ],
+    "tags": [
+      "Agent生态",
+      "企业架构",
+      "治理与合规",
+      "AI市场化"
+    ],
+    "speakers": [
+      "Google",
+      "MIT Media Lab",
+      "Cisco"
+    ]
+  },
+  {
+    "url": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-live-agent/",
+    "title": "The biggest upgrade to Gemini Live yet",
+    "source": "Google Gemini Blog",
+    "category": "ai-lab",
+    "published": "2026-12-15",
+    "fetched_at": "2026-12-15T04:41:40+08:00",
+    "score": 6,
+    "summary_zh": "Google 宣布 Gemini Live 重大升级，从被动语音助手向主动个人 Agent 转变。核心创新包括多轮连贯对话持久化、任务管理能力、跨应用协作，以及更自然的语音交互。虽然产品侧重 C 端消费者体验，但「Agent 从反应式向主动式演变」的设计趋势有组织内协作潜力——预示了未来工作场景中 AI 可能如何主动追踪项目、协调团队任务、跨系统工作流。",
+    "key_points": [
+      "Agent 进化方向：从对话窗口到持久化任务伙伴，主动提醒与协调",
+      "多轮上下文管理能力强化，支持更复杂的协作场景",
+      "跨应用协作潜力，预示 AI 未来在企业流程自动化中的作用",
+      "语音/文本混合交互降低工作流启动门槛"
+    ],
+    "tags": [
+      "Agent 能力边界",
+      "人机协作",
+      "工作流自动化",
+      "生产力工具"
+    ],
+    "speakers": [
+      "Google"
+    ]
+  }
+]

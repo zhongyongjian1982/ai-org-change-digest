@@ -1,0 +1,183 @@
+[
+  {
+    "url": "https://www.mckinsey.com/capabilities/growth-marketing-and-sales/our-insights/rethinking-work-for-the-ai-era-a-conversation-with-ukgs-prakash-kota",
+    "title": "Rethinking work for the AI era: A conversation with UKG’s Prakash Kota",
+    "source": "McKinsey Insights",
+    "category": "business",
+    "published": "2026-12-15",
+    "fetched_at": "2026-12-16T04:41:28+08:00",
+    "score": 8,
+    "summary_zh": "UKG首席转型官Prakash Kota强调，AI时代企业需要围绕AI重新设计工作流程，而非简单地将AI嵌入现有体系。核心观点：人才策略和变革管理是AI落地成功的关键，技术只是基础。UKG作为人力资本管理领军者，主张从员工体验、能力重塑、组织灵活性三方面系统性推进AI转型，强调组织文化和人员心理建设的优先级不低于技术投入。",
+    "key_points": [
+      "企业应围绕AI能力重新设计工作流程，而非被动适应；",
+      "人才策略与变革管理是AI落地成功的核心驱动力，超越技术本身；",
+      "员工体验与能力重塑需要系统性的组织文化变革支撑；",
+      "AI时代需要重新定义职能边界与决策权力结构；",
+      "领导力转型与心理建设同等重要，直接影响采纳效果。"
+    ],
+    "tags": [
+      "组织重构",
+      "人才策略",
+      "变革管理",
+      "领导力转型"
+    ],
+    "speakers": [
+      "Prakash Kota（UKG首席转型官）",
+      "McKinsey"
+    ]
+  },
+  {
+    "url": "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia",
+    "title": "Disrupting the use of Claude in a deceptive recruitment operation for Russia’s war in Ukraine",
+    "source": "Anthropic News",
+    "category": "ai-lab",
+    "published": "2026-12-15",
+    "fetched_at": "2026-12-16T04:42:18+08:00",
+    "score": 7,
+    "summary_zh": "Anthropic 揭露了一起俄罗斯针对乌克兰战争的欺骗性招募行动，涉及至少 12 个 Claude 账户和 52 人团队。该行动针对津巴布韦、刚果等低收入国家的脆弱求职者，以虚假的非战斗工作承诺（月薪 2500 美元）进行招募，实际目的是将其征为前线士兵。Claude 被用于运营支持和招募管理，Meta 平台（Facebook、Instagram、WhatsApp）用于目标定位和初期接触。此案例展示了生成式 AI 被恶意利用进行大规模组织化欺诈的风险，以及平台协作应对的必要性。",
+    "key_points": [
+      "俄罗斯招募团队在 3.5 个月内通过 12 个 Claude 账户组织大规模欺骗性招募，涉及跨境人力资源管理",
+      "AI 被用于运营支持和招募流程管理，暴露了生成式 AI 在组织化犯罪中的系统应用能力",
+      "社交平台与 AI 结合用于精准定位脆弱群体，涉及身份假扮、流程自动化等欺骗手段",
+      "平台间协作响应（Anthropic、OpenAI、Meta）体现了对抗 AI 滥用需要多方联动的组织模式"
+    ],
+    "tags": [
+      "AI 滥用治理",
+      "平台安全与合规",
+      "AI 在组织欺诈中的角色",
+      "跨平台协作应对"
+    ],
+    "speakers": [
+      "Anthropic",
+      "OpenAI",
+      "Meta",
+      "Amnesty International"
+    ]
+  },
+  {
+    "url": "https://www.mckinsey.com/au/our-insights/ai-in-the-australian-for-purpose-sector-how-to-pilot-safely",
+    "title": "AI in the Australian for-purpose sector: How to pilot safely",
+    "source": "McKinsey Insights",
+    "category": "business",
+    "published": "2026-12-15",
+    "fetched_at": "2026-12-16T04:41:19+08:00",
+    "score": 7,
+    "summary_zh": "麦肯锡建议澳大利亚公益组织在引入 AI 时，应聚焦于选择具有实际意义的工作流改进（而非盲目追逐 AI 工具），通过有针对性的试点来验证价值、管理风险、构建组织内信心。这一方法论强调了务实的 AI 采纳策略，特别适用于资源受限的非营利和社会企业组织，突显了从工作流优化视角思考 AI 价值而非技术驱动的重要性。",
+    "key_points": [
+      "聚焦工作流改进而非工具堆积，确保 AI 试点产生实际商业价值",
+      "通过有控制的试点化解组织风险忧虑，建立全员对 AI 的信心",
+      "公益组织需务实 AI 策略，考虑资源和能力限制进行试验"
+    ],
+    "tags": [
+      "AI 试点策略",
+      "工作流优化",
+      "组织变革管理",
+      "风险与信心建设"
+    ],
+    "speakers": [
+      "McKinsey"
+    ]
+  },
+  {
+    "url": "https://openai.com/index/preserving-human-understanding",
+    "title": "Preserving human understanding in the age of superintelligence",
+    "source": "OpenAI",
+    "category": "ai-lab",
+    "published": "2026-12-14",
+    "fetched_at": "2026-12-16T04:42:01+08:00",
+    "score": 7,
+    "summary_zh": "OpenAI 阐述了在超级智能时代保持人类理解和掌控的策略。文章强调不会追求完全的递归自我改进，而是维持人类对 AI 研究的方向控制。这涉及组织如何管理 AI 能力边界、保持人类决策权和监督机制，对企业采纳 AI 时的治理结构具有参考意义。核心关切是在 AI 能力快速升级的背景下，如何保证组织决策权和价值对齐。",
+    "key_points": [
+      "拒绝完全递归自我改进路径，保留人类对 AI 研究方向的控制权",
+      "强调在超级智能发展阶段需要保持人类可理解性和可追踪性",
+      "涉及 AI 治理、能力界定和人机协作的组织架构设计",
+      "反映大模型企业对 AI 安全性与组织决策权的权衡考量"
+    ],
+    "tags": [
+      "AI 治理",
+      "人机协作",
+      "能力边界",
+      "组织决策权"
+    ],
+    "speakers": [
+      "OpenAI"
+    ]
+  },
+  {
+    "url": "https://openai.com/index/the-judgement-bubble",
+    "title": "The judgement bubble",
+    "source": "OpenAI Intelligence Age",
+    "category": "ai-lab",
+    "published": "2026-12-16",
+    "fetched_at": "2026-12-16T04:41:40+08:00",
+    "score": 7,
+    "summary_zh": "OpenAI 研究人员探讨超级智能的根本局限：即使 AI 决策质量完美，人类仍需保留「判断泡」——自主决策空间。核心论点是通信成本、认知负荷、信息中介的损耗会抵消 AI 建议的收益。超级顾问若事无巨细地指导（如在法庭上实时调整措辞），反而使人沦为傀儡。这启示未来组织与工作方式：AI 应作战略导向的顾问，而非全能决策者，人类需保护自主权与执行空间。",
+    "key_points": [
+      "AI 完美决策≠适合全面代理，通信成本与认知负荷会抵消收益",
+      "「判断泡」概念：人类自主空间的经济价值在于零通信成本和心理连贯性",
+      "超级 AI 顾问应提供方向性建议，而非事无巨细的指令，否则降低执行质量",
+      "人机协作需权衡：过度中介破坏工作流（如翻译员延迟），保留自主权是理性选择"
+    ],
+    "tags": [
+      "AI 决策边界",
+      "人机协作模式",
+      "组织自主权",
+      "工作方式变革"
+    ],
+    "speakers": [
+      "Hemanth Asirvatham",
+      "Elliott Mokski"
+    ]
+  },
+  {
+    "url": "https://openai.com/index/is-insurance-the-answer",
+    "title": "Is insurance the answer?",
+    "source": "OpenAI Intelligence Age",
+    "category": "ai-lab",
+    "published": "2026-12-15",
+    "fetched_at": "2026-12-16T04:41:45+08:00",
+    "score": 7,
+    "summary_zh": "OpenAI研究员Dean Ball提出用保险机制来平衡AI前沿发展的安全与创新。核心思路是：独立第三方技术评估不应直接决定模型发布权（易过度监管伤害创新），也不应仅作顾问意见（失去约束力）。保险作为折中方案，通过价格纪律激励企业自主承担风险与责任，既保护安全又避免政府监管捕获。这反映了前沿AI治理从政府管制向市场激励的转变思路，对企业合规策略与保险政策设计有实践意义。",
+    "key_points": [
+      "独立第三方评估应聚焦透明度与洞察，避免成为FDA式前置审批，防止监管捕获与创新窒息",
+      "保险机制通过价格激励企业自主平衡安全与创新，比单向政府管制更高效",
+      "监管者激励失衡（成功无奖励，失败被问责），导致倾向保守过度管制",
+      "纯顾问式评估易被忽视，纯管制式评估易伤害新进入者和行业竞争"
+    ],
+    "tags": [
+      "AI治理",
+      "监管机制",
+      "风险激励",
+      "独立评估"
+    ],
+    "speakers": [
+      "Dean Ball (OpenAI研究员)",
+      "OpenAI"
+    ]
+  },
+  {
+    "url": "https://www.mckinsey.com/capabilities/strategy-and-corporate-finance/our-insights/the-trust-imperative-getting-ai-era-financial-metrics-right",
+    "title": "The trust imperative: Getting AI-era financial metrics right",
+    "source": "McKinsey Insights",
+    "category": "business",
+    "published": "2026-12-15",
+    "fetched_at": "2026-12-16T04:41:23+08:00",
+    "score": 6,
+    "summary_zh": "麦肯锡研究发现主流大模型在财务数据检索和指标计算中存在缺陷，这对投资者、分析师和CFO构成信任风险。文章强调在AI时代，财务指标的准确性至关重要，特别是当LLM被用于财报分析、决策支持时，模型的可靠性直接影响企业和投资机构的决策质量。这反映了AI工具在关键业务流程中的能力边界与治理需求。",
+    "key_points": [
+      "LLM在财务数据检索和计算中存在可靠性缺陷，威胁基于AI的决策",
+      "CFO和分析师需重新评估AI工具在财报审阅、指标验证中的角色",
+      "AI时代财务流程需要人机配合机制，确保指标准确性把关",
+      "信任与透明度成为AI在金融决策中的前置条件"
+    ],
+    "tags": [
+      "生产力与风险",
+      "AI能力边界",
+      "财务治理",
+      "人机协作"
+    ],
+    "speakers": [
+      "McKinsey"
+    ]
+  }
+]

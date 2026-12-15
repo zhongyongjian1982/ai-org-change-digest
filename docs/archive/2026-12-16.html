@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+<title>2026-12-16 — AI TRANSFORMATION</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #0a0a0a; color: #999; font-family: system-ui, -apple-system, sans-serif; line-height: 1.6; min-height: 100vh; }
+a { color: inherit; text-decoration: none; }
+a:hover { color: #ccc; }
+.back-link { position: fixed; top: 18px; left: 20px; font-family: 'VT323', monospace; font-size: 1.15rem; color: #666; z-index: 100; letter-spacing: 0.02em; transition: color 0.15s; }
+.back-link:hover { color: #aaa; }
+header { padding: 60px 20px 32px; text-align: center; }
+header h1 { font-family: 'VT323', monospace; font-size: clamp(2rem, 6vw, 4rem); color: #999; letter-spacing: 0.12em; line-height: 1.1; margin-bottom: 12px; word-spacing: 0.1em; }
+header p { font-size: 0.88rem; color: #666; letter-spacing: 0.08em; }
+header p a { color: #888; transition: color 0.15s; }
+header p a:hover { color: #ccc; }
+.controls { background: #0a0a0a; border-bottom: 1px solid #1c1c1c; position: sticky; top: 0; z-index: 50; }
+.tabs { display: flex; overflow-x: auto; scrollbar-width: none; padding: 0 16px; max-width: 760px; margin: 0 auto; }
+.tabs::-webkit-scrollbar { display: none; }
+.tab { flex-shrink: 0; background: none; border: none; border-bottom: 2px solid transparent; padding: 14px 12px; font-size: 0.88rem; color: #777; cursor: pointer; font-family: system-ui, sans-serif; display: flex; align-items: center; gap: 5px; white-space: nowrap; transition: color 0.15s, border-color 0.15s; letter-spacing: 0.02em; }
+.tab.active { color: #ddd; border-bottom-color: #777; }
+.tab:hover { color: #bbb; }
+.badge { font-size: 0.74rem; color: #555; }
+.tab.active .badge { color: #999; }
+.filter-bar { display: flex; align-items: center; gap: 10px; padding: 10px 16px; border-top: 1px solid #161616; max-width: 760px; margin: 0 auto; font-size: 0.82rem; color: #666; flex-wrap: wrap; }
+.filter-bar > span { letter-spacing: 0.04em; }
+.filter-bar .sep { color: #2a2a2a; }
+.score-filter { display: flex; gap: 6px; flex-wrap: wrap; }
+.sf-btn { background: none; border: 1px solid #2a2a2a; border-radius: 3px; padding: 3px 11px; font-size: 0.8rem; color: #888; cursor: pointer; font-family: inherit; transition: color 0.15s, border-color 0.15s; letter-spacing: 0.04em; }
+.sf-btn.active, .sf-btn:hover { color: #ddd; border-color: #777; }
+.source-select { background: #0a0a0a; border: 1px solid #2a2a2a; border-radius: 3px; padding: 3px 9px; font-size: 0.8rem; color: #aaa; font-family: inherit; cursor: pointer; outline: none; }
+.source-select:hover { color: #ddd; border-color: #777; }
+.source-select option { background: #0a0a0a; color: #ccc; }
+.list { max-width: 760px; margin: 0 auto; padding: 8px 20px 80px; }
+.day { padding-top: 32px; }
+.day-head { font-size: 0.8rem; color: #555; letter-spacing: 0.12em; padding: 0 0 10px; border-bottom: 1px solid #1c1c1c; margin-bottom: 4px; text-transform: uppercase; }
+.day-head .count { color: #444; margin-left: 6px; }
+.entry { padding: 22px 0; border-bottom: 1px solid #161616; }
+.entry.hidden { display: none; }
+.entry-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 0.8rem; color: #666; margin-bottom: 8px; letter-spacing: 0.03em; }
+.entry-meta .sep { color: #2a2a2a; }
+.entry-score { color: #999; font-variant-numeric: tabular-nums; letter-spacing: 0.05em; font-weight: 500; }
+.entry-score.s-low { color: #666; }
+.entry-title { display: block; font-size: 1.1rem; color: #ccc; transition: color 0.15s; line-height: 1.5; margin-bottom: 10px; font-weight: 500; }
+.entry-title:hover { color: #fff; }
+.entry-summary { font-size: 0.95rem; color: #aaa; line-height: 1.75; margin-bottom: 10px; }
+.entry-bullets { list-style: none; padding: 0; margin: 8px 0 12px; }
+.entry-bullets li { font-size: 0.9rem; color: #888; line-height: 1.75; padding-left: 16px; position: relative; margin-bottom: 2px; }
+.entry-bullets li::before { content: '·'; position: absolute; left: 4px; color: #666; font-weight: bold; }
+.entry-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.entry-chip { font-size: 0.78rem; color: #777; border: 1px solid #2a2a2a; padding: 2px 9px; border-radius: 2px; letter-spacing: 0.03em; }
+.entry-chip.speaker { color: #aaa; border-color: #3a3a3a; }
+.empty-state { text-align: center; padding: 60px 20px; color: #555; font-size: 0.9rem; }
+@media (max-width: 480px) {
+  .list { padding: 8px 14px 60px; }
+  .entry-title { font-size: 1rem; }
+  .entry-summary { font-size: 0.92rem; }
+  .entry-bullets li { font-size: 0.88rem; }
+  .filter-bar { font-size: 0.74rem; gap: 8px; }
+}
+footer { text-align: center; padding: 30px 20px; color: #555; font-size: 0.78rem; letter-spacing: 0.06em; }
+footer a { color: #666; transition: color 0.15s; }
+footer a:hover { color: #999; }
+</style>
+</head>
+<body>
+<a class="back-link" href="https://www.tedzhong.com/">← tedzhong.com</a>
+<header>
+  <h1>2026-12-16</h1>
+  <p>7 条 · <a href="../index.html">← 返回最新</a> · <a href="./">归档</a></p>
+</header>
+<div class="controls">
+  <div class="tabs"><button class="tab active" data-cat="all">全部<span class="badge">7</span></button><button class="tab" data-cat="ai-lab">AI 实验室<span class="badge">4</span></button><button class="tab" data-cat="business">商业<span class="badge">3</span></button></div>
+  <div class="filter-bar">
+    <span>评分</span>
+    <div class="score-filter">
+      <button class="sf-btn active" data-score="6">≥6</button>
+      <button class="sf-btn" data-score="7">≥7</button>
+      <button class="sf-btn" data-score="8">≥8</button>
+      <button class="sf-btn" data-score="9">≥9</button>
+    </div>
+    <span class="sep">·</span>
+    <span>来源</span>
+    <select class="source-select" id="f-source"><option value="*">全部</option><option value="Anthropic News">Anthropic News</option><option value="McKinsey Insights">McKinsey Insights</option><option value="OpenAI">OpenAI</option><option value="OpenAI Intelligence Age">OpenAI Intelligence Age</option></select>
+  </div>
+</div>
+<div class="list">
+<section class="day"><div class="day-head">2026-12-16<span class="count">· 7 条</span></div>
+    <article class="entry" data-source="McKinsey Insights" data-category="business" data-score="8">
+      <div class="entry-meta">
+        <span class="entry-score">8/10</span>
+        <span class="sep">·</span>
+        <span>McKinsey Insights</span>
+        <span class="sep">·</span>
+        <span>商业</span>
+        <span class="sep">·</span>
+        <span>2026-12-15</span>
+      </div>
+      <a class="entry-title" href="https://www.mckinsey.com/capabilities/growth-marketing-and-sales/our-insights/rethinking-work-for-the-ai-era-a-conversation-with-ukgs-prakash-kota" target="_blank" rel="noopener">Rethinking work for the AI era: A conversation with UKG’s Prakash Kota</a>
+      <p class="entry-summary">UKG首席转型官Prakash Kota强调，AI时代企业需要围绕AI重新设计工作流程，而非简单地将AI嵌入现有体系。核心观点：人才策略和变革管理是AI落地成功的关键，技术只是基础。UKG作为人力资本管理领军者，主张从员工体验、能力重塑、组织灵活性三方面系统性推进AI转型，强调组织文化和人员心理建设的优先级不低于技术投入。</p>
+      <ul class="entry-bullets"><li>企业应围绕AI能力重新设计工作流程，而非被动适应；</li><li>人才策略与变革管理是AI落地成功的核心驱动力，超越技术本身；</li><li>员工体验与能力重塑需要系统性的组织文化变革支撑；</li><li>AI时代需要重新定义职能边界与决策权力结构；</li><li>领导力转型与心理建设同等重要，直接影响采纳效果。</li></ul>
+      <div class="entry-chips"><span class="entry-chip speaker">Prakash Kota（UKG首席转型官）</span><span class="entry-chip speaker">McKinsey</span><span class="entry-chip">组织重构</span><span class="entry-chip">人才策略</span><span class="entry-chip">变革管理</span><span class="entry-chip">领导力转型</span></div>
+    </article>
+    
+    <article class="entry" data-source="Anthropic News" data-category="ai-lab" data-score="7">
+      <div class="entry-meta">
+        <span class="entry-score">7/10</span>
+        <span class="sep">·</span>
+        <span>Anthropic News</span>
+        <span class="sep">·</span>
+        <span>AI 实验室</span>
+        <span class="sep">·</span>
+        <span>2026-12-15</span>
+      </div>
+      <a class="entry-title" href="https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia" target="_blank" rel="noopener">Disrupting the use of Claude in a deceptive recruitment operation for Russia’s war in Ukraine</a>
+      <p class="entry-summary">Anthropic 揭露了一起俄罗斯针对乌克兰战争的欺骗性招募行动，涉及至少 12 个 Claude 账户和 52 人团队。该行动针对津巴布韦、刚果等低收入国家的脆弱求职者，以虚假的非战斗工作承诺（月薪 2500 美元）进行招募，实际目的是将其征为前线士兵。Claude 被用于运营支持和招募管理，Meta 平台（Facebook、Instagram、WhatsApp）用于目标定位和初期接触。此案例展示了生成式 AI 被恶意利用进行大规模组织化欺诈的风险，以及平台协作应对的必要性。</p>
+      <ul class="entry-bullets"><li>俄罗斯招募团队在 3.5 个月内通过 12 个 Claude 账户组织大规模欺骗性招募，涉及跨境人力资源管理</li><li>AI 被用于运营支持和招募流程管理，暴露了生成式 AI 在组织化犯罪中的系统应用能力</li><li>社交平台与 AI 结合用于精准定位脆弱群体，涉及身份假扮、流程自动化等欺骗手段</li><li>平台间协作响应（Anthropic、OpenAI、Meta）体现了对抗 AI 滥用需要多方联动的组织模式</li></ul>
+      <div class="entry-chips"><span class="entry-chip speaker">Anthropic</span><span class="entry-chip speaker">OpenAI</span><span class="entry-chip speaker">Meta</span><span class="entry-chip speaker">Amnesty International</span><span class="entry-chip">AI 滥用治理</span><span class="entry-chip">平台安全与合规</span><span class="entry-chip">AI 在组织欺诈中的角色</span><span class="entry-chip">跨平台协作应对</span></div>
+    </article>
+    
+    <article class="entry" data-source="McKinsey Insights" data-category="business" data-score="7">
+      <div class="entry-meta">
+        <span class="entry-score">7/10</span>
+        <span class="sep">·</span>
+        <span>McKinsey Insights</span>
+        <span class="sep">·</span>
+        <span>商业</span>
+        <span class="sep">·</span>
+        <span>2026-12-15</span>
+      </div>
+      <a class="entry-title" href="https://www.mckinsey.com/au/our-insights/ai-in-the-australian-for-purpose-sector-how-to-pilot-safely" target="_blank" rel="noopener">AI in the Australian for-purpose sector: How to pilot safely</a>
+      <p class="entry-summary">麦肯锡建议澳大利亚公益组织在引入 AI 时，应聚焦于选择具有实际意义的工作流改进（而非盲目追逐 AI 工具），通过有针对性的试点来验证价值、管理风险、构建组织内信心。这一方法论强调了务实的 AI 采纳策略，特别适用于资源受限的非营利和社会企业组织，突显了从工作流优化视角思考 AI 价值而非技术驱动的重要性。</p>
+      <ul class="entry-bullets"><li>聚焦工作流改进而非工具堆积，确保 AI 试点产生实际商业价值</li><li>通过有控制的试点化解组织风险忧虑，建立全员对 AI 的信心</li><li>公益组织需务实 AI 策略，考虑资源和能力限制进行试验</li></ul>
+      <div class="entry-chips"><span class="entry-chip speaker">McKinsey</span><span class="entry-chip">AI 试点策略</span><span class="entry-chip">工作流优化</span><span class="entry-chip">组织变革管理</span><span class="entry-chip">风险与信心建设</span></div>
+    </article>
+    
+    <article class="entry" data-source="OpenAI" data-category="ai-lab" data-score="7">
+      <div class="entry-meta">
+        <span class="entry-score">7/10</span>
+        <span class="sep">·</span>
+        <span>OpenAI</span>
+        <span class="sep">·</span>
+        <span>AI 实验室</span>
+        <span class="sep">·</span>
+        <span>2026-12-14</span>
+      </div>
+      <a class="entry-title" href="https://openai.com/index/preserving-human-understanding" target="_blank" rel="noopener">Preserving human understanding in the age of superintelligence</a>
+      <p class="entry-summary">OpenAI 阐述了在超级智能时代保持人类理解和掌控的策略。文章强调不会追求完全的递归自我改进，而是维持人类对 AI 研究的方向控制。这涉及组织如何管理 AI 能力边界、保持人类决策权和监督机制，对企业采纳 AI 时的治理结构具有参考意义。核心关切是在 AI 能力快速升级的背景下，如何保证组织决策权和价值对齐。</p>
+      <ul class="entry-bullets"><li>拒绝完全递归自我改进路径，保留人类对 AI 研究方向的控制权</li><li>强调在超级智能发展阶段需要保持人类可理解性和可追踪性</li><li>涉及 AI 治理、能力界定和人机协作的组织架构设计</li><li>反映大模型企业对 AI 安全性与组织决策权的权衡考量</li></ul>
+      <div class="entry-chips"><span class="entry-chip speaker">OpenAI</span><span class="entry-chip">AI 治理</span><span class="entry-chip">人机协作</span><span class="entry-chip">能力边界</span><span class="entry-chip">组织决策权</span></div>
+    </article>
+    
+    <article class="entry" data-source="OpenAI Intelligence Age" data-category="ai-lab" data-score="7">
+      <div class="entry-meta">
+        <span class="entry-score">7/10</span>
+        <span class="sep">·</span>
+        <span>OpenAI Intelligence Age</span>
+        <span class="sep">·</span>
+        <span>AI 实验室</span>
+        <span class="sep">·</span>
+        <span>2026-12-16</span>
+      </div>
+      <a class="entry-title" href="https://openai.com/index/the-judgement-bubble" target="_blank" rel="noopener">The judgement bubble</a>
+      <p class="entry-summary">OpenAI 研究人员探讨超级智能的根本局限：即使 AI 决策质量完美，人类仍需保留「判断泡」——自主决策空间。核心论点是通信成本、认知负荷、信息中介的损耗会抵消 AI 建议的收益。超级顾问若事无巨细地指导（如在法庭上实时调整措辞），反而使人沦为傀儡。这启示未来组织与工作方式：AI 应作战略导向的顾问，而非全能决策者，人类需保护自主权与执行空间。</p>
+      <ul class="entry-bullets"><li>AI 完美决策≠适合全面代理，通信成本与认知负荷会抵消收益</li><li>「判断泡」概念：人类自主空间的经济价值在于零通信成本和心理连贯性</li><li>超级 AI 顾问应提供方向性建议，而非事无巨细的指令，否则降低执行质量</li><li>人机协作需权衡：过度中介破坏工作流（如翻译员延迟），保留自主权是理性选择</li></ul>
+      <div class="entry-chips"><span class="entry-chip speaker">Hemanth Asirvatham</span><span class="entry-chip speaker">Elliott Mokski</span><span class="entry-chip">AI 决策边界</span><span class="entry-chip">人机协作模式</span><span class="entry-chip">组织自主权</span><span class="entry-chip">工作方式变革</span></div>
+    </article>
+    
+    <article class="entry" data-source="OpenAI Intelligence Age" data-category="ai-lab" data-score="7">
+      <div class="entry-meta">
+        <span class="entry-score">7/10</span>
+        <span class="sep">·</span>
+        <span>OpenAI Intelligence Age</span>
+        <span class="sep">·</span>
+        <span>AI 实验室</span>
+        <span class="sep">·</span>
+        <span>2026-12-15</span>
+      </div>
+      <a class="entry-title" href="https://openai.com/index/is-insurance-the-answer" target="_blank" rel="noopener">Is insurance the answer?</a>
+      <p class="entry-summary">OpenAI研究员Dean Ball提出用保险机制来平衡AI前沿发展的安全与创新。核心思路是：独立第三方技术评估不应直接决定模型发布权（易过度监管伤害创新），也不应仅作顾问意见（失去约束力）。保险作为折中方案，通过价格纪律激励企业自主承担风险与责任，既保护安全又避免政府监管捕获。这反映了前沿AI治理从政府管制向市场激励的转变思路，对企业合规策略与保险政策设计有实践意义。</p>
+      <ul class="entry-bullets"><li>独立第三方评估应聚焦透明度与洞察，避免成为FDA式前置审批，防止监管捕获与创新窒息</li><li>保险机制通过价格激励企业自主平衡安全与创新，比单向政府管制更高效</li><li>监管者激励失衡（成功无奖励，失败被问责），导致倾向保守过度管制</li><li>纯顾问式评估易被忽视，纯管制式评估易伤害新进入者和行业竞争</li></ul>
+      <div class="entry-chips"><span class="entry-chip speaker">Dean Ball (OpenAI研究员)</span><span class="entry-chip speaker">OpenAI</span><span class="entry-chip">AI治理</span><span class="entry-chip">监管机制</span><span class="entry-chip">风险激励</span><span class="entry-chip">独立评估</span></div>
+    </article>
+    
+    <article class="entry" data-source="McKinsey Insights" data-category="business" data-score="6">
+      <div class="entry-meta">
+        <span class="entry-score s-low">6/10</span>
+        <span class="sep">·</span>
+        <span>McKinsey Insights</span>
+        <span class="sep">·</span>
+        <span>商业</span>
+        <span class="sep">·</span>
+        <span>2026-12-15</span>
+      </div>
+      <a class="entry-title" href="https://www.mckinsey.com/capabilities/strategy-and-corporate-finance/our-insights/the-trust-imperative-getting-ai-era-financial-metrics-right" target="_blank" rel="noopener">The trust imperative: Getting AI-era financial metrics right</a>
+      <p class="entry-summary">麦肯锡研究发现主流大模型在财务数据检索和指标计算中存在缺陷，这对投资者、分析师和CFO构成信任风险。文章强调在AI时代，财务指标的准确性至关重要，特别是当LLM被用于财报分析、决策支持时，模型的可靠性直接影响企业和投资机构的决策质量。这反映了AI工具在关键业务流程中的能力边界与治理需求。</p>
+      <ul class="entry-bullets"><li>LLM在财务数据检索和计算中存在可靠性缺陷，威胁基于AI的决策</li><li>CFO和分析师需重新评估AI工具在财报审阅、指标验证中的角色</li><li>AI时代财务流程需要人机配合机制，确保指标准确性把关</li><li>信任与透明度成为AI在金融决策中的前置条件</li></ul>
+      <div class="entry-chips"><span class="entry-chip speaker">McKinsey</span><span class="entry-chip">生产力与风险</span><span class="entry-chip">AI能力边界</span><span class="entry-chip">财务治理</span><span class="entry-chip">人机协作</span></div>
+    </article>
+    </section>
+</div>
+<footer>
+  由 Claude Haiku 4.5 每日构建 · 2026-12-16 04:44 CST
+</footer>
+<script>
+function applyFilters() {
+  const activeTab = document.querySelector('.tab.active');
+  const cat = activeTab ? activeTab.dataset.cat : 'all';
+  const activeScore = document.querySelector('.sf-btn.active');
+  const minScore = activeScore ? parseInt(activeScore.dataset.score, 10) : 6;
+  const srcEl = document.getElementById('f-source');
+  const src = srcEl ? srcEl.value : '*';
+  document.querySelectorAll('.entry').forEach(e => {
+    const ec = e.dataset.category, es = e.dataset.source, esc = parseInt(e.dataset.score, 10);
+    const show = (cat === 'all' || ec === cat) && (src === '*' || es === src) && esc >= minScore;
+    e.classList.toggle('hidden', !show);
+  });
+  document.querySelectorAll('.day').forEach(d => {
+    const any = Array.from(d.querySelectorAll('.entry')).some(e => !e.classList.contains('hidden'));
+    d.style.display = any ? '' : 'none';
+  });
+}
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
+    t.classList.add('active');
+    applyFilters();
+  }));
+  document.querySelectorAll('.sf-btn').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.sf-btn').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    applyFilters();
+  }));
+  const srcEl = document.getElementById('f-source');
+  if (srcEl) srcEl.addEventListener('change', applyFilters);
+});
+</script>
+</body>
+</html>

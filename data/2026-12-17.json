@@ -1,0 +1,181 @@
+[
+  {
+    "url": "https://www.anthropic.com/news/model-hardware-standard-arm",
+    "title": "Advancing the Model Hardware Standard with Arm",
+    "source": "Anthropic News",
+    "category": "ai-lab",
+    "published": "2026-12-16",
+    "fetched_at": "2026-12-17T04:40:13+08:00",
+    "score": 7,
+    "summary_zh": "Anthropic 与 Arm、HHMI Janelia 合作推进「模型硬件标准」(MHS)，使 AI Agent 能安全控制物理设备。MHS 允许单个 Agent 通过统一界面操作不同厂商的设备（机器人、传感器、芯片等），并为每个设备设置安全限制。已有 Infineon、NXP、Universal Robots、AWS、Oracle 等厂商集成或探索 MHS 应用，涵盖生命科学、制造、机器人等领域。团队计划将 MHS 开源，扩大硬件生态接入。这标志着 Agent 从虚拟环境向实体世界扩展，重塑工厂自动化、科研设备协作方式。",
+    "key_points": [
+      "MHS 让单个 AI Agent 跨厂商统一操控多类物理设备（机器人、传感器、芯片），并内置设备级安全限制",
+      "支持内存和功耗受限的设备运行 MHS，扩大 Agent 适用范围到工业物联网边缘",
+      "Arm、Infineon、NXP、Universal Robots、AWS、Oracle 等产业链关键方参与集成，推动生态标准化",
+      "计划开源 MHS，降低硬件厂商接入成本，加速 Agent 在制造、科研、自动化领域的实际部署"
+    ],
+    "tags": [
+      "Agent 落地",
+      "工作流标准化",
+      "人机协作",
+      "产业生态"
+    ],
+    "speakers": [
+      "Anthropic",
+      "Arm",
+      "HHMI Janelia Research Campus",
+      "Infineon",
+      "NXP Semiconductors",
+      "Universal Robots",
+      "AWS",
+      "Oracle"
+    ]
+  },
+  {
+    "url": "https://www.anthropic.com/news/policy-principles-embedded-evaluators",
+    "title": "Policy principles for embedding independent evaluators in frontier AI companies",
+    "source": "Anthropic News",
+    "category": "ai-lab",
+    "published": "2026-12-15",
+    "fetched_at": "2026-12-17T04:40:19+08:00",
+    "score": 7,
+    "summary_zh": "Anthropic 发布独立评估机构嵌入式监管原则，主张政府应要求前沿 AI 公司内部嵌入独立验证组织（IVOs），对灾难性风险进行持续评估。这是对 AI 安全治理的结构性建议，涉及政府、开发者和第三方评估的权力关系重塑。核心诉求是在 2027 年推动立法强制执行，以增强政府对高能力 AI 模型风险的可见性和控制力。虽然未直接涉及内部组织结构改革，但触及企业安全治理体系、透明度义务和问责机制等影响运营的关键政策维度。",
+    "key_points": [
+      "独立评估机构应嵌入前沿 AI 公司内部，拥有类似内部安全团队的访问权限和信息对称性",
+      "评估范围应聚焦灾难性风险，涵盖 10²⁵ FLOPs 以上训练的模型及开发者安全实践",
+      "IVO 报告需公开、中立、证据驱动，政府应获得基于实证的行动依据，不再依赖企业自证",
+      "Anthropic 已嵌入 METR 团队，呼吁 2027 年全行业立法强制执行此机制"
+    ],
+    "tags": [
+      "AI 治理与监管",
+      "组织透明度",
+      "安全评估体系",
+      "政府-企业权力关系"
+    ],
+    "speakers": [
+      "Anthropic",
+      "Dario Amodei（CEO）",
+      "METR"
+    ]
+  },
+  {
+    "url": "https://developers.googleblog.com/announcing-adk-for-java-20-graph-based-workflows-for-production-jvm-agents/",
+    "title": "Announcing ADK for Java 2.0: Graph-Based Workflows for Production JVM Agents",
+    "source": "Google Developers Blog",
+    "category": "ai-lab",
+    "published": "2026-12-17",
+    "fetched_at": "2026-12-17T04:40:32+08:00",
+    "score": 7,
+    "summary_zh": "Google 发布 ADK for Java 2.0，为 JVM Agent 引入图形化工作流编排能力。核心特性包括流式构建 DSL、强类型函数节点、分类路由、声明式重试和人工介入暂停/恢复。与 Spring AI/Spring Boot 深度集成，支持双向调用，提供可视化开发界面。这使 Java 企业应用能够快速构建可控、可监管的 Agent 工作流，降低生产部署门槛。",
+    "key_points": [
+      "图形化工作流编排 + 人工介入循环，让非技术管理者能审查 Agent 决策过程",
+      "Spring 生态集成，降低现有 Java 应用集成 AI Agent 的技术成本和风险",
+      "声明式重试和错误处理机制，提升 Agent 在复杂工作场景中的可靠性",
+      "Dev UI 可视化，加速 Agent 应用的开发、调试和组织内协作流程"
+    ],
+    "tags": [
+      "Agent 落地",
+      "工作流编排",
+      "生产部署",
+      "企业工具链"
+    ],
+    "speakers": []
+  },
+  {
+    "url": "https://www.mckinsey.com/capabilities/tech-and-ai/our-insights/agents-need-master-data-management-and-it-needs-them",
+    "title": "Agents need master data management, and it needs them",
+    "source": "McKinsey Insights",
+    "category": "business",
+    "published": "2026-12-16",
+    "fetched_at": "2026-12-17T04:39:44+08:00",
+    "score": 7,
+    "summary_zh": "麦肯锡指出，AI Agent 与主数据管理（MDM）形成双向依赖关系：Agent 需要高质量、组织化的数据才能有效运行，同时 Agent 本身也能通过自动化数据治理、维护数据质量和可访问性。这种互动关系要求企业重新审视数据基础设施建设，将 MDM 从传统被动职能升级为支撑 Agent 生态的核心能力，直接影响智能自动化项目的成败。",
+    "key_points": [
+      "Agent 依赖高质量主数据运行，同时能自动化数据治理和质量维护",
+      "企业需重新设计数据基础设施以支撑 Agent 的规模化部署",
+      "MDM 从支持职能升级为战略资产，推动组织数据治理模式转变"
+    ],
+    "tags": [
+      "Agent 落地",
+      "数据治理",
+      "组织能力",
+      "基础设施现代化"
+    ],
+    "speakers": [
+      "McKinsey"
+    ]
+  },
+  {
+    "url": "https://openai.com/index/enterprise-ai-in-2027",
+    "title": "AI use is accelerating. So is the gap between companies.",
+    "source": "OpenAI",
+    "category": "ai-lab",
+    "published": "2026-12-15",
+    "fetched_at": "2026-12-17T04:40:02+08:00",
+    "score": 7,
+    "summary_zh": "OpenAI 发布报告指出 2024 年企业 AI 使用率翻倍增长，Agent 技术跨行业扩散。报告强调企业间 AI 应用进度差距拉大——先进企业已开始构建 Agent 工作流和自主系统，而多数企业仍停留在早期阶段。核心观点是组织需要重新设计流程、调整人才结构、建立 AI 治理框架，以适应 Agent 时代的工作方式转变。这反映了 AI 技术采纳不均衡可能导致竞争格局重塑。",
+    "key_points": [
+      "企业 AI 使用率 2024 年同比翻倍，但采纳进度分化严重",
+      "Agent 技术成熟推动自主工作流落地，改变组织执行方式",
+      "先发企业已调整团队结构与决策流程以适应 AI Agent 协作",
+      "后进企业面临人才、流程、治理等多维度的准备不足风险"
+    ],
+    "tags": [
+      "Agent 落地",
+      "企业竞争分化",
+      "组织能力重构",
+      "人才适配"
+    ],
+    "speakers": [
+      "OpenAI"
+    ]
+  },
+  {
+    "url": "https://discuss.ai.google.dev/t/computer-use-with-gemini-what-i-learned-building-an-open-source-skydive-alternative/214816",
+    "title": "Computer use with Gemini: what I learned building an open-source Skydive alternative",
+    "source": "Google AI Developer Community",
+    "category": "community",
+    "published": "2026-12-16",
+    "fetched_at": "2026-12-17T04:41:19+08:00",
+    "score": 6,
+    "summary_zh": "开发者分享了构建开源计算机控制工具 opendive 的经验。该工具通过 AI 模型（包括 Gemini）接收语音/文本指令，自动执行屏幕操作（点击、输入、滚动）。核心发现：Gemini 在像素坐标系与 0-1000 比例尺之间存在理解偏差，导致点击失准。调整提示词为 0-1000 scale 后，完成同一任务从 10 轮/98秒/$0.074 优化至 3 轮/11秒/$0.007。展示了 AI Agent 在实际工作流中的能力边界与工程优化方向。",
+    "key_points": [
+      "AI 在屏幕自动化中的坐标理解存在偏差，需精心设计提示词规范",
+      "Gemini 3.6 Flash 在 0-1000 scale 下性能提升显著：成本降低 90%，速度快 9 倍",
+      "Agent 工作流需内置风险控制机制（发送/购买/删除前请求确认）",
+      "开源工具对多模型支持，实现跨平台（Windows/macOS）计算机控制"
+    ],
+    "tags": [
+      "Agent 落地",
+      "生产力自动化",
+      "工程优化",
+      "模型适配"
+    ],
+    "speakers": []
+  },
+  {
+    "url": "https://openai.com/business/customer-stories/deutsche-telekom-iaw",
+    "title": "How Deutsche Telekom turns conversation into connection",
+    "source": "OpenAI",
+    "category": "ai-lab",
+    "published": "2026-12-16",
+    "fetched_at": "2026-12-17T04:39:56+08:00",
+    "score": 6,
+    "summary_zh": "德国电信利用OpenAI模型和Codex在电话通话中实现实时AI翻译，打破语言障碍。这是一个典型的企业AI应用案例，展现了生成式AI在客户服务和通信领域的落地。但摘要信息有限，未涉及对组织结构、人员配置、业务流程重组等深层管理影响的阐述，主要聚焦产品功能层面。",
+    "key_points": [
+      "实时翻译能力降低客服培训成本，扩展服务覆盖范围",
+      "AI增强客户沟通体验，提升满意度和粘性",
+      "传统电信运营商通过生成式AI快速迭代创新节奏",
+      "语言障碍消除后的运营模式变化与人员技能重塑"
+    ],
+    "tags": [
+      "客户服务转型",
+      "生成式AI应用",
+      "生产力提升",
+      "企业落地"
+    ],
+    "speakers": [
+      "Deutsche Telekom"
+    ]
+  }
+]

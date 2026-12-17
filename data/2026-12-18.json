@@ -1,0 +1,74 @@
+[
+  {
+    "url": "https://www.mckinsey.com/capabilities/tech-and-ai/our-insights/how-agentic-modernization-can-break-the-tech-debt-spiral-to-enable-ai-at-scale",
+    "title": "How agentic modernization can break the tech-debt spiral to enable AI at scale",
+    "source": "McKinsey Insights",
+    "category": "business",
+    "published": "2026-12-17",
+    "fetched_at": "2026-12-18T04:40:01+08:00",
+    "score": 8,
+    "summary_zh": "McKinsey 分析了生成式 AI 如何帮助企业破解技术债务困局，实现 AI 大规模应用。文章指出 AI 本身不会自动解决现代化难题，但可助力企业更清晰地梳理技术资产，缩小现代化范围，加速交付。这涉及技术架构与组织执行的深层重构——企业需系统性地利用 AI 诊断遗留系统，重新优先级排序，从而为后续 AI 能力注入创造条件。这是从基础设施层面赋能企业 AI 转型的重要视角。",
+    "key_points": [
+      "AI 可帮企业诊断和梳理复杂的遗留技术体系，而非简单替代",
+      "通过精准范围界定降低现代化成本和风险，加速交付周期",
+      "技术债务清理是大规模 AI 落地的前置条件，需配套组织和流程调整",
+      "Agent 类 AI 可自动化架构分析和优先级决策，减少人工评估工作"
+    ],
+    "tags": [
+      "技术现代化",
+      "AI 基础设施",
+      "技术债务治理",
+      "AI 大规模落地"
+    ],
+    "speakers": [
+      "McKinsey"
+    ]
+  },
+  {
+    "url": "https://developers.googleblog.com/beyond-the-chat-window-calling-gemini-enterprise-agents-with-a2a/",
+    "title": "Beyond the chat window: Calling Gemini Enterprise agents with A2A",
+    "source": "Google Developers Blog",
+    "category": "ai-lab",
+    "published": "2026-12-18",
+    "fetched_at": "2026-12-18T04:40:36+08:00",
+    "score": 7,
+    "summary_zh": "Google Developers Blog 介绍如何在 Gemini Enterprise 框架内，通过托管 A2A（应用间通信）代理调用自定义 Agent、Dialogflow 和 Workflow Builder 生成的聊天 Agent，无需独立服务器。这涉及多 Agent 编排、权限管理和实际集成方案。适合企业在内部系统间引入 AI Agent 工作流的技术决策与落地。",
+    "key_points": [
+      "托管 A2A 0.3.0 代理允许从外部应用、自定义门户和多 Agent 编排器调用 Gemini Enterprise 中的自定义 Agent，降低基础设施成本",
+      "支持 ADK、A2A、Dialogflow、Workflow Builder 等多种 Agent 类型注册与调用，提高组织内 AI 能力的集成与复用",
+      "提供最小权限 IAM 配置指导与代码示例（curl、Python、ADK），有助于安全规范地部署企业 Agent 生态"
+    ],
+    "tags": [
+      "Agent 落地",
+      "企业集成",
+      "多 Agent 编排",
+      "生产力工具"
+    ],
+    "speakers": [
+      "Google"
+    ]
+  },
+  {
+    "url": "https://discuss.ai.google.dev/t/janela-contextual-versioned-memory-stale-decision-evaluation-protocol-open-source-sqlite-fts5-gemini-c1-baseline/215349",
+    "title": "Janela Contextual: Versioned Memory & Stale-Decision Evaluation Protocol (Open-Source SQLite/FTS5 + Gemini C1 Baseline)",
+    "source": "Google AI Developer Community",
+    "category": "community",
+    "published": "2026-12-18",
+    "fetched_at": "2026-12-18T04:41:08+08:00",
+    "score": 6,
+    "summary_zh": "Janela Contextual 是一个开源原型项目，解决 AI Agent 在长上下文和缓存优化后的关键失效场景：当项目信息被修订时，Agent 可能检索到已过时的指令并继续应用。该项目通过版本化内存（SQLite/FTS5）+ 决策历史追踪，分离「发现信息」与「信息在编辑后是否仍支持结论」的评估。73项自动化测试通过，离线原型验证了状态机完整性。作者计划对比三种方案（长上下文基线 vs Markdown 决策日志 vs 结构化记忆）的「陈旧决策率」，邀请 Gemini + context_caching 用户反馈实验设计。",
+    "key_points": [
+      "版本化记忆系统：通过 SQLite 追踪信息修订历史，防止 Agent 应用已失效的决策",
+      "决策与前提分离：记录决策链条，评估修订后原始依据是否仍成立，不仅检索匹配",
+      "单调阻滞恢复机制：推迟想法在所有障碍解除后自动浮出，需人工审批，避免重复决策",
+      "离线验证完成：73项测试通过，计划对标长上下文缓存与 Markdown 日志方案"
+    ],
+    "tags": [
+      "Agent 记忆架构",
+      "决策追踪与审计",
+      "上下文管理",
+      "有状态 Agent"
+    ],
+    "speakers": []
+  }
+]

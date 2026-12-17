@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+<title>2026-12-18 — AI TRANSFORMATION</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #0a0a0a; color: #999; font-family: system-ui, -apple-system, sans-serif; line-height: 1.6; min-height: 100vh; }
+a { color: inherit; text-decoration: none; }
+a:hover { color: #ccc; }
+.back-link { position: fixed; top: 18px; left: 20px; font-family: 'VT323', monospace; font-size: 1.15rem; color: #666; z-index: 100; letter-spacing: 0.02em; transition: color 0.15s; }
+.back-link:hover { color: #aaa; }
+header { padding: 60px 20px 32px; text-align: center; }
+header h1 { font-family: 'VT323', monospace; font-size: clamp(2rem, 6vw, 4rem); color: #999; letter-spacing: 0.12em; line-height: 1.1; margin-bottom: 12px; word-spacing: 0.1em; }
+header p { font-size: 0.88rem; color: #666; letter-spacing: 0.08em; }
+header p a { color: #888; transition: color 0.15s; }
+header p a:hover { color: #ccc; }
+.controls { background: #0a0a0a; border-bottom: 1px solid #1c1c1c; position: sticky; top: 0; z-index: 50; }
+.tabs { display: flex; overflow-x: auto; scrollbar-width: none; padding: 0 16px; max-width: 760px; margin: 0 auto; }
+.tabs::-webkit-scrollbar { display: none; }
+.tab { flex-shrink: 0; background: none; border: none; border-bottom: 2px solid transparent; padding: 14px 12px; font-size: 0.88rem; color: #777; cursor: pointer; font-family: system-ui, sans-serif; display: flex; align-items: center; gap: 5px; white-space: nowrap; transition: color 0.15s, border-color 0.15s; letter-spacing: 0.02em; }
+.tab.active { color: #ddd; border-bottom-color: #777; }
+.tab:hover { color: #bbb; }
+.badge { font-size: 0.74rem; color: #555; }
+.tab.active .badge { color: #999; }
+.filter-bar { display: flex; align-items: center; gap: 10px; padding: 10px 16px; border-top: 1px solid #161616; max-width: 760px; margin: 0 auto; font-size: 0.82rem; color: #666; flex-wrap: wrap; }
+.filter-bar > span { letter-spacing: 0.04em; }
+.filter-bar .sep { color: #2a2a2a; }
+.score-filter { display: flex; gap: 6px; flex-wrap: wrap; }
+.sf-btn { background: none; border: 1px solid #2a2a2a; border-radius: 3px; padding: 3px 11px; font-size: 0.8rem; color: #888; cursor: pointer; font-family: inherit; transition: color 0.15s, border-color 0.15s; letter-spacing: 0.04em; }
+.sf-btn.active, .sf-btn:hover { color: #ddd; border-color: #777; }
+.source-select { background: #0a0a0a; border: 1px solid #2a2a2a; border-radius: 3px; padding: 3px 9px; font-size: 0.8rem; color: #aaa; font-family: inherit; cursor: pointer; outline: none; }
+.source-select:hover { color: #ddd; border-color: #777; }
+.source-select option { background: #0a0a0a; color: #ccc; }
+.list { max-width: 760px; margin: 0 auto; padding: 8px 20px 80px; }
+.day { padding-top: 32px; }
+.day-head { font-size: 0.8rem; color: #555; letter-spacing: 0.12em; padding: 0 0 10px; border-bottom: 1px solid #1c1c1c; margin-bottom: 4px; text-transform: uppercase; }
+.day-head .count { color: #444; margin-left: 6px; }
+.entry { padding: 22px 0; border-bottom: 1px solid #161616; }
+.entry.hidden { display: none; }
+.entry-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 0.8rem; color: #666; margin-bottom: 8px; letter-spacing: 0.03em; }
+.entry-meta .sep { color: #2a2a2a; }
+.entry-score { color: #999; font-variant-numeric: tabular-nums; letter-spacing: 0.05em; font-weight: 500; }
+.entry-score.s-low { color: #666; }
+.entry-title { display: block; font-size: 1.1rem; color: #ccc; transition: color 0.15s; line-height: 1.5; margin-bottom: 10px; font-weight: 500; }
+.entry-title:hover { color: #fff; }
+.entry-summary { font-size: 0.95rem; color: #aaa; line-height: 1.75; margin-bottom: 10px; }
+.entry-bullets { list-style: none; padding: 0; margin: 8px 0 12px; }
+.entry-bullets li { font-size: 0.9rem; color: #888; line-height: 1.75; padding-left: 16px; position: relative; margin-bottom: 2px; }
+.entry-bullets li::before { content: '·'; position: absolute; left: 4px; color: #666; font-weight: bold; }
+.entry-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.entry-chip { font-size: 0.78rem; color: #777; border: 1px solid #2a2a2a; padding: 2px 9px; border-radius: 2px; letter-spacing: 0.03em; }
+.entry-chip.speaker { color: #aaa; border-color: #3a3a3a; }
+.empty-state { text-align: center; padding: 60px 20px; color: #555; font-size: 0.9rem; }
+@media (max-width: 480px) {
+  .list { padding: 8px 14px 60px; }
+  .entry-title { font-size: 1rem; }
+  .entry-summary { font-size: 0.92rem; }
+  .entry-bullets li { font-size: 0.88rem; }
+  .filter-bar { font-size: 0.74rem; gap: 8px; }
+}
+footer { text-align: center; padding: 30px 20px; color: #555; font-size: 0.78rem; letter-spacing: 0.06em; }
+footer a { color: #666; transition: color 0.15s; }
+footer a:hover { color: #999; }
+</style>
+</head>
+<body>
+<a class="back-link" href="https://www.tedzhong.com/">← tedzhong.com</a>
+<header>
+  <h1>2026-12-18</h1>
+  <p>3 条 · <a href="../index.html">← 返回最新</a> · <a href="./">归档</a></p>
+</header>
+<div class="controls">
+  <div class="tabs"><button class="tab active" data-cat="all">全部<span class="badge">3</span></button><button class="tab" data-cat="ai-lab">AI 实验室<span class="badge">1</span></button><button class="tab" data-cat="business">商业<span class="badge">1</span></button><button class="tab" data-cat="community">开发者社区<span class="badge">1</span></button></div>
+  <div class="filter-bar">
+    <span>评分</span>
+    <div class="score-filter">
+      <button class="sf-btn active" data-score="6">≥6</button>
+      <button class="sf-btn" data-score="7">≥7</button>
+      <button class="sf-btn" data-score="8">≥8</button>
+      <button class="sf-btn" data-score="9">≥9</button>
+    </div>
+    <span class="sep">·</span>
+    <span>来源</span>
+    <select class="source-select" id="f-source"><option value="*">全部</option><option value="Google AI Developer Community">Google AI Developer Community</option><option value="Google Developers Blog">Google Developers Blog</option><option value="McKinsey Insights">McKinsey Insights</option></select>
+  </div>
+</div>
+<div class="list">
+<section class="day"><div class="day-head">2026-12-18<span class="count">· 3 条</span></div>
+    <article class="entry" data-source="McKinsey Insights" data-category="business" data-score="8">
+      <div class="entry-meta">
+        <span class="entry-score">8/10</span>
+        <span class="sep">·</span>
+        <span>McKinsey Insights</span>
+        <span class="sep">·</span>
+        <span>商业</span>
+        <span class="sep">·</span>
+        <span>2026-12-17</span>
+      </div>
+      <a class="entry-title" href="https://www.mckinsey.com/capabilities/tech-and-ai/our-insights/how-agentic-modernization-can-break-the-tech-debt-spiral-to-enable-ai-at-scale" target="_blank" rel="noopener">How agentic modernization can break the tech-debt spiral to enable AI at scale</a>
+      <p class="entry-summary">McKinsey 分析了生成式 AI 如何帮助企业破解技术债务困局，实现 AI 大规模应用。文章指出 AI 本身不会自动解决现代化难题，但可助力企业更清晰地梳理技术资产，缩小现代化范围，加速交付。这涉及技术架构与组织执行的深层重构——企业需系统性地利用 AI 诊断遗留系统，重新优先级排序，从而为后续 AI 能力注入创造条件。这是从基础设施层面赋能企业 AI 转型的重要视角。</p>
+      <ul class="entry-bullets"><li>AI 可帮企业诊断和梳理复杂的遗留技术体系，而非简单替代</li><li>通过精准范围界定降低现代化成本和风险，加速交付周期</li><li>技术债务清理是大规模 AI 落地的前置条件，需配套组织和流程调整</li><li>Agent 类 AI 可自动化架构分析和优先级决策，减少人工评估工作</li></ul>
+      <div class="entry-chips"><span class="entry-chip speaker">McKinsey</span><span class="entry-chip">技术现代化</span><span class="entry-chip">AI 基础设施</span><span class="entry-chip">技术债务治理</span><span class="entry-chip">AI 大规模落地</span></div>
+    </article>
+    
+    <article class="entry" data-source="Google Developers Blog" data-category="ai-lab" data-score="7">
+      <div class="entry-meta">
+        <span class="entry-score">7/10</span>
+        <span class="sep">·</span>
+        <span>Google Developers Blog</span>
+        <span class="sep">·</span>
+        <span>AI 实验室</span>
+        <span class="sep">·</span>
+        <span>2026-12-18</span>
+      </div>
+      <a class="entry-title" href="https://developers.googleblog.com/beyond-the-chat-window-calling-gemini-enterprise-agents-with-a2a/" target="_blank" rel="noopener">Beyond the chat window: Calling Gemini Enterprise agents with A2A</a>
+      <p class="entry-summary">Google Developers Blog 介绍如何在 Gemini Enterprise 框架内，通过托管 A2A（应用间通信）代理调用自定义 Agent、Dialogflow 和 Workflow Builder 生成的聊天 Agent，无需独立服务器。这涉及多 Agent 编排、权限管理和实际集成方案。适合企业在内部系统间引入 AI Agent 工作流的技术决策与落地。</p>
+      <ul class="entry-bullets"><li>托管 A2A 0.3.0 代理允许从外部应用、自定义门户和多 Agent 编排器调用 Gemini Enterprise 中的自定义 Agent，降低基础设施成本</li><li>支持 ADK、A2A、Dialogflow、Workflow Builder 等多种 Agent 类型注册与调用，提高组织内 AI 能力的集成与复用</li><li>提供最小权限 IAM 配置指导与代码示例（curl、Python、ADK），有助于安全规范地部署企业 Agent 生态</li></ul>
+      <div class="entry-chips"><span class="entry-chip speaker">Google</span><span class="entry-chip">Agent 落地</span><span class="entry-chip">企业集成</span><span class="entry-chip">多 Agent 编排</span><span class="entry-chip">生产力工具</span></div>
+    </article>
+    
+    <article class="entry" data-source="Google AI Developer Community" data-category="community" data-score="6">
+      <div class="entry-meta">
+        <span class="entry-score s-low">6/10</span>
+        <span class="sep">·</span>
+        <span>Google AI Developer Community</span>
+        <span class="sep">·</span>
+        <span>开发者社区</span>
+        <span class="sep">·</span>
+        <span>2026-12-18</span>
+      </div>
+      <a class="entry-title" href="https://discuss.ai.google.dev/t/janela-contextual-versioned-memory-stale-decision-evaluation-protocol-open-source-sqlite-fts5-gemini-c1-baseline/215349" target="_blank" rel="noopener">Janela Contextual: Versioned Memory &amp; Stale-Decision Evaluation Protocol (Open-Source SQLite/FTS5 + Gemini C1 Baseline)</a>
+      <p class="entry-summary">Janela Contextual 是一个开源原型项目，解决 AI Agent 在长上下文和缓存优化后的关键失效场景：当项目信息被修订时，Agent 可能检索到已过时的指令并继续应用。该项目通过版本化内存（SQLite/FTS5）+ 决策历史追踪，分离「发现信息」与「信息在编辑后是否仍支持结论」的评估。73项自动化测试通过，离线原型验证了状态机完整性。作者计划对比三种方案（长上下文基线 vs Markdown 决策日志 vs 结构化记忆）的「陈旧决策率」，邀请 Gemini + context_caching 用户反馈实验设计。</p>
+      <ul class="entry-bullets"><li>版本化记忆系统：通过 SQLite 追踪信息修订历史，防止 Agent 应用已失效的决策</li><li>决策与前提分离：记录决策链条，评估修订后原始依据是否仍成立，不仅检索匹配</li><li>单调阻滞恢复机制：推迟想法在所有障碍解除后自动浮出，需人工审批，避免重复决策</li><li>离线验证完成：73项测试通过，计划对标长上下文缓存与 Markdown 日志方案</li></ul>
+      <div class="entry-chips"><span class="entry-chip">Agent 记忆架构</span><span class="entry-chip">决策追踪与审计</span><span class="entry-chip">上下文管理</span><span class="entry-chip">有状态 Agent</span></div>
+    </article>
+    </section>
+</div>
+<footer>
+  由 Claude Haiku 4.5 每日构建 · 2026-12-18 04:42 CST
+</footer>
+<script>
+function applyFilters() {
+  const activeTab = document.querySelector('.tab.active');
+  const cat = activeTab ? activeTab.dataset.cat : 'all';
+  const activeScore = document.querySelector('.sf-btn.active');
+  const minScore = activeScore ? parseInt(activeScore.dataset.score, 10) : 6;
+  const srcEl = document.getElementById('f-source');
+  const src = srcEl ? srcEl.value : '*';
+  document.querySelectorAll('.entry').forEach(e => {
+    const ec = e.dataset.category, es = e.dataset.source, esc = parseInt(e.dataset.score, 10);
+    const show = (cat === 'all' || ec === cat) && (src === '*' || es === src) && esc >= minScore;
+    e.classList.toggle('hidden', !show);
+  });
+  document.querySelectorAll('.day').forEach(d => {
+    const any = Array.from(d.querySelectorAll('.entry')).some(e => !e.classList.contains('hidden'));
+    d.style.display = any ? '' : 'none';
+  });
+}
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
+    t.classList.add('active');
+    applyFilters();
+  }));
+  document.querySelectorAll('.sf-btn').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.sf-btn').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    applyFilters();
+  }));
+  const srcEl = document.getElementById('f-source');
+  if (srcEl) srcEl.addEventListener('change', applyFilters);
+});
+</script>
+</body>
+</html>

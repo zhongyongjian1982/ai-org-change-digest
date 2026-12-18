@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+<title>2026-12-19 — AI TRANSFORMATION</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #0a0a0a; color: #999; font-family: system-ui, -apple-system, sans-serif; line-height: 1.6; min-height: 100vh; }
+a { color: inherit; text-decoration: none; }
+a:hover { color: #ccc; }
+.back-link { position: fixed; top: 18px; left: 20px; font-family: 'VT323', monospace; font-size: 1.15rem; color: #666; z-index: 100; letter-spacing: 0.02em; transition: color 0.15s; }
+.back-link:hover { color: #aaa; }
+header { padding: 60px 20px 32px; text-align: center; }
+header h1 { font-family: 'VT323', monospace; font-size: clamp(2rem, 6vw, 4rem); color: #999; letter-spacing: 0.12em; line-height: 1.1; margin-bottom: 12px; word-spacing: 0.1em; }
+header p { font-size: 0.88rem; color: #666; letter-spacing: 0.08em; }
+header p a { color: #888; transition: color 0.15s; }
+header p a:hover { color: #ccc; }
+.controls { background: #0a0a0a; border-bottom: 1px solid #1c1c1c; position: sticky; top: 0; z-index: 50; }
+.tabs { display: flex; overflow-x: auto; scrollbar-width: none; padding: 0 16px; max-width: 760px; margin: 0 auto; }
+.tabs::-webkit-scrollbar { display: none; }
+.tab { flex-shrink: 0; background: none; border: none; border-bottom: 2px solid transparent; padding: 14px 12px; font-size: 0.88rem; color: #777; cursor: pointer; font-family: system-ui, sans-serif; display: flex; align-items: center; gap: 5px; white-space: nowrap; transition: color 0.15s, border-color 0.15s; letter-spacing: 0.02em; }
+.tab.active { color: #ddd; border-bottom-color: #777; }
+.tab:hover { color: #bbb; }
+.badge { font-size: 0.74rem; color: #555; }
+.tab.active .badge { color: #999; }
+.filter-bar { display: flex; align-items: center; gap: 10px; padding: 10px 16px; border-top: 1px solid #161616; max-width: 760px; margin: 0 auto; font-size: 0.82rem; color: #666; flex-wrap: wrap; }
+.filter-bar > span { letter-spacing: 0.04em; }
+.filter-bar .sep { color: #2a2a2a; }
+.score-filter { display: flex; gap: 6px; flex-wrap: wrap; }
+.sf-btn { background: none; border: 1px solid #2a2a2a; border-radius: 3px; padding: 3px 11px; font-size: 0.8rem; color: #888; cursor: pointer; font-family: inherit; transition: color 0.15s, border-color 0.15s; letter-spacing: 0.04em; }
+.sf-btn.active, .sf-btn:hover { color: #ddd; border-color: #777; }
+.source-select { background: #0a0a0a; border: 1px solid #2a2a2a; border-radius: 3px; padding: 3px 9px; font-size: 0.8rem; color: #aaa; font-family: inherit; cursor: pointer; outline: none; }
+.source-select:hover { color: #ddd; border-color: #777; }
+.source-select option { background: #0a0a0a; color: #ccc; }
+.list { max-width: 760px; margin: 0 auto; padding: 8px 20px 80px; }
+.day { padding-top: 32px; }
+.day-head { font-size: 0.8rem; color: #555; letter-spacing: 0.12em; padding: 0 0 10px; border-bottom: 1px solid #1c1c1c; margin-bottom: 4px; text-transform: uppercase; }
+.day-head .count { color: #444; margin-left: 6px; }
+.entry { padding: 22px 0; border-bottom: 1px solid #161616; }
+.entry.hidden { display: none; }
+.entry-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 0.8rem; color: #666; margin-bottom: 8px; letter-spacing: 0.03em; }
+.entry-meta .sep { color: #2a2a2a; }
+.entry-score { color: #999; font-variant-numeric: tabular-nums; letter-spacing: 0.05em; font-weight: 500; }
+.entry-score.s-low { color: #666; }
+.entry-title { display: block; font-size: 1.1rem; color: #ccc; transition: color 0.15s; line-height: 1.5; margin-bottom: 10px; font-weight: 500; }
+.entry-title:hover { color: #fff; }
+.entry-summary { font-size: 0.95rem; color: #aaa; line-height: 1.75; margin-bottom: 10px; }
+.entry-bullets { list-style: none; padding: 0; margin: 8px 0 12px; }
+.entry-bullets li { font-size: 0.9rem; color: #888; line-height: 1.75; padding-left: 16px; position: relative; margin-bottom: 2px; }
+.entry-bullets li::before { content: '·'; position: absolute; left: 4px; color: #666; font-weight: bold; }
+.entry-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.entry-chip { font-size: 0.78rem; color: #777; border: 1px solid #2a2a2a; padding: 2px 9px; border-radius: 2px; letter-spacing: 0.03em; }
+.entry-chip.speaker { color: #aaa; border-color: #3a3a3a; }
+.empty-state { text-align: center; padding: 60px 20px; color: #555; font-size: 0.9rem; }
+@media (max-width: 480px) {
+  .list { padding: 8px 14px 60px; }
+  .entry-title { font-size: 1rem; }
+  .entry-summary { font-size: 0.92rem; }
+  .entry-bullets li { font-size: 0.88rem; }
+  .filter-bar { font-size: 0.74rem; gap: 8px; }
+}
+footer { text-align: center; padding: 30px 20px; color: #555; font-size: 0.78rem; letter-spacing: 0.06em; }
+footer a { color: #666; transition: color 0.15s; }
+footer a:hover { color: #999; }
+</style>
+</head>
+<body>
+<a class="back-link" href="https://www.tedzhong.com/">← tedzhong.com</a>
+<header>
+  <h1>2026-12-19</h1>
+  <p>5 条 · <a href="../index.html">← 返回最新</a> · <a href="./">归档</a></p>
+</header>
+<div class="controls">
+  <div class="tabs"><button class="tab active" data-cat="all">全部<span class="badge">5</span></button><button class="tab" data-cat="ai-lab">AI 实验室<span class="badge">3</span></button><button class="tab" data-cat="analyst">分析师<span class="badge">1</span></button><button class="tab" data-cat="business">商业<span class="badge">1</span></button></div>
+  <div class="filter-bar">
+    <span>评分</span>
+    <div class="score-filter">
+      <button class="sf-btn active" data-score="6">≥6</button>
+      <button class="sf-btn" data-score="7">≥7</button>
+      <button class="sf-btn" data-score="8">≥8</button>
+      <button class="sf-btn" data-score="9">≥9</button>
+    </div>
+    <span class="sep">·</span>
+    <span>来源</span>
+    <select class="source-select" id="f-source"><option value="*">全部</option><option value="Google Developers Blog">Google Developers Blog</option><option value="McKinsey Insights">McKinsey Insights</option><option value="OpenAI">OpenAI</option><option value="Stratechery (free posts)">Stratechery (free posts)</option></select>
+  </div>
+</div>
+<div class="list">
+<section class="day"><div class="day-head">2026-12-19<span class="count">· 5 条</span></div>
+    <article class="entry" data-source="Google Developers Blog" data-category="ai-lab" data-score="8">
+      <div class="entry-meta">
+        <span class="entry-score">8/10</span>
+        <span class="sep">·</span>
+        <span>Google Developers Blog</span>
+        <span class="sep">·</span>
+        <span>AI 实验室</span>
+        <span class="sep">·</span>
+        <span>2026-12-19</span>
+      </div>
+      <a class="entry-title" href="https://developers.googleblog.com/self-evolving-ai-in-practice-six-emerging-enterprise-patterns/" target="_blank" rel="noopener">Self evolving AI in practice: Six emerging enterprise patterns</a>
+      <p class="entry-summary">Google Developers Blog 深入探讨递归自进化 AI（RSI）在企业的六大应用模式，重点阐述 Agent 平台上的自优化架构。文章强调通过闭环评估、安全网关和工程权衡，企业可以部署受治理的自进化 Agent，在不影响生产稳定性的前提下持续优化提示词、代码和控制逻辑。这反映了 AI 从静态部署向动态自适应系统的转变，对企业运营流程、Agent 工作效率和风险管理提出新要求。</p>
+      <ul class="entry-bullets"><li>RSI 架构支持 Agent 在运行时自动优化提示词和代码，无需人工干预</li><li>闭环评估与安全网关是自进化 AI 的核心，确保生产稳定性与可控性权衡</li><li>涵盖代理进化、系统优化、安全防御、内容工作流等六大企业场景</li><li>体现 AI Agent 从预定义逻辑向自适应决策的演进，改变企业流程设计思路</li></ul>
+      <div class="entry-chips"><span class="entry-chip speaker">Google</span><span class="entry-chip">Agent 落地</span><span class="entry-chip">自进化架构</span><span class="entry-chip">生产治理</span><span class="entry-chip">企业流程优化</span></div>
+    </article>
+    
+    <article class="entry" data-source="McKinsey Insights" data-category="business" data-score="7">
+      <div class="entry-meta">
+        <span class="entry-score">7/10</span>
+        <span class="sep">·</span>
+        <span>McKinsey Insights</span>
+        <span class="sep">·</span>
+        <span>商业</span>
+        <span class="sep">·</span>
+        <span>2026-12-17</span>
+      </div>
+      <a class="entry-title" href="https://www.mckinsey.com/capabilities/m-and-a/our-insights/from-muscle-to-momentum-the-velocity-premium-in-synergy-realization" target="_blank" rel="noopener">From muscle to momentum: The velocity premium in synergy realization</a>
+      <p class="entry-summary">麦肯锡研究表明，并购协同价值的实现取决于执行速度而非初期野心。快速完成并购的企业采用不同策略，其中 AI 被视为加速协同落地的关键工具。研究强调「速度溢价」——越快整合，越能锁定更高比例的协同收益。文章暗示 AI 在加快决策、流程自动化、组织融合等环节的潜在价值，但具体案例与 AI 应用细节未在摘要范围内完整展开。</p>
+      <ul class="entry-bullets"><li>并购协同价值实现的瓶颈是执行速度，而非初期设定的目标规模</li><li>快速并购者采用差异化策略，AI 被定位为加速工具</li><li>&quot;速度溢价&quot;概念：执行越快，可实现的协同百分比越高</li><li>AI 可在决策、流程标准化、组织融合中提升并购整合效率</li></ul>
+      <div class="entry-chips"><span class="entry-chip speaker">McKinsey</span><span class="entry-chip">并购整合</span><span class="entry-chip">AI 赋能</span><span class="entry-chip">执行速度</span><span class="entry-chip">组织融合</span></div>
+    </article>
+    
+    <article class="entry" data-source="OpenAI" data-category="ai-lab" data-score="7">
+      <div class="entry-meta">
+        <span class="entry-score">7/10</span>
+        <span class="sep">·</span>
+        <span>OpenAI</span>
+        <span class="sep">·</span>
+        <span>AI 实验室</span>
+        <span class="sep">·</span>
+        <span>2026-12-18</span>
+      </div>
+      <a class="entry-title" href="https://openai.com/index/human-oversight-of-ai-research" target="_blank" rel="noopener">Staying in the loop: Measuring human oversight of agent-mediated AI research</a>
+      <p class="entry-summary">OpenAI 研究人员开发了衡量人类监督机制的方法论，追踪 Codex 在实验设计中的决策过程及研究人员识别 AI 决策的频率。这项工作直接关乎 Agent 型 AI 在科研工作中的可控性与透明度，核心问题是：当 AI 自主做出研究决策时，人类是否能及时发现并干预？这对组织内 AI 应用的安全治理、工作流设计具有重要参考价值。</p>
+      <ul class="entry-bullets"><li>衡量 Agent 决策的可检测性——研究人员能否识别 AI 在实验设计中的关键决策点</li><li>人类监督的关键指标体系——追踪何时、如何以及多频繁地识别 AI 行为</li><li>AI 研究工作流中的透明度问题——直接影响科研团队对 Agent 型工具的信任与采用</li></ul>
+      <div class="entry-chips"><span class="entry-chip speaker">OpenAI</span><span class="entry-chip">Agent 可控性</span><span class="entry-chip">人类监督</span><span class="entry-chip">透明度治理</span><span class="entry-chip">工作流设计</span></div>
+    </article>
+    
+    <article class="entry" data-source="Google Developers Blog" data-category="ai-lab" data-score="6">
+      <div class="entry-meta">
+        <span class="entry-score s-low">6/10</span>
+        <span class="sep">·</span>
+        <span>Google Developers Blog</span>
+        <span class="sep">·</span>
+        <span>AI 实验室</span>
+        <span class="sep">·</span>
+        <span>2026-12-19</span>
+      </div>
+      <a class="entry-title" href="https://developers.googleblog.com/thinking-less-answering-faster-rl-fine-tuning-gemma-4-for-bigquery-conversational-analytics-with-tunix-on-tpus/" target="_blank" rel="noopener">Thinking Less, Answering Faster: RL Fine-Tuning Gemma 4 for BigQuery Conversational Analytics with Tunix on TPUs</a>
+      <p class="entry-summary">Google 用强化学习（GRPO）微调 Gemma 4 模型，优化 BigQuery 对话分析场景。通过 Tunix 和 TPU v6e，实现思考令牌减少 44.4%、多轮对话延迟降低 26.4%、准确度提升的效果。这套可复用的 Agent 架构和奖励设计方案，为企业构建高效工具调用 Agent 提供了参考路径，直接影响 LLM 应用的生产力与响应成本。</p>
+      <ul class="entry-bullets"><li>通过 RL 微调降低思考开销 44.4%，多轮延迟降低 26.4%，提升 Agent 实战可用性</li><li>公开可复用的 Agent 架构蓝图与奖励设计策略，降低企业 Agent 开发门槛</li><li>BigQuery 对话分析场景展示 AI 助手对数据工作流的直接优化效果</li></ul>
+      <div class="entry-chips"><span class="entry-chip speaker">Google</span><span class="entry-chip">Agent 效能优化</span><span class="entry-chip">生产力工具</span><span class="entry-chip">模型微调</span><span class="entry-chip">企业应用</span></div>
+    </article>
+    
+    <article class="entry" data-source="Stratechery (free posts)" data-category="analyst" data-score="6">
+      <div class="entry-meta">
+        <span class="entry-score s-low">6/10</span>
+        <span class="sep">·</span>
+        <span>Stratechery (free posts)</span>
+        <span class="sep">·</span>
+        <span>分析师</span>
+        <span class="sep">·</span>
+        <span>2026-12-19</span>
+      </div>
+      <a class="entry-title" href="https://stratechery.com/2026/widgets-and-workbenches/" target="_blank" rel="noopener">2026.51: Widgets and Workbenches</a>
+      <p class="entry-summary">本周 Stratechery 聚焦 AI 时代的设备与工作模式转变。核心观点：从「一个设备承载所有应用」转向「一个 AI 服务多个设备」的范式转移。OpenAI Skydive（语音控制接口）和 Anthropic Widgets（定制化小部件）体现这一趋势。经济层面，尽管开源模型占消费量 78%，但闭源模型支出仍占 73%，且增长 6 倍——说明 AI 成本下降反而催生新应用类别（Jevons 悖论），使用廉价模型处理常规任务，仍需前沿模型解决复杂问题。</p>
+      <ul class="entry-bullets"><li>设备范式转变：AI 而非手机成计算中心，一个 AI 覆盖多设备</li><li>新 UI 范式：Skydive 语音控制、Widgets 小部件代表人机交互升级</li><li>经济悖论：模型成本下降不是竞争压力，反而激发新应用且增加顶级模型支出</li><li>混合使用：廉价模型处理常规任务，前沿模型解决边界问题</li></ul>
+      <div class="entry-chips"><span class="entry-chip speaker">Ben Thompson</span><span class="entry-chip speaker">Andrew Sharp</span><span class="entry-chip speaker">Andy Jassy</span><span class="entry-chip">工作范式转变</span><span class="entry-chip">AI 计算中心化</span><span class="entry-chip">人机交互</span><span class="entry-chip">经济模式</span></div>
+    </article>
+    </section>
+</div>
+<footer>
+  由 Claude Haiku 4.5 每日构建 · 2026-12-19 04:42 CST
+</footer>
+<script>
+function applyFilters() {
+  const activeTab = document.querySelector('.tab.active');
+  const cat = activeTab ? activeTab.dataset.cat : 'all';
+  const activeScore = document.querySelector('.sf-btn.active');
+  const minScore = activeScore ? parseInt(activeScore.dataset.score, 10) : 6;
+  const srcEl = document.getElementById('f-source');
+  const src = srcEl ? srcEl.value : '*';
+  document.querySelectorAll('.entry').forEach(e => {
+    const ec = e.dataset.category, es = e.dataset.source, esc = parseInt(e.dataset.score, 10);
+    const show = (cat === 'all' || ec === cat) && (src === '*' || es === src) && esc >= minScore;
+    e.classList.toggle('hidden', !show);
+  });
+  document.querySelectorAll('.day').forEach(d => {
+    const any = Array.from(d.querySelectorAll('.entry')).some(e => !e.classList.contains('hidden'));
+    d.style.display = any ? '' : 'none';
+  });
+}
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
+    t.classList.add('active');
+    applyFilters();
+  }));
+  document.querySelectorAll('.sf-btn').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.sf-btn').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    applyFilters();
+  }));
+  const srcEl = document.getElementById('f-source');
+  if (srcEl) srcEl.addEventListener('change', applyFilters);
+});
+</script>
+</body>
+</html>

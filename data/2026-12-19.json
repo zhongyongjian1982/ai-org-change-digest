@@ -1,0 +1,127 @@
+[
+  {
+    "url": "https://developers.googleblog.com/self-evolving-ai-in-practice-six-emerging-enterprise-patterns/",
+    "title": "Self evolving AI in practice: Six emerging enterprise patterns",
+    "source": "Google Developers Blog",
+    "category": "ai-lab",
+    "published": "2026-12-19",
+    "fetched_at": "2026-12-19T04:40:34+08:00",
+    "score": 8,
+    "summary_zh": "Google Developers Blog 深入探讨递归自进化 AI（RSI）在企业的六大应用模式，重点阐述 Agent 平台上的自优化架构。文章强调通过闭环评估、安全网关和工程权衡，企业可以部署受治理的自进化 Agent，在不影响生产稳定性的前提下持续优化提示词、代码和控制逻辑。这反映了 AI 从静态部署向动态自适应系统的转变，对企业运营流程、Agent 工作效率和风险管理提出新要求。",
+    "key_points": [
+      "RSI 架构支持 Agent 在运行时自动优化提示词和代码，无需人工干预",
+      "闭环评估与安全网关是自进化 AI 的核心，确保生产稳定性与可控性权衡",
+      "涵盖代理进化、系统优化、安全防御、内容工作流等六大企业场景",
+      "体现 AI Agent 从预定义逻辑向自适应决策的演进，改变企业流程设计思路"
+    ],
+    "tags": [
+      "Agent 落地",
+      "自进化架构",
+      "生产治理",
+      "企业流程优化"
+    ],
+    "speakers": [
+      "Google"
+    ]
+  },
+  {
+    "url": "https://www.mckinsey.com/capabilities/m-and-a/our-insights/from-muscle-to-momentum-the-velocity-premium-in-synergy-realization",
+    "title": "From muscle to momentum: The velocity premium in synergy realization",
+    "source": "McKinsey Insights",
+    "category": "business",
+    "published": "2026-12-17",
+    "fetched_at": "2026-12-19T04:39:55+08:00",
+    "score": 7,
+    "summary_zh": "麦肯锡研究表明，并购协同价值的实现取决于执行速度而非初期野心。快速完成并购的企业采用不同策略，其中 AI 被视为加速协同落地的关键工具。研究强调「速度溢价」——越快整合，越能锁定更高比例的协同收益。文章暗示 AI 在加快决策、流程自动化、组织融合等环节的潜在价值，但具体案例与 AI 应用细节未在摘要范围内完整展开。",
+    "key_points": [
+      "并购协同价值实现的瓶颈是执行速度，而非初期设定的目标规模",
+      "快速并购者采用差异化策略，AI 被定位为加速工具",
+      "\"速度溢价\"概念：执行越快，可实现的协同百分比越高",
+      "AI 可在决策、流程标准化、组织融合中提升并购整合效率"
+    ],
+    "tags": [
+      "并购整合",
+      "AI 赋能",
+      "执行速度",
+      "组织融合"
+    ],
+    "speakers": [
+      "McKinsey"
+    ]
+  },
+  {
+    "url": "https://openai.com/index/human-oversight-of-ai-research",
+    "title": "Staying in the loop: Measuring human oversight of agent-mediated AI research",
+    "source": "OpenAI",
+    "category": "ai-lab",
+    "published": "2026-12-18",
+    "fetched_at": "2026-12-19T04:40:02+08:00",
+    "score": 7,
+    "summary_zh": "OpenAI 研究人员开发了衡量人类监督机制的方法论，追踪 Codex 在实验设计中的决策过程及研究人员识别 AI 决策的频率。这项工作直接关乎 Agent 型 AI 在科研工作中的可控性与透明度，核心问题是：当 AI 自主做出研究决策时，人类是否能及时发现并干预？这对组织内 AI 应用的安全治理、工作流设计具有重要参考价值。",
+    "key_points": [
+      "衡量 Agent 决策的可检测性——研究人员能否识别 AI 在实验设计中的关键决策点",
+      "人类监督的关键指标体系——追踪何时、如何以及多频繁地识别 AI 行为",
+      "AI 研究工作流中的透明度问题——直接影响科研团队对 Agent 型工具的信任与采用"
+    ],
+    "tags": [
+      "Agent 可控性",
+      "人类监督",
+      "透明度治理",
+      "工作流设计"
+    ],
+    "speakers": [
+      "OpenAI"
+    ]
+  },
+  {
+    "url": "https://developers.googleblog.com/thinking-less-answering-faster-rl-fine-tuning-gemma-4-for-bigquery-conversational-analytics-with-tunix-on-tpus/",
+    "title": "Thinking Less, Answering Faster: RL Fine-Tuning Gemma 4 for BigQuery Conversational Analytics with Tunix on TPUs",
+    "source": "Google Developers Blog",
+    "category": "ai-lab",
+    "published": "2026-12-19",
+    "fetched_at": "2026-12-19T04:40:29+08:00",
+    "score": 6,
+    "summary_zh": "Google 用强化学习（GRPO）微调 Gemma 4 模型，优化 BigQuery 对话分析场景。通过 Tunix 和 TPU v6e，实现思考令牌减少 44.4%、多轮对话延迟降低 26.4%、准确度提升的效果。这套可复用的 Agent 架构和奖励设计方案，为企业构建高效工具调用 Agent 提供了参考路径，直接影响 LLM 应用的生产力与响应成本。",
+    "key_points": [
+      "通过 RL 微调降低思考开销 44.4%，多轮延迟降低 26.4%，提升 Agent 实战可用性",
+      "公开可复用的 Agent 架构蓝图与奖励设计策略，降低企业 Agent 开发门槛",
+      "BigQuery 对话分析场景展示 AI 助手对数据工作流的直接优化效果"
+    ],
+    "tags": [
+      "Agent 效能优化",
+      "生产力工具",
+      "模型微调",
+      "企业应用"
+    ],
+    "speakers": [
+      "Google"
+    ]
+  },
+  {
+    "url": "https://stratechery.com/2026/widgets-and-workbenches/",
+    "title": "2026.51: Widgets and Workbenches",
+    "source": "Stratechery (free posts)",
+    "category": "analyst",
+    "published": "2026-12-19",
+    "fetched_at": "2026-12-19T04:42:08+08:00",
+    "score": 6,
+    "summary_zh": "本周 Stratechery 聚焦 AI 时代的设备与工作模式转变。核心观点：从「一个设备承载所有应用」转向「一个 AI 服务多个设备」的范式转移。OpenAI Skydive（语音控制接口）和 Anthropic Widgets（定制化小部件）体现这一趋势。经济层面，尽管开源模型占消费量 78%，但闭源模型支出仍占 73%，且增长 6 倍——说明 AI 成本下降反而催生新应用类别（Jevons 悖论），使用廉价模型处理常规任务，仍需前沿模型解决复杂问题。",
+    "key_points": [
+      "设备范式转变：AI 而非手机成计算中心，一个 AI 覆盖多设备",
+      "新 UI 范式：Skydive 语音控制、Widgets 小部件代表人机交互升级",
+      "经济悖论：模型成本下降不是竞争压力，反而激发新应用且增加顶级模型支出",
+      "混合使用：廉价模型处理常规任务，前沿模型解决边界问题"
+    ],
+    "tags": [
+      "工作范式转变",
+      "AI 计算中心化",
+      "人机交互",
+      "经济模式"
+    ],
+    "speakers": [
+      "Ben Thompson",
+      "Andrew Sharp",
+      "Andy Jassy"
+    ]
+  }
+]

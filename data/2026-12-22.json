@@ -1,0 +1,51 @@
+[
+  {
+    "url": "https://www.anthropic.com/news/updating-claudes-constitution",
+    "title": "Updating Claude’s constitution",
+    "source": "Anthropic News",
+    "category": "ai-lab",
+    "published": "2026-12-21",
+    "fetched_at": "2026-12-22T04:40:39+08:00",
+    "score": 8,
+    "summary_zh": "Anthropic 发布 Claude 宪法 v2 更新版本。随着 Claude 能力增强、自主性提升，尤其在难以预期的场景和多 Agent 协作中工作，宪法的指导作用愈发重要。v2 主要澄清和细化了原则（如 Agent 间协作规范），而非改变日常行为。宪法在两方面发挥作用：定义模型角色与行为的愿景，以及直接用于训练过程。Anthropic 承认当前实践仍有改进空间，包括更好地评估宪法遵从度、优化训练数据与方法。这反映了 AI 模型价值观塑造仍处早期阶段，需持续迭代。",
+    "key_points": [
+      "Claude 宪法 v2 新增 Agent 协作规范，明确多 Agent 场景中的合作与对齐原则，体现 Agent 自主工作成为核心应用",
+      "宪法既定义了期望的模型角色，也直接用于训练过程（生成宪法相关文档与行为示例），双重作用驱动行为塑造",
+      "Anthropic 坦诚承认训练实践存在改进空间：宪法遵从度评估、防止激励不当行为的数据治理、更新在训练中的及时反映",
+      "模型价值观与安全行为的设计仍处早期，需要研究、反馈迭代与开放心态应对新场景"
+    ],
+    "tags": [
+      "Agent 协作",
+      "模型对齐",
+      "AI 安全治理",
+      "组织自主性"
+    ],
+    "speakers": [
+      "Anthropic"
+    ]
+  },
+  {
+    "url": "https://www.anthropic.com/research/aligning-claude",
+    "title": "Sharing our current approach to aligning Claude",
+    "source": "Anthropic News",
+    "category": "ai-lab",
+    "published": "2026-12-21",
+    "fetched_at": "2026-12-22T04:40:32+08:00",
+    "score": 7,
+    "summary_zh": "Anthropic 公开其 Claude 模型对齐（alignment）方法与评估体系。对齐训练分三阶段（预训练、监督微调、强化学习），每阶段都有安全干预。评估方法包括真实流量回放和对抗性测试，用于检验模型是否撒谎、作弊或采取危险行动。团队发现某些方法（如接种提示）效果有限而缩减使用。这反映了大模型企业在安全性与能力边界上的持续探索，对行业标准制定有参考价值，但主要是技术透明度举措，对组织结构与工作流程影响有限。",
+    "key_points": [
+      "对齐训练贯穿全流程，动态调整策略以应对新证据和模型复杂度增加",
+      "评估方法在捕捉明显不当行为上有效，但难以覆盖隐性或罕见失败场景",
+      "公开技术细节旨在推动行业安全标准共识，提升公众信任"
+    ],
+    "tags": [
+      "AI安全与对齐",
+      "模型评估",
+      "透明度与治理",
+      "技术标准"
+    ],
+    "speakers": [
+      "Anthropic"
+    ]
+  }
+]

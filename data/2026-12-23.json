@@ -1,0 +1,54 @@
+[
+  {
+    "url": "https://www.anthropic.com/news/piloting-a-speed-limit",
+    "title": "Piloting a speed limit on AI self-improvement",
+    "source": "Anthropic News",
+    "category": "ai-lab",
+    "published": "2026-12-21",
+    "fetched_at": "2026-12-23T04:40:08+08:00",
+    "score": 8,
+    "summary_zh": "Anthropic 公布了 AI 自我改进速度限制的试点结果。公司采用 14 天等待期政策：新前沿模型完成训练后，可用于安全工作但不能用于能力研究。这旨在防止递归自我改进（RSI）导致 AI 以超过人类验证速度的快度自我升级。试点显示，新模型仅 0.3% 的使用直接投入到受限的能力研究，相比前代模型的 12%。该措施体现了 Anthropic 在负责任扩展中让人类保持控制权的承诺，并为其他开发者和监管机构提供了政策参考。",
+    "key_points": [
+      "14天等待期将新模型使用限制在安全工作，能力研究占比从12%降至0.3%",
+      "递归自我改进若不受控，AI可能在人类难以验证的速度下自我升级，造成安全隐患",
+      "区分能力研究与安全工作的核心在于任务目标：前者改进模型能力，后者防止伤害",
+      "试点结果支持将等待期制度化，为监管层面的立法提供实践依据"
+    ],
+    "tags": [
+      "负责任扩展",
+      "递归自我改进控制",
+      "AI治理政策",
+      "人类监督",
+      "模型安全"
+    ],
+    "speakers": [
+      "Anthropic"
+    ]
+  },
+  {
+    "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/",
+    "title": "How we got Gemini back to the frontier",
+    "source": "Google Gemini Blog",
+    "category": "ai-lab",
+    "published": "2026-12-23",
+    "fetched_at": "2026-12-23T04:40:18+08:00",
+    "score": 7,
+    "summary_zh": "Google Gemini 团队负责人 Melvin Johnson 分享了 Gemini 模型的重建过程，重点涉及后训练优化、安全智能体构建与大规模内部测试机制。团队每日与 10 万名 Google 工程师进行测试反馈循环，体现了前沿 AI 模型如何通过组织级规模化验证流程实现迭代优化。这反映了大型科技公司如何通过内部协作和员工参与来快速演进 AI 能力，并将安全性整合到产品开发全周期。",
+    "key_points": [
+      "Gemini 后训练过程重建与前沿性能恢复的技术决策",
+      "安全智能体构建成为模型开发的核心环节",
+      "10 万工程师日常参与测试，形成组织级反馈闭环",
+      "内部大规模验证机制加速模型迭代周期"
+    ],
+    "tags": [
+      "Agent 落地",
+      "生产力",
+      "组织协作",
+      "质量保证"
+    ],
+    "speakers": [
+      "Melvin Johnson",
+      "Google"
+    ]
+  }
+]

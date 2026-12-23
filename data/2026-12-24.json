@@ -1,0 +1,79 @@
+[
+  {
+    "url": "https://www.lennysnewsletter.com/p/how-microsoft-fixed-copilot-and-why",
+    "title": "How Microsoft fixed Copilot, and why context beats smarter models | Jacob Andreou (Microsoft)",
+    "source": "Lenny's Newsletter",
+    "category": "analyst",
+    "published": "2026-12-23",
+    "fetched_at": "2026-12-24T04:41:35+08:00",
+    "score": 9,
+    "summary_zh": "微软Copilot执行副总裁Jacob Andreou揭示了企业AI助手的核心设计哲学：模型智能本身不足以改变工作方式，关键在于上下文理解与集成。微软通过将Office功能内置到Copilot、开发非开发者编程工具Copilot Code，以及强调\"Work IQ\"来重塑AI协作体验。他指出好的AI协作者需要执行真实工作、与工作流无缝融合，而非单纯追求更强模型。这反映了企业AI落地从\"模型竞赛\"向\"工作流重塑\"的战略转变。",
+    "key_points": [
+      "模型智能不等于工作改变：强大模型需要与正确的产品形态结合才能发挥作用",
+      "上下文优于原始IQ：企业场景中深度理解工作背景比模型参数更重要",
+      "工作流集成是关键：将Office嵌入Copilot核心，降低学习成本与切换成本",
+      "民主化编程能力：Copilot Code赋能非开发者，扩大AI编程应用范围",
+      "AI协作者的定义：必须执行真实工作、融入组织流程，而非提供虚拟助手体验"
+    ],
+    "tags": [
+      "工作流重塑",
+      "企业AI落地",
+      "人机协作设计",
+      "能力民主化"
+    ],
+    "speakers": [
+      "Jacob Andreou（微软Copilot执行副总裁）",
+      "Microsoft"
+    ]
+  },
+  {
+    "url": "https://developers.googleblog.com/how-google-builds-a-data-center-supply-chain-ai-platform-with-adk-and-mcp/",
+    "title": "How Google Builds a Data Center Supply Chain AI Platform with ADK and MCP",
+    "source": "Google Developers Blog",
+    "category": "ai-lab",
+    "published": "2026-12-24",
+    "fetched_at": "2026-12-24T04:39:58+08:00",
+    "score": 7,
+    "summary_zh": "Google 分享了内部数据中心供应链 AI 平台的构建经验。核心挑战是协调 100+ 数据源，需要确定性控制和严格治理。方案采用统一的 Agent Development Kit (ADK) 和 Remote MCP 平台，基于 Spanner、BigQuery 和 Gemini 代理搜索，通过单一 IAM 守护和语义路由为运维团队和 IDE 编码代理统一赋能。反映了大型企业如何用 Agent 架构改造复杂工作流的治理模式。",
+    "key_points": [
+      "Agent 平台需要严格的访问控制和数据治理，单一 IAM 入口确保安全合规",
+      "统一的 ADK 框架支持多类使用者（运维 + 开发代理），降低集成成本",
+      "语义路由和确定性控制是大规模 AI 系统稳定性的关键",
+      "多源数据协调需要平台层面的编排，而非单点工具"
+    ],
+    "tags": [
+      "Agent 平台架构",
+      "企业治理与安全",
+      "工作流自动化",
+      "数据源编排"
+    ],
+    "speakers": [
+      "Google"
+    ]
+  },
+  {
+    "url": "https://www.lennysnewsletter.com/p/why-ai-is-creating-a-boom-of-new",
+    "title": "Why AI is creating a boom of new artists | Inside the next creator economy",
+    "source": "Lenny's Newsletter",
+    "category": "analyst",
+    "published": "2026-12-22",
+    "fetched_at": "2026-12-24T04:41:40+08:00",
+    "score": 6,
+    "summary_zh": "Suno CPO Jack Brody分享AI音乐生成对创意产业的影响。核心观点：AI时代颠覆了传统产品智慧（如窄ICP策略），需要更多PM支持工程师而非相反。Suno通过与大型唱片公司的收益分享模式化解版权争议，构建\"创意娱乐\"循环。强调识别产品中的涌现行为、在AI驱动的不确定性中制定策略、以及招聘标准的重塑。反映AI工具如何重新定义创作者经济与团队配置。",
+    "key_points": [
+      "AI时代需要更多PM支持工程，而非裁减—反转传统「效率」假设",
+      "与唱片公司收益分享模式解决版权问题，实现生态共赢",
+      "AI产品需识别涌现行为、动态调整策略，传统ICP规划已不适用",
+      "创意工具重塑创作者经济，降低专业生成壁垒"
+    ],
+    "tags": [
+      "创意工作重塑",
+      "产品策略演变",
+      "人员配置",
+      "生态合作"
+    ],
+    "speakers": [
+      "Jack Brody（Suno首席产品官，前Snap设计与产品负责人）"
+    ]
+  }
+]

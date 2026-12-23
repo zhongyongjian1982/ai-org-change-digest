@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+<title>2026-12-24 — AI TRANSFORMATION</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #0a0a0a; color: #999; font-family: system-ui, -apple-system, sans-serif; line-height: 1.6; min-height: 100vh; }
+a { color: inherit; text-decoration: none; }
+a:hover { color: #ccc; }
+.back-link { position: fixed; top: 18px; left: 20px; font-family: 'VT323', monospace; font-size: 1.15rem; color: #666; z-index: 100; letter-spacing: 0.02em; transition: color 0.15s; }
+.back-link:hover { color: #aaa; }
+header { padding: 60px 20px 32px; text-align: center; }
+header h1 { font-family: 'VT323', monospace; font-size: clamp(2rem, 6vw, 4rem); color: #999; letter-spacing: 0.12em; line-height: 1.1; margin-bottom: 12px; word-spacing: 0.1em; }
+header p { font-size: 0.88rem; color: #666; letter-spacing: 0.08em; }
+header p a { color: #888; transition: color 0.15s; }
+header p a:hover { color: #ccc; }
+.controls { background: #0a0a0a; border-bottom: 1px solid #1c1c1c; position: sticky; top: 0; z-index: 50; }
+.tabs { display: flex; overflow-x: auto; scrollbar-width: none; padding: 0 16px; max-width: 760px; margin: 0 auto; }
+.tabs::-webkit-scrollbar { display: none; }
+.tab { flex-shrink: 0; background: none; border: none; border-bottom: 2px solid transparent; padding: 14px 12px; font-size: 0.88rem; color: #777; cursor: pointer; font-family: system-ui, sans-serif; display: flex; align-items: center; gap: 5px; white-space: nowrap; transition: color 0.15s, border-color 0.15s; letter-spacing: 0.02em; }
+.tab.active { color: #ddd; border-bottom-color: #777; }
+.tab:hover { color: #bbb; }
+.badge { font-size: 0.74rem; color: #555; }
+.tab.active .badge { color: #999; }
+.filter-bar { display: flex; align-items: center; gap: 10px; padding: 10px 16px; border-top: 1px solid #161616; max-width: 760px; margin: 0 auto; font-size: 0.82rem; color: #666; flex-wrap: wrap; }
+.filter-bar > span { letter-spacing: 0.04em; }
+.filter-bar .sep { color: #2a2a2a; }
+.score-filter { display: flex; gap: 6px; flex-wrap: wrap; }
+.sf-btn { background: none; border: 1px solid #2a2a2a; border-radius: 3px; padding: 3px 11px; font-size: 0.8rem; color: #888; cursor: pointer; font-family: inherit; transition: color 0.15s, border-color 0.15s; letter-spacing: 0.04em; }
+.sf-btn.active, .sf-btn:hover { color: #ddd; border-color: #777; }
+.source-select { background: #0a0a0a; border: 1px solid #2a2a2a; border-radius: 3px; padding: 3px 9px; font-size: 0.8rem; color: #aaa; font-family: inherit; cursor: pointer; outline: none; }
+.source-select:hover { color: #ddd; border-color: #777; }
+.source-select option { background: #0a0a0a; color: #ccc; }
+.list { max-width: 760px; margin: 0 auto; padding: 8px 20px 80px; }
+.day { padding-top: 32px; }
+.day-head { font-size: 0.8rem; color: #555; letter-spacing: 0.12em; padding: 0 0 10px; border-bottom: 1px solid #1c1c1c; margin-bottom: 4px; text-transform: uppercase; }
+.day-head .count { color: #444; margin-left: 6px; }
+.entry { padding: 22px 0; border-bottom: 1px solid #161616; }
+.entry.hidden { display: none; }
+.entry-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 0.8rem; color: #666; margin-bottom: 8px; letter-spacing: 0.03em; }
+.entry-meta .sep { color: #2a2a2a; }
+.entry-score { color: #999; font-variant-numeric: tabular-nums; letter-spacing: 0.05em; font-weight: 500; }
+.entry-score.s-low { color: #666; }
+.entry-title { display: block; font-size: 1.1rem; color: #ccc; transition: color 0.15s; line-height: 1.5; margin-bottom: 10px; font-weight: 500; }
+.entry-title:hover { color: #fff; }
+.entry-summary { font-size: 0.95rem; color: #aaa; line-height: 1.75; margin-bottom: 10px; }
+.entry-bullets { list-style: none; padding: 0; margin: 8px 0 12px; }
+.entry-bullets li { font-size: 0.9rem; color: #888; line-height: 1.75; padding-left: 16px; position: relative; margin-bottom: 2px; }
+.entry-bullets li::before { content: '·'; position: absolute; left: 4px; color: #666; font-weight: bold; }
+.entry-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.entry-chip { font-size: 0.78rem; color: #777; border: 1px solid #2a2a2a; padding: 2px 9px; border-radius: 2px; letter-spacing: 0.03em; }
+.entry-chip.speaker { color: #aaa; border-color: #3a3a3a; }
+.empty-state { text-align: center; padding: 60px 20px; color: #555; font-size: 0.9rem; }
+@media (max-width: 480px) {
+  .list { padding: 8px 14px 60px; }
+  .entry-title { font-size: 1rem; }
+  .entry-summary { font-size: 0.92rem; }
+  .entry-bullets li { font-size: 0.88rem; }
+  .filter-bar { font-size: 0.74rem; gap: 8px; }
+}
+footer { text-align: center; padding: 30px 20px; color: #555; font-size: 0.78rem; letter-spacing: 0.06em; }
+footer a { color: #666; transition: color 0.15s; }
+footer a:hover { color: #999; }
+</style>
+</head>
+<body>
+<a class="back-link" href="https://www.tedzhong.com/">← tedzhong.com</a>
+<header>
+  <h1>2026-12-24</h1>
+  <p>3 条 · <a href="../index.html">← 返回最新</a> · <a href="./">归档</a></p>
+</header>
+<div class="controls">
+  <div class="tabs"><button class="tab active" data-cat="all">全部<span class="badge">3</span></button><button class="tab" data-cat="ai-lab">AI 实验室<span class="badge">1</span></button><button class="tab" data-cat="analyst">分析师<span class="badge">2</span></button></div>
+  <div class="filter-bar">
+    <span>评分</span>
+    <div class="score-filter">
+      <button class="sf-btn active" data-score="6">≥6</button>
+      <button class="sf-btn" data-score="7">≥7</button>
+      <button class="sf-btn" data-score="8">≥8</button>
+      <button class="sf-btn" data-score="9">≥9</button>
+    </div>
+    <span class="sep">·</span>
+    <span>来源</span>
+    <select class="source-select" id="f-source"><option value="*">全部</option><option value="Google Developers Blog">Google Developers Blog</option><option value="Lenny&#x27;s Newsletter">Lenny&#x27;s Newsletter</option></select>
+  </div>
+</div>
+<div class="list">
+<section class="day"><div class="day-head">2026-12-24<span class="count">· 3 条</span></div>
+    <article class="entry" data-source="Lenny&#x27;s Newsletter" data-category="analyst" data-score="9">
+      <div class="entry-meta">
+        <span class="entry-score">9/10</span>
+        <span class="sep">·</span>
+        <span>Lenny&#x27;s Newsletter</span>
+        <span class="sep">·</span>
+        <span>分析师</span>
+        <span class="sep">·</span>
+        <span>2026-12-23</span>
+      </div>
+      <a class="entry-title" href="https://www.lennysnewsletter.com/p/how-microsoft-fixed-copilot-and-why" target="_blank" rel="noopener">How Microsoft fixed Copilot, and why context beats smarter models | Jacob Andreou (Microsoft)</a>
+      <p class="entry-summary">微软Copilot执行副总裁Jacob Andreou揭示了企业AI助手的核心设计哲学：模型智能本身不足以改变工作方式，关键在于上下文理解与集成。微软通过将Office功能内置到Copilot、开发非开发者编程工具Copilot Code，以及强调&quot;Work IQ&quot;来重塑AI协作体验。他指出好的AI协作者需要执行真实工作、与工作流无缝融合，而非单纯追求更强模型。这反映了企业AI落地从&quot;模型竞赛&quot;向&quot;工作流重塑&quot;的战略转变。</p>
+      <ul class="entry-bullets"><li>模型智能不等于工作改变：强大模型需要与正确的产品形态结合才能发挥作用</li><li>上下文优于原始IQ：企业场景中深度理解工作背景比模型参数更重要</li><li>工作流集成是关键：将Office嵌入Copilot核心，降低学习成本与切换成本</li><li>民主化编程能力：Copilot Code赋能非开发者，扩大AI编程应用范围</li><li>AI协作者的定义：必须执行真实工作、融入组织流程，而非提供虚拟助手体验</li></ul>
+      <div class="entry-chips"><span class="entry-chip speaker">Jacob Andreou（微软Copilot执行副总裁）</span><span class="entry-chip speaker">Microsoft</span><span class="entry-chip">工作流重塑</span><span class="entry-chip">企业AI落地</span><span class="entry-chip">人机协作设计</span><span class="entry-chip">能力民主化</span></div>
+    </article>
+    
+    <article class="entry" data-source="Google Developers Blog" data-category="ai-lab" data-score="7">
+      <div class="entry-meta">
+        <span class="entry-score">7/10</span>
+        <span class="sep">·</span>
+        <span>Google Developers Blog</span>
+        <span class="sep">·</span>
+        <span>AI 实验室</span>
+        <span class="sep">·</span>
+        <span>2026-12-24</span>
+      </div>
+      <a class="entry-title" href="https://developers.googleblog.com/how-google-builds-a-data-center-supply-chain-ai-platform-with-adk-and-mcp/" target="_blank" rel="noopener">How Google Builds a Data Center Supply Chain AI Platform with ADK and MCP</a>
+      <p class="entry-summary">Google 分享了内部数据中心供应链 AI 平台的构建经验。核心挑战是协调 100+ 数据源，需要确定性控制和严格治理。方案采用统一的 Agent Development Kit (ADK) 和 Remote MCP 平台，基于 Spanner、BigQuery 和 Gemini 代理搜索，通过单一 IAM 守护和语义路由为运维团队和 IDE 编码代理统一赋能。反映了大型企业如何用 Agent 架构改造复杂工作流的治理模式。</p>
+      <ul class="entry-bullets"><li>Agent 平台需要严格的访问控制和数据治理，单一 IAM 入口确保安全合规</li><li>统一的 ADK 框架支持多类使用者（运维 + 开发代理），降低集成成本</li><li>语义路由和确定性控制是大规模 AI 系统稳定性的关键</li><li>多源数据协调需要平台层面的编排，而非单点工具</li></ul>
+      <div class="entry-chips"><span class="entry-chip speaker">Google</span><span class="entry-chip">Agent 平台架构</span><span class="entry-chip">企业治理与安全</span><span class="entry-chip">工作流自动化</span><span class="entry-chip">数据源编排</span></div>
+    </article>
+    
+    <article class="entry" data-source="Lenny&#x27;s Newsletter" data-category="analyst" data-score="6">
+      <div class="entry-meta">
+        <span class="entry-score s-low">6/10</span>
+        <span class="sep">·</span>
+        <span>Lenny&#x27;s Newsletter</span>
+        <span class="sep">·</span>
+        <span>分析师</span>
+        <span class="sep">·</span>
+        <span>2026-12-22</span>
+      </div>
+      <a class="entry-title" href="https://www.lennysnewsletter.com/p/why-ai-is-creating-a-boom-of-new" target="_blank" rel="noopener">Why AI is creating a boom of new artists | Inside the next creator economy</a>
+      <p class="entry-summary">Suno CPO Jack Brody分享AI音乐生成对创意产业的影响。核心观点：AI时代颠覆了传统产品智慧（如窄ICP策略），需要更多PM支持工程师而非相反。Suno通过与大型唱片公司的收益分享模式化解版权争议，构建&quot;创意娱乐&quot;循环。强调识别产品中的涌现行为、在AI驱动的不确定性中制定策略、以及招聘标准的重塑。反映AI工具如何重新定义创作者经济与团队配置。</p>
+      <ul class="entry-bullets"><li>AI时代需要更多PM支持工程，而非裁减—反转传统「效率」假设</li><li>与唱片公司收益分享模式解决版权问题，实现生态共赢</li><li>AI产品需识别涌现行为、动态调整策略，传统ICP规划已不适用</li><li>创意工具重塑创作者经济，降低专业生成壁垒</li></ul>
+      <div class="entry-chips"><span class="entry-chip speaker">Jack Brody（Suno首席产品官，前Snap设计与产品负责人）</span><span class="entry-chip">创意工作重塑</span><span class="entry-chip">产品策略演变</span><span class="entry-chip">人员配置</span><span class="entry-chip">生态合作</span></div>
+    </article>
+    </section>
+</div>
+<footer>
+  由 Claude Haiku 4.5 每日构建 · 2026-12-24 04:41 CST
+</footer>
+<script>
+function applyFilters() {
+  const activeTab = document.querySelector('.tab.active');
+  const cat = activeTab ? activeTab.dataset.cat : 'all';
+  const activeScore = document.querySelector('.sf-btn.active');
+  const minScore = activeScore ? parseInt(activeScore.dataset.score, 10) : 6;
+  const srcEl = document.getElementById('f-source');
+  const src = srcEl ? srcEl.value : '*';
+  document.querySelectorAll('.entry').forEach(e => {
+    const ec = e.dataset.category, es = e.dataset.source, esc = parseInt(e.dataset.score, 10);
+    const show = (cat === 'all' || ec === cat) && (src === '*' || es === src) && esc >= minScore;
+    e.classList.toggle('hidden', !show);
+  });
+  document.querySelectorAll('.day').forEach(d => {
+    const any = Array.from(d.querySelectorAll('.entry')).some(e => !e.classList.contains('hidden'));
+    d.style.display = any ? '' : 'none';
+  });
+}
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
+    t.classList.add('active');
+    applyFilters();
+  }));
+  document.querySelectorAll('.sf-btn').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.sf-btn').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    applyFilters();
+  }));
+  const srcEl = document.getElementById('f-source');
+  if (srcEl) srcEl.addEventListener('change', applyFilters);
+});
+</script>
+</body>
+</html>

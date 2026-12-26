@@ -1,0 +1,28 @@
+[
+  {
+    "url": "https://discuss.ai.google.dev/t/case-study-with-gemini-separating-source-extraction-from-claim-evaluation-to-stop-warrant-truth-leakage/218137",
+    "title": "Case study with Gemini: Separating source extraction from claim evaluation to stop Warrant → Truth leakage",
+    "source": "Google AI Developer Community",
+    "category": "community",
+    "published": "2026-12-26",
+    "fetched_at": "2026-12-27T04:41:02+08:00",
+    "score": 7,
+    "summary_zh": "Google 开发者分享了在构建 AI Agent 认知治理层（BURHAN）时发现的 LLM 提取失败模式：模型在同时看到源文本和待检验声明时，会将「证明」混淆为「真实」，导致准确率仅 50%。通过将信息源提取与声明评估分离为两个独立阶段，使准确率提升至 100%，并在 234 个案例中实现零虚假批准。这个架构洞察对多步骤 Agent 和 RAG 系统的可靠性设计具有参考价值。",
+    "key_points": [
+      "关键发现：LLM 在联合处理源和声明时产生「证明→真实泄漏」，导致信息源评估被声明内容污染",
+      "架构方案：分离源提取与声明评估两阶段，源属性在验证前被封闭，准确率从 50% 升至 100%",
+      "验证覆盖：234 个多语言案例零虚假批准，企业 A/B 测试 24/24 通过率 vs 基线 29.17%",
+      "实际限制：POC 阶段基准测试，非生产流量、正式认证或第三方审计，可信度需独立验证"
+    ],
+    "tags": [
+      "Agent 架构设计",
+      "RAG 可靠性",
+      "信息抽取",
+      "失败模式分析"
+    ],
+    "speakers": [
+      "Google AI Developer Community",
+      "NIST（作为标准数据源）"
+    ]
+  }
+]

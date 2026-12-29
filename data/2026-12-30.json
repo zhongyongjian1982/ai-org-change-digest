@@ -1,0 +1,27 @@
+[
+  {
+    "url": "https://www.mckinsey.com/cn/our-insights/our-insights/five-ecommerce-trends-in-2027-how-agentic-ai-will-reshape-the-way-we-shop",
+    "title": "Five ecommerce trends in 2027: How agentic AI will reshape the way we shop",
+    "source": "McKinsey Insights",
+    "category": "business",
+    "published": "2026-12-28",
+    "fetched_at": "2026-12-30T04:39:58+08:00",
+    "score": 7,
+    "summary_zh": "麦肯锡预测2027年电商购物体验将因Agent AI而根本改变。文章聚焦Agent AI对零售业务流程、消费者交互模式及企业运营的深层影响。Agent AI将驱动个性化推荐、智能客服、供应链优化等关键环节的自动化与智能化，要求企业重新定义前端体验设计、后端数据治理和中台协作流程，从而对零售企业的组织分工、人才需求和管理方式产生连锁反应。",
+    "key_points": [
+      "Agent AI 将自主处理消费全链路（发现→购买→售后），减少人工干预，改变客服、运营、产品团队职能边界",
+      "企业需建立 AI 治理、数据基础设施和跨部门协调能力，涉及组织结构调整与新岗位创建",
+      "销售、库存、物流等后端流程自动化升级，对运营人员能力模型和招聘策略产生直接影响",
+      "消费者交互范式从被动浏览转向主动代理服务，要求企业文化和决策流程面向 AI 时代适应"
+    ],
+    "tags": [
+      "Agent AI 应用",
+      "零售组织变革",
+      "人员能力重定义",
+      "流程自动化"
+    ],
+    "speakers": [
+      "McKinsey"
+    ]
+  }
+]

@@ -1,0 +1,28 @@
+[
+  {
+    "url": "https://discuss.ai.google.dev/t/feature-proposal-isolated-ai-agent-gateway-ephemeral-zero-trust-scoping/219956",
+    "title": "Feature Proposal: Isolated AI Agent Gateway & Ephemeral Zero-Trust Scoping",
+    "source": "Google AI Developer Community",
+    "category": "community",
+    "published": "2026-12-31",
+    "fetched_at": "2027-01-01T04:40:31+08:00",
+    "score": 7,
+    "summary_zh": "Google 开发者社区提出的「隔离 AI Agent 网关」架构方案，核心目标是将第三方 AI Agent（如 Claude、Copilot）的访问权限与人类用户和原生助手（Gemini）的基础设施物理隔离。方案强调零信任设计：摒弃持久化 OAuth 令牌，改为单一意图绑定的临时令牌；破坏性操作（如删除邮件）自动进入 30 天隔离恢复期；用户可一键全局禁用第三方 Agent。这反映了 Google 对 AI Agent 权限边界、数据安全和用户控制的系统性思考，涉及基础设施重构、认证机制创新和人机交互的设计权衡。",
+    "key_points": [
+      "物理隔离第三方 Agent 流量与核心用户基础设施，消除资源竞争和延迟风险",
+      "单一意图令牌替代持久化刷新令牌，每次操作需明确授权且令牌即时失效",
+      "破坏性操作进入软删除隔离期，用户收到实时告警并可一键恢复",
+      "强制加密签名认证与实时 Agent 标签追踪，支持精细化撤销和滥用行为检测",
+      "全局 Agent 杀死开关，让用户完全掌控第三方 AI 访问权，体现用户中心设计"
+    ],
+    "tags": [
+      "Agent 权限管理",
+      "零信任架构",
+      "数据安全与隐私",
+      "基础设施重构"
+    ],
+    "speakers": [
+      "Google"
+    ]
+  }
+]
